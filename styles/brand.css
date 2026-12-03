@@ -1,0 +1,325 @@
+/*
+  PhysioWorks brand layer
+  Shared by index.html (clinician builder) and patient.html (patient viewer).
+  Colors are sampled from the PhysioWorks logo (assets/brand/physioworks-logo.png).
+
+  Usage rules
+  - Brand blue is the action color: primary buttons, active filters, links, focus rings.
+  - Brand red is an accent only (logo, small marks). It is never used for buttons,
+    because red is reserved for safety blocks and clinical holds.
+  - Text uses ink, a blue-black that sits with the logo instead of fighting it.
+*/
+:root {
+  --pw-blue: #0527AA;
+  --pw-blue-hover: #041F87;
+  --pw-blue-50: #EEF1FC;
+  --pw-blue-100: #DCE3FA;
+  --pw-blue-200: #B9C6F4;
+  --pw-red: #C80513;
+  --pw-red-50: #FDECEE;
+
+  --pw-ink: #0B1433;
+  --pw-ink-2: #2E3A5C;
+  --pw-muted: #5E6886;
+  --pw-faint: #8A93AD;
+
+  --pw-surface: #F5F7FB;
+  --pw-card: #FFFFFF;
+  --pw-subtle: #F0F3F9;
+  --pw-line: #E4E8F1;
+  --pw-line-strong: #CFD5E3;
+
+  --pw-radius-sm: 6px;
+  --pw-radius: 10px;
+  --pw-radius-lg: 14px;
+
+  --pw-shadow-xs: 0 1px 2px rgba(11, 20, 51, 0.05);
+  --pw-shadow-sm: 0 1px 2px rgba(11, 20, 51, 0.04), 0 2px 8px rgba(11, 20, 51, 0.04);
+  --pw-shadow-md: 0 1px 3px rgba(11, 20, 51, 0.06), 0 8px 24px rgba(11, 20, 51, 0.06);
+  --pw-shadow-lg: 0 2px 6px rgba(11, 20, 51, 0.06), 0 24px 48px rgba(11, 20, 51, 0.14);
+  --pw-ring: 0 0 0 3px rgba(5, 39, 170, 0.18);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular, .font-mono { font-variant-numeric: tabular-nums; }
+.font-mono { letter-spacing: 0.02em; }
+
+::selection { background: var(--pw-blue-100); color: var(--pw-ink); }
+
+@media screen {
+  /* Header */
+  .pw-header {
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--pw-line);
+    box-shadow: 0 1px 0 rgba(11, 20, 51, 0.02);
+  }
+  .pw-logo { display: block; height: 40px; width: auto; }
+  .pw-divider { width: 1px; height: 22px; background: var(--pw-line-strong); }
+  .pw-product {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--pw-ink-2);
+    white-space: nowrap;
+  }
+
+  /* Section eyebrow and titles */
+  .pw-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pw-muted);
+  }
+  .pw-title {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    color: var(--pw-ink);
+  }
+
+  /* Count badge */
+  .pw-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--pw-blue-50);
+    color: var(--pw-blue);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Inline notice with icon, used for the zero-PHI reminders */
+  .phi-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #8A3B0B;
+  }
+  .phi-warning::before {
+    content: "";
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    margin-top: 1.5px;
+    background-color: #C2570C;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 4a1 1 0 0 1 1 1v4.25a1 1 0 1 1-2 0V6.5a1 1 0 0 1 1-1Zm0 7.25a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 4a1 1 0 0 1 1 1v4.25a1 1 0 1 1-2 0V6.5a1 1 0 0 1 1-1Zm0 7.25a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  span.phi-warning.block { display: flex; }
+
+  /* Directive chips (checkbox style, no glyphs) */
+  .directive-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px 6px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--pw-line-strong);
+    background: #FFFFFF;
+    color: var(--pw-ink-2);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.2;
+    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  }
+  .directive-chip::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    border: 1.5px solid #A4ACC2;
+    background: #FFFFFF center / 9px 9px no-repeat;
+    flex: 0 0 13px;
+  }
+  .directive-chip:hover { border-color: var(--pw-blue); color: var(--pw-blue); }
+  .directive-chip.is-on {
+    background: var(--pw-blue-50);
+    border-color: var(--pw-blue-200);
+    color: var(--pw-blue);
+    font-weight: 600;
+  }
+  .directive-chip.is-on::before {
+    border-color: var(--pw-blue);
+    background-color: var(--pw-blue);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E");
+  }
+
+  /* Safety tags used inside program cards and protocol preview */
+  .pw-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    margin-right: 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: 1px;
+  }
+  .pw-tag-block { background: #B91C1C; color: #FFFFFF; }
+  .pw-tag-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .pw-tag-info { background: var(--pw-blue-50); color: var(--pw-blue); border: 1px solid var(--pw-blue-100); }
+
+  /* Icon buttons (close, reorder, remove) */
+  .pw-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--pw-faint);
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .pw-icon-btn:hover { background: var(--pw-subtle); color: var(--pw-ink); }
+  .pw-icon-btn:disabled { opacity: 0.3; cursor: not-allowed; background: transparent; }
+  .pw-icon-btn.is-danger:hover { background: #FEF2F2; color: #B91C1C; }
+  .pw-icon-btn svg { width: 16px; height: 16px; }
+
+  .pw-field {
+    background: #FFFFFF;
+    border: 1px solid var(--pw-line-strong);
+    border-radius: 7px;
+    color: var(--pw-ink);
+  }
+  .pw-field:hover { border-color: #B4BCD0; }
+  .pw-field:focus { outline: none; border-color: var(--pw-blue); box-shadow: var(--pw-ring); }
+
+  /* Modals */
+  [role="dialog"] > form,
+  [role="dialog"] > div.relative {
+    border-radius: 16px !important;
+    border-color: var(--pw-line) !important;
+    box-shadow: var(--pw-shadow-lg) !important;
+  }
+  [role="dialog"] > div.absolute {
+    background: rgba(11, 20, 51, 0.42) !important;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  /* Form fields */
+  input[type="text"], input[type="search"], input[type="number"], input:not([type]), textarea, select {
+    transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  }
+  input::placeholder, textarea::placeholder { color: var(--pw-faint); }
+
+  :focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+
+  /* Thin scrollbars inside scroll panes */
+  #catalogList, #activeProgramList { scrollbar-width: thin; scrollbar-color: #C7CDDD transparent; }
+  #catalogList::-webkit-scrollbar, #activeProgramList::-webkit-scrollbar { width: 8px; }
+  #catalogList::-webkit-scrollbar-thumb, #activeProgramList::-webkit-scrollbar-thumb { background: #C7CDDD; border-radius: 8px; border: 2px solid #FFFFFF; }
+}
+
+@media print {
+  .pw-print-logo { height: 0.55in; width: auto; }
+  .phi-warning::before { display: none; }
+}
+
+/* Loading placeholders and empty states */
+@media screen {
+  .pw-skeleton-card {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid var(--pw-line);
+    border-radius: var(--pw-radius);
+    background: #FFFFFF;
+  }
+  .pw-skeleton-card > .flex-1 { margin-left: 8px; }
+  .pw-skel {
+    display: inline-block;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #EEF1F7 0%, #F7F9FC 40%, #EEF1F7 80%);
+    background-size: 200% 100%;
+    animation: pw-shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes pw-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) { .pw-skel { animation: none; } }
+  .pw-empty {
+    padding: 36px 20px;
+    text-align: center;
+    border: 1px dashed var(--pw-line-strong);
+    border-radius: var(--pw-radius);
+    background: #FBFCFE;
+  }
+}
+
+@media screen {
+  .pw-footer {
+    padding: 22px 20px;
+    border-top: 1px solid var(--pw-line);
+  }
+}
+
+/* Brand classes set display, so keep Tailwind's hidden/block utilities working on them. */
+.phi-warning.hidden, .directive-chip.hidden, .pw-skel.hidden { display: none; }
+.pw-skel.block { display: block; }
+
+/* Library thumbnails: both frames on wider screens, the start frame only on phones. */
+@media screen and (max-width: 639px) {
+  .pw-thumbs > img:nth-child(n+2) { display: none; }
+}
+
+/* Program actions stay reachable while the program column scrolls with the page. */
+@media screen and (min-width: 900px) {
+  .pw-action-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: rgba(247, 249, 252, 0.94);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    backdrop-filter: saturate(180%) blur(10px);
+    box-shadow: 0 -8px 24px -18px rgba(11, 20, 51, 0.35);
+  }
+}
+
+.pw-link { color: var(--pw-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Checkbox used in suggestion lists */
+.pw-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 6px;
+  border: 1.5px solid #A4ACC2;
+  background: #FFFFFF center / 12px 12px no-repeat;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.pw-check:checked {
+  background-color: var(--pw-blue);
+  border-color: var(--pw-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E");
+}
+.pw-check:focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
+.pw-suggest:has(.pw-check:checked) { border-color: var(--pw-blue-200); background: #FAFBFF; }
+
+.pw-unresolved { border-color: #FCD34D; background: #FFFBEB; }
+.pw-unresolved.is-picked { border-color: var(--pw-blue-200); background: #FAFBFF; }

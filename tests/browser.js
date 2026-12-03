@@ -78,7 +78,7 @@ function watchConsole(page) {
       }
     });
     await page.goto(base + "index.html", { waitUntil: "networkidle0" });
-    await page.waitForFunction(() => typeof catalogData !== "undefined" && catalogData.length > 300);
+    await page.waitForFunction(() => typeof catalogData !== "undefined" && catalogData.length > 250);
 
     await test("index.html loads with no console errors and the engine is present", async () => {
       assert.ok(await page.evaluate(() => !!window.HEPSafety));

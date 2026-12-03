@@ -81,8 +81,8 @@
         var banner = document.createElement("div");
         banner.className = "pw-clinical-hold-banner text-[#dc3545] font-bold px-2 py-1.5 mb-1 text-[11px] border border-[#dc3545] bg-white rounded shadow-sm flex items-start gap-1.5";
         banner.innerHTML =
-          '<span class="text-[14px]">⚠️</span>' +
-          '<span>CLINICAL HOLD: ' + escapeHtmlSafe(item.note || "MD Protocol Restriction") + '</span>';
+          '<span class="pw-tag pw-tag-block" style="margin:0">Hold</span>' +
+          '<span>Clinical hold: ' + escapeHtmlSafe(item.note || "MD Protocol Restriction") + '</span>';
         row.insertBefore(banner, row.firstChild);
       }
     });
@@ -122,22 +122,27 @@
     hookRenderActiveProgram();
 
     var card = document.createElement("div");
-    card.className = "bg-[#11224A] rounded-xl shadow-lg overflow-hidden border border-[#0d1a38] text-white";
+    card.className = "alpine-panel overflow-hidden text-slate-800";
 
     var header = document.createElement("div");
-    header.className = "px-4 py-3 flex items-center justify-between bg-[#0a142c] border-b border-[#1d354e]";
+    header.className = "px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 border-b border-[#E4E8F1]";
     header.innerHTML = `
-      <div>
-        <h2 class="text-sm font-bold tracking-widest text-white uppercase flex items-center gap-2">
-          Clinical Reasoning
-        </h2>
-        <p class="text-[10px] text-slate-400 mt-0.5 font-medium tracking-wide">Paste eval notes, scrub PHI, then generate a draft program</p>
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-blue-50 text-blue-700" aria-hidden="true">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h6M8 3.5v4.2L4 15a1.5 1.5 0 0 0 1.3 2.2h9.4A1.5 1.5 0 0 0 16 15l-4-7.3V3.5"/><path d="M6.2 12h7.6"/></svg>
+        </span>
+        <div class="min-w-0">
+          <h2 class="pw-title flex items-center gap-2">Clinical Reasoning <span class="pw-tag pw-tag-info" style="margin:0">Draft</span></h2>
+          <p class="text-xs text-pw-muted mt-0.5">Paste eval notes, scrub PHI, then generate a draft program for your review.</p>
+        </div>
       </div>
-      <button type="button" class="text-slate-400 hover:text-white transition p-1" title="Collapse">▼</button>
+      <button type="button" class="pw-icon-btn shrink-0" title="Expand" aria-label="Expand clinical reasoning" aria-expanded="false">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:transform 160ms ease"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
+      </button>
     `;
 
     var bodyPanel = document.createElement("div");
-    bodyPanel.className = "p-4 bg-white text-slate-800 space-y-4";
+    bodyPanel.className = "p-4 sm:p-5 bg-white text-slate-800 space-y-4";
 
     var grid = document.createElement("div");
     grid.className = "grid grid-cols-1 lg:grid-cols-2 gap-4";
@@ -145,10 +150,10 @@
     var leftCol = document.createElement("div");
     leftCol.className = "flex flex-col h-full";
     var leftLabel = document.createElement("label");
-    leftLabel.className = "block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5";
+    leftLabel.className = "block panel-label mb-1.5";
     leftLabel.textContent = "Raw Clinical Notes";
     var rawTextarea = document.createElement("textarea");
-    rawTextarea.className = "w-full flex-1 min-h-[140px] p-3 text-[13px] bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#11224A] focus:border-transparent resize-y text-slate-700 font-medium leading-relaxed";
+    rawTextarea.className = "w-full flex-1 min-h-[140px] p-3 text-[13px] bg-white border border-[#CFD5E3] rounded-lg focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 resize-y text-slate-700 leading-relaxed";
     rawTextarea.placeholder = "Paste patient evaluation, subjective complaints, and objective findings here...";
     leftCol.appendChild(leftLabel);
     leftCol.appendChild(rawTextarea);
@@ -156,10 +161,10 @@
     var rightCol = document.createElement("div");
     rightCol.className = "flex flex-col h-full";
     var rightLabel = document.createElement("label");
-    rightLabel.className = "block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 flex justify-between";
-    rightLabel.innerHTML = `<span>Scrubbed Preview (Read-Only)</span><span class="text-blue-500 hidden" id="phiBadge">PHI Detected</span>`;
+    rightLabel.className = "panel-label mb-1.5 flex justify-between";
+    rightLabel.innerHTML = `<span>Scrubbed Preview (Read-Only)</span><span class="text-blue-700 hidden" id="phiBadge">PHI Detected</span>`;
     var scrubbedTextarea = document.createElement("textarea");
-    scrubbedTextarea.className = "w-full flex-1 min-h-[140px] p-3 text-[13px] bg-slate-100 border border-slate-200 rounded-lg focus:outline-none resize-y text-slate-600 font-mono";
+    scrubbedTextarea.className = "w-full flex-1 min-h-[140px] p-3 text-[12.5px] bg-[#F5F7FB] border border-[#E4E8F1] rounded-lg focus:outline-none resize-y text-slate-600 font-mono leading-relaxed";
     scrubbedTextarea.readOnly = true;
     scrubbedTextarea.placeholder = "Scrubbed notes will appear here...";
     rightCol.appendChild(rightLabel);
@@ -169,14 +174,14 @@
     grid.appendChild(rightCol);
 
     var actionRow = document.createElement("div");
-    actionRow.className = "flex items-center gap-3 pt-2";
+    actionRow.className = "flex flex-wrap items-center gap-2.5 pt-1";
 
     var scrubBtn = document.createElement("button");
-    scrubBtn.className = "px-4 py-2 bg-white border-2 border-[#11224A] text-[#11224A] text-[13px] font-bold rounded-lg hover:bg-slate-50 transition shadow-sm";
+    scrubBtn.className = "btn-alpine px-4 py-2.5 text-[13px] transition";
     scrubBtn.textContent = "Scrub PHI";
 
     var approveBtn = document.createElement("button");
-    approveBtn.className = "px-5 py-2 bg-[#b81d32] text-white text-[13px] font-bold rounded-lg hover:bg-[#9a1829] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed";
+    approveBtn.className = "btn-metal px-5 py-2.5 text-[13px] transition disabled:opacity-50 disabled:cursor-not-allowed";
     approveBtn.textContent = "Approve & Generate Program";
 
     var statusText = document.createElement("div");
@@ -190,12 +195,36 @@
     bodyPanel.appendChild(actionRow);
 
     var footerNotice = document.createElement("div");
-    footerNotice.className = "px-4 py-2 bg-slate-50 border-t border-slate-100 text-[10px] text-slate-400 font-medium";
+    footerNotice.className = "phi-warning px-4 sm:px-5 py-2.5 bg-[#F7F9FC] border-t border-[#E4E8F1]";
     footerNotice.textContent = "Automated redaction can miss identifiers. Review the preview before approving; only the scrubbed text is sent.";
 
     card.appendChild(header);
     card.appendChild(bodyPanel);
     card.appendChild(footerNotice);
+
+    // Collapsed by default so the library and program sit above the fold.
+    // The open/closed choice is a UI preference only (no clinical text is stored).
+    var OPEN_KEY = "PW_UI_REASONING_OPEN";
+    var collapseBtn = header.querySelector("button");
+    header.classList.add("cursor-pointer", "select-none");
+    function setOpen(open) {
+      bodyPanel.classList.toggle("hidden", !open);
+      footerNotice.classList.toggle("hidden", !open);
+      header.classList.toggle("border-b", open);
+      collapseBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      collapseBtn.title = open ? "Collapse" : "Expand";
+      collapseBtn.setAttribute("aria-label", (open ? "Collapse" : "Expand") + " clinical reasoning");
+      collapseBtn.querySelector("svg").style.transform = open ? "rotate(180deg)" : "";
+    }
+    var startOpen = false;
+    try { startOpen = root.localStorage && root.localStorage.getItem(OPEN_KEY) === "1"; } catch (e) { startOpen = false; }
+    setOpen(startOpen);
+    header.addEventListener("click", function () {
+      var open = collapseBtn.getAttribute("aria-expanded") !== "true";
+      setOpen(open);
+      try { if (root.localStorage) root.localStorage.setItem(OPEN_KEY, open ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+      if (open) rawTextarea.focus();
+    });
 
     if (target) target.appendChild(card);
 
@@ -295,6 +324,12 @@
         var msg = "Added " + addedCount + " exercises." + (holdCount ? " (" + holdCount + " Clinical Hold flagged)" : " Safety checks applied.");
         setStatus(msg, holdCount ? "error" : "success");
         setBusy(false);
+        // A thin result (fewer than 6) is filled out to a full program from the
+        // same notes: the matching protocol or a balanced set that favors the Starter 50.
+        if (typeof root.topUpProgramFromNotes === "function") {
+          var extra = root.topUpProgramFromNotes(payloadText, 6);
+          if (extra) setStatus(msg + " Added " + extra + " more to round out the program.", holdCount ? "error" : "success");
+        }
       })
       .catch(function (err) {
         console.error("Reasoning Engine Fetch Error:", err);

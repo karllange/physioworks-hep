@@ -135,6 +135,10 @@ test("Qualified restrictions warn instead of over-blocking (registry false posit
   assert.strictEqual(evaluateText("Without squats for 6 weeks.", byName("Squat")).status, "block");
   // Long restriction clauses do not match a short alias inside them.
   assert.notStrictEqual(evaluateText("TKA. Avoid putting pillows or towel rolls under knee to promote extension.", byName("Prone Knee Extension Hang")).status, "block");
+  // The TKA precaution is about sleeping or resting on a towel roll; quad sets over a towel roll stay allowed.
+  ["TKA. Avoid putting pillows or towel rolls under knee to promote extension.",
+   "TKA. Do not sleep or rest with a pillow or towel roll under the knee; keep the knee straight at rest to promote extension. A towel roll under the knee during quad sets is fine."]
+    .forEach(text => assert.strictEqual(evaluateText(text, byName("Quad Set with Towel Roll")).status, "ok", text));
   // Scapular drills under shoulder PROM only: caution, not block. Glenohumeral active motion still blocks.
   assert.strictEqual(evaluateText("RCR: PROM only.", byName("Scapular Retraction and Depression")).status, "warn");
   assert.strictEqual(evaluateText("RCR: PROM only.", byName("Wand Shoulder Flexion")).status, "block");
@@ -190,6 +194,104 @@ test("Compact payload round-trips 20 exercises and stays QR-sized", () => {
   assert.ok(/^[\x20-\x7e]+$/.test(enc), "ASCII only");
   const url = "https://karllange.github.io/physioworks-hep/patient.html#p=" + enc;
   assert.ok(url.length < 1200, "URL length " + url.length);
+});
+
+// --- Round Out Program suggestions (scripts/program-suggest.js) --------------
+const PWSuggest = require("../scripts/program-suggest.js");
+const suggestFor = (text, programIds) => {
+  const a = H.analyzeProtocolText(text);
+  const ctx = { surgicalSide: a.side, surgicalJoint: a.surgery && a.surgery.joint };
+  const program = (programIds || []).map(id => ({ baseId: id, name: catalog.find(e => e.id === id).name }));
+  return PWSuggest.suggest({ catalog, program, text, safety: ex => H.evaluateExercise(ex, a.rules, ctx, "Bilateral") });
+};
+
+test("Round Out: knee program adds joint above and below, nothing duplicated or blocked", () => {
+  const r = suggestFor("Right TKA, Phase 1, weeks 0-2. WBAT. Ice and elevate.", ["knee-101", "knee-102"]);
+  assert.strictEqual(r.focus, "knee");
+  assert.strictEqual(r.level, 1);
+  assert.ok(r.suggestions.length >= 6, "only " + r.suggestions.length);
+  assert.ok(r.suggestions.some(s => s.group === "above" && s.category === "hip"), "no hip suggestion");
+  assert.ok(r.suggestions.some(s => s.group === "below" && s.category === "ankle"), "no ankle suggestion");
+  const ids = r.suggestions.map(s => s.id);
+  assert.strictEqual(new Set(ids).size, ids.length, "duplicate suggestion");
+  assert.ok(!ids.includes("knee-101") && !ids.includes("knee-102"), "suggested an exercise already in the program");
+  assert.ok(r.suggestions.every(s => s.verdict.status !== "block"), "suggested a blocked exercise");
+  assert.ok(r.suggestions.every(s => s.level <= 1), "phase 1 got a harder exercise");
+});
+
+test("Round Out: covers range of motion, flexibility, and strength for the focus area", () => {
+  const r = suggestFor("Knee pain, phase 2, strengthening.", []);
+  const kinds = new Set(r.suggestions.filter(s => s.group === "focus").map(s => s.kind));
+  ["mobility", "stretch", "strength"].forEach(k => assert.ok(kinds.has(k), "missing " + k));
+  assert.ok(r.suggestions.some(s => s.group === "whole"), "no trunk or balance at phase 2");
+});
+
+test("Round Out: RCR 'PROM only' never suggests blocked active shoulder work", () => {
+  const text = "Right rotator cuff repair, Phase 1. PROM only. No AROM. No active IR.";
+  const r = suggestFor(text, []);
+  assert.strictEqual(r.focus, "shoulder");
+  assert.strictEqual(r.level, 1);
+  r.suggestions.forEach(s => assert.notStrictEqual(s.verdict.status, "block", s.name));
+  assert.ok(r.blockedCount > 0, "expected the protocol to block some shoulder exercises");
+});
+
+test("Round Out: banded and weighted work is never treated as early phase", () => {
+  catalog.filter(ex => /\b(band|dumbbell|weighted|cable)\b/i.test(ex.name) && !ex.isometric)
+    .forEach(ex => assert.ok(PWSuggest.exerciseLevel(ex) >= 2, ex.name));
+});
+
+test("Plan builder: 'TKA exercises for the right knee' builds a full protocol program", () => {
+  const text = "Okay I want to do some TKA exercises for the right knee";
+  const a = H.analyzeProtocolText(text);
+  const plan = PWSuggest.buildPlan({ catalog, registry, text, analyze: H.analyzeProtocolText,
+    safetyFor: t => { const b = H.analyzeProtocolText(t); return ex => H.evaluateExercise(ex, b.rules, { surgicalSide: b.side, surgicalJoint: b.surgery && b.surgery.joint }, "Bilateral"); },
+    safety: ex => H.evaluateExercise(ex, a.rules, {}, "Bilateral") });
+  assert.ok(plan, "no plan");
+  assert.strictEqual(plan.source, "protocol");
+  assert.match(plan.title, /TKA|Knee Arthroplasty/);
+  assert.strictEqual(plan.side, "Right");
+  assert.ok(plan.items.length >= 6, "only " + plan.items.length);
+  assert.ok(!plan.items.some(i => /knee circles/i.test(i.name)), "picked Knee Circles");
+});
+
+test("Plan builder: RCR top-up respects the protocol's No AROM precaution", () => {
+  const text = "rotator cuff repair right shoulder";
+  const safetyFor = t => { const b = H.analyzeProtocolText(t); return ex => H.evaluateExercise(ex, b.rules, { surgicalSide: b.side, surgicalJoint: b.surgery && b.surgery.joint }, "Bilateral"); };
+  const plan = PWSuggest.buildPlan({ catalog, registry, text, analyze: H.analyzeProtocolText, safetyFor, safety: safetyFor(text) });
+  assert.ok(plan && plan.protocol, "no protocol plan");
+  const check = safetyFor([text, plan.protocol.protocol_title, plan.protocol.phase, plan.protocol.precautions].join("\n"));
+  plan.items.forEach(i => assert.notStrictEqual(check(catalog.find(e => e.id === i.id)).status, "block", i.name));
+});
+
+test("Plan builder: region requests get 6+ balanced exercises, mostly Starter 50", () => {
+  const plan = PWSuggest.buildPlan({ catalog, registry, text: "low back pain program", analyze: H.analyzeProtocolText });
+  assert.ok(plan && plan.items.length >= 6);
+  const starters = plan.items.filter(i => catalog.find(e => e.id === i.id).starter).length;
+  assert.ok(starters >= plan.items.length / 2, "starters " + starters);
+  assert.strictEqual(PWSuggest.buildPlan({ catalog, registry, text: "Left quad sets and heel slides", analyze: H.analyzeProtocolText }), null);
+});
+
+// --- Patient translations (i18n/*.js) -------------------------------------------
+test("Every catalog exercise name and cue has a Spanish, Russian, and Ukrainian translation", () => {
+  const vm = require("vm");
+  const sandbox = { window: {}, document: { querySelector: () => null, head: { appendChild() {} } }, Promise };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "scripts", "i18n.js"), "utf8"), sandbox);
+  ["es", "ru", "uk"].forEach(code => {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "i18n", code + ".js"), "utf8"), sandbox);
+    const I = sandbox.PWI18N;
+    assert.ok(I.isLoaded(code), code + " did not register");
+    const missing = [];
+    catalog.forEach(ex => {
+      if (!I.hasText(code, ex.name)) missing.push(ex.name);
+      (ex.cues || []).forEach(cue => { if (!I.hasText(code, cue)) missing.push(cue); });
+    });
+    assert.deepStrictEqual(missing.slice(0, 5), [], code + ": " + missing.length + " untranslated");
+    Object.keys(I.EN_UI).forEach(key => assert.ok(I.ui(code, key) !== key, code + " missing ui " + key));
+    assert.notStrictEqual(I.freq(code, "Daily (7x/wk)"), "Daily (7x/wk)");
+    assert.notStrictEqual(I.text(code, "Perform daily within comfortable tolerance."), "Perform daily within comfortable tolerance.");
+  });
 });
 
 let failed = 0;

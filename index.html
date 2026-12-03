@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Physio Works! HEP Engine</title>
-  <!-- Tailwind CSS & Inter Font -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>PhysioWorks | HEP Builder</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <!-- Compiled Tailwind (npm run build:css) and Inter -->
+  <link rel="stylesheet" href="./styles/tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,13 +17,17 @@
   <!-- Tesseract.js: OCR stays in browser memory. Images are not uploaded. -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="./hep-safety.js"></script>
+  <script src="./clinics.js"></script>
+  <script src="./assets/drawing-fit.js"></script>
+  <script src="./scripts/figure-fit.js"></script>
+  <script src="./scripts/program-suggest.js"></script>
+  <script src="./scripts/i18n.js"></script>
+  <link rel="stylesheet" href="./styles/brand.css">
 
   <style>
-    body { font-family: 'Inter', sans-serif; }
     
     .safety-block { border-color: #b91c1c !important; background: #fef2f2 !important; }
     .safety-warn { border-color: #b45309 !important; background: #fffbeb !important; }
-    .phi-warning { font-size: 11px; font-weight: 600; color: #9a3412; }
     #printQrCode img, #printQrCode canvas { width: 160px !important; height: 160px !important; image-rendering: pixelated; }
 
     /* Print Engine: Clean, High-Contrast B&W Laser Handout */
@@ -45,18 +52,30 @@
       }
       .exercise-card { display: block !important; background: #fff !important; box-shadow: none !important; }
       .print-photo {
-        width: 1.45in;
-        height: 1.45in;
-        aspect-ratio: 1 / 1;
-        object-fit: contain;
-        object-position: center;
+        width: 2.2in;
+        height: 1.65in;
+        aspect-ratio: 4 / 3;
         background: #ffffff !important;
-        border: 1px solid #111827 !important;
+        border: 1px solid #C5CAD3 !important;
+        border-radius: 8px;
         box-shadow: none !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       .print-border { border: 1px solid #1f2937 !important; }
+      .print-doc-title { font-size: 16pt; font-weight: 700; letter-spacing: -0.01em; color: #000; }
+      .print-card { padding: 0.16in 0.18in; border: 1px solid #9CA3AF; border-radius: 10px; }
+      .print-num { display: inline-flex; align-items: center; justify-content: center; width: 0.3in; height: 0.3in; border-radius: 50%; border: 1.5px solid #111827; font-weight: 700; font-size: 11pt; flex: 0 0 0.3in; }
+      .print-side { font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4B5563; }
+      .print-name { font-size: 13.5pt; font-weight: 700; line-height: 1.2; color: #000; }
+      .print-dose { margin-top: 0.1in; border-collapse: collapse; width: 100%; max-width: 4.6in; }
+      .print-dose th { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563; text-align: left; padding: 3px 8px; border-bottom: 1px solid #D1D5DB; }
+      .print-dose td { font-size: 11.5pt; font-weight: 700; padding: 4px 8px; color: #000; }
+      .print-dose th + th, .print-dose td + td { border-left: 1px solid #D1D5DB; }
+      .print-cues { margin-top: 0.08in; padding-left: 1.1em; list-style: disc; font-size: 10pt; line-height: 1.45; color: #1F2937; }
+      .print-callout { padding: 0.14in 0.18in; border: 2px solid #111827; border-radius: 10px; }
+      .print-callout-title { font-size: 9pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #111827; }
+      .print-callout-item { font-size: 11pt; font-weight: 600; color: #000; }
       .print-shadow-none, .alpine-panel, .btn-alpine, #catalogList > div { box-shadow: none !important; background: #fff !important; background-image: none !important; }
       .speed-lines { display: none !important; }
     }
@@ -70,158 +89,160 @@
     .dictate-live { animation: dictatePulse 1.3s ease-out infinite; }
 
     :root {
-      --surface-bg: #F8FAFC;
-      --surface-card: #FFFFFF;
-      --surface-subtle: #F1F5F9;
-      --border-subtle: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --fjord: #0F172A;
-      --fjord-deep: #1E3A5F;
-      --navy-accent: #1E3A5F;
-      --ink: #0F172A;
-      --ink-muted: #475569;
-      --signal: #B91C1C;
-      --signal-hover: #991B1B;
+      --surface-bg: var(--pw-surface);
+      --surface-card: var(--pw-card);
+      --surface-subtle: var(--pw-subtle);
+      --border-subtle: var(--pw-line);
+      --border-strong: var(--pw-line-strong);
+      --fjord: var(--pw-ink);
+      --fjord-deep: var(--pw-blue);
+      --navy-accent: var(--pw-blue);
+      --ink: var(--pw-ink);
+      --ink-muted: var(--pw-muted);
+      --signal: var(--pw-blue);
+      --signal-hover: var(--pw-blue-hover);
     }
     @media screen {
       body {
         background-color: var(--surface-bg);
+        background-image: radial-gradient(1200px 400px at 50% -120px, rgba(5, 39, 170, 0.05), transparent 70%);
+        background-repeat: no-repeat;
         color: var(--ink);
-        -webkit-font-smoothing: antialiased;
       }
-      .clinic-header {
-        position: relative;
-        background: #FFFFFF;
-        border-top: 3px solid var(--navy-accent);
-        border-bottom: 1px solid var(--border-strong);
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      }
-      .brand-mark {
-        display: inline-block;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        font-size: 1.2rem;
-        line-height: 1.15;
-        color: var(--navy-accent);
-      }
-      .brand-sub {
-        color: var(--ink-muted);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-      }
+      .clinic-header { position: sticky; }
       .header-tool {
         background: var(--surface-subtle);
-        border: 1px solid var(--border-strong);
-        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
         color: var(--ink);
       }
-      .header-tool span { color: var(--ink-muted); }
+      .header-tool label, .header-tool > span { color: var(--ink-muted); }
       .alpine-panel {
         background: var(--surface-card);
-        border: 1px solid var(--border-strong);
-        border-radius: 8px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--pw-radius-lg);
+        box-shadow: var(--pw-shadow-sm);
       }
       .panel-label {
-        font-size: 10px;
-        font-weight: 700;
+        font-size: 11.5px;
+        font-weight: 600;
         letter-spacing: 0.07em;
         text-transform: uppercase;
         color: var(--ink-muted);
       }
-      .dose-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+      .dose-chips { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 5px; }
       .dose-chips span {
-        font-size: 10px;
-        font-weight: 600;
-        color: var(--navy-accent);
-        background: var(--surface-subtle);
-        border: 1px solid var(--border-subtle);
-        border-radius: 4px;
-        padding: 2px 6px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .dose-chips span + span::before {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #B5BCCF;
+        margin: 0 8px 2px;
+        vertical-align: middle;
       }
       .btn-alpine {
         background: #FFFFFF;
-        color: var(--navy-accent);
+        color: var(--ink);
         border: 1px solid var(--border-strong);
-        border-radius: 6px;
+        border-radius: 8px;
+        font-weight: 600;
+        box-shadow: var(--pw-shadow-xs);
+      }
+      .btn-alpine:hover { border-color: var(--pw-blue); color: var(--pw-blue); }
+      .btn-add {
+        background: var(--pw-blue-50);
+        color: var(--pw-blue);
+        border: 1px solid transparent;
+        border-radius: 8px;
         font-weight: 600;
       }
-      .btn-alpine:hover { background: var(--surface-subtle); border-color: var(--navy-accent); }
+      .btn-add:hover { background: var(--pw-blue); color: #FFFFFF; }
       main h2, main h3 { color: var(--fjord); }
-      main .text-slate-400 { color: #64748B; }
-      main .text-slate-500 { color: #475569; }
-      main .text-slate-600 { color: #334155; }
+      main .text-slate-400 { color: var(--pw-faint); }
+      main .text-slate-500 { color: var(--pw-muted); }
+      main .text-slate-600 { color: var(--pw-ink-2); }
       main .text-slate-700,
       main .text-slate-800 { color: var(--ink); }
-      #catalogList > div,
+      #catalogList > div.bg-white,
       #activeProgramList > div.bg-white {
         background: #FFFFFF;
         border: 1px solid var(--border-subtle);
-        border-radius: 6px;
+        border-radius: var(--pw-radius);
         box-shadow: none;
+        transition: border-color 140ms ease, box-shadow 140ms ease;
       }
-      #catalogList > div:hover,
-      #activeProgramList > div.bg-white:hover { border-color: var(--navy-accent); }
+      #catalogList > div.bg-white:hover,
+      #activeProgramList > div.bg-white:hover {
+        border-color: var(--pw-blue-200);
+        box-shadow: var(--pw-shadow-sm);
+      }
       .diagram-frame {
         background: #FFFFFF;
-        border: 1px solid var(--border-strong);
-        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
       }
       .frost-chip,
       .badge-selected {
         background: var(--surface-subtle);
-        color: var(--navy-accent);
-        border: 1px solid var(--border-strong);
+        color: var(--ink-muted);
+        border: 0;
         border-radius: 4px;
-      }
-      .clinic-header .badge-selected {
-        background: var(--surface-subtle);
-        color: var(--navy-accent);
-        border: 1px solid var(--border-strong);
+        font-size: 10px !important;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
       .filter-pill,
       .side-toggle {
         background: #FFFFFF;
-        color: #334155;
+        color: var(--pw-ink-2);
         border: 1px solid var(--border-strong);
-        border-radius: 6px;
+        border-radius: 999px;
+        font-weight: 550;
       }
+      .side-toggle { border-radius: 7px; }
       .filter-pill:hover,
       .side-toggle:hover {
-        border-color: var(--navy-accent);
-        color: var(--navy-accent);
+        border-color: var(--pw-blue);
+        color: var(--pw-blue);
       }
       .filter-pill.active,
       .side-toggle.active {
-        background: var(--navy-accent);
+        background: var(--pw-blue);
         color: #FFFFFF;
-        border-color: var(--navy-accent);
+        border-color: var(--pw-blue);
+        box-shadow: 0 1px 2px rgba(5, 39, 170, 0.25);
       }
       .btn-signal,
       .btn-metal {
         color: #FFFFFF;
         font-weight: 600;
-        border-radius: 6px;
+        border-radius: 8px;
         border: 1px solid transparent;
       }
-      .btn-signal { background: var(--signal); }
-      .btn-signal:hover { background: var(--signal-hover); }
-      .btn-metal { background: var(--navy-accent); }
-      .btn-metal:hover { background: #152C49; }
+      .btn-signal, .btn-metal { background: var(--pw-blue); box-shadow: 0 1px 2px rgba(5, 39, 170, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+      .btn-signal:hover, .btn-metal:hover { background: var(--pw-blue-hover); }
       #protocolPresetSelect,
       #clinicSelect {
-        background: #FFFFFF;
+        background-color: #FFFFFF;
         color: var(--ink);
         border: 1px solid var(--border-strong);
-        border-radius: 6px;
-        font-weight: 600;
+        border-radius: 8px;
+        font-weight: 550;
+        font-size: 13px;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
       }
+      #protocolPresetSelect:focus, #clinicSelect:focus { border-color: var(--pw-blue); box-shadow: var(--pw-ring); }
       #protocolPresetSelect optgroup {
         font-weight: 700;
-        letter-spacing: 0.04em;
-        color: var(--navy-accent);
+        color: var(--pw-blue);
         background: var(--surface-subtle);
       }
       #protocolPresetSelect option { color: var(--ink); background: #FFFFFF; }
@@ -229,15 +250,18 @@
       .notes-box {
         background: var(--surface-subtle);
         color: var(--ink);
-        border: 1px solid var(--border-strong);
-        border-left: 3px solid var(--navy-accent);
-        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        border-left: 3px solid var(--pw-blue);
+        border-radius: 8px;
       }
+      #patientNotesInput:focus { background: #FFFFFF; }
       #activeProgramList input,
       #activeProgramList select {
         color: var(--ink);
         background: #FFFFFF;
         border-color: var(--border-strong);
+        border-radius: 6px;
+        font-variant-numeric: tabular-nums;
       }
     }
   </style>
@@ -245,48 +269,52 @@
 <body class="text-[#1A2C3F] min-h-screen flex flex-col">
 
   <!-- ================= HEADER (NO-PRINT) ================= -->
-  <header class="clinic-header no-print sticky top-0 z-30">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-baseline gap-2.5">
-        <span class="brand-mark">PhysioWorks</span>
-        <p class="brand-sub">Clinical HEP Builder</p>
-      </div>
-      <div class="header-tool flex items-center p-1 space-x-1.5">
-        <span class="text-[11px] font-semibold px-2 uppercase tracking-wider">Code</span>
-        <input type="text" id="lookupCodeInput" placeholder="PW-XXXX"
-               class="w-24 px-2 py-1 text-xs font-mono font-semibold uppercase bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#1E3A5F] text-center">
-        <button onclick="loadProgramByCode()" class="btn-alpine px-2.5 py-1 text-xs transition">Load</button>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <div class="header-tool hidden sm:flex items-center p-1">
-          <span class="text-[11px] font-semibold px-2 uppercase tracking-wider">Active</span>
-          <span id="headerCodeBadge" class="px-2 py-0.5 rounded text-xs font-mono font-bold text-[#1E3A5F] bg-white border border-slate-200">PW-NEW</span>
+  <header class="clinic-header pw-header no-print sticky top-0 z-30">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5">
+      <h1 class="sr-only">PhysioWorks HEP Builder</h1>
+      <a href="./index.html" class="flex items-center gap-3.5 shrink-0" aria-label="PhysioWorks HEP Builder home">
+        <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks" class="pw-logo" width="114" height="40">
+        <span class="pw-divider hidden sm:block" aria-hidden="true"></span>
+        <span class="pw-product hidden sm:block">HEP Builder</span>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="header-tool flex items-center gap-1 p-1">
+          <label for="lookupCodeInput" class="text-[11px] font-semibold pl-2 pr-1 uppercase tracking-wider">Open</label>
+          <input type="text" id="lookupCodeInput" placeholder="PW-XXXX" autocomplete="off" spellcheck="false"
+                 class="w-[5.75rem] px-2 py-1.5 text-xs font-mono font-semibold uppercase bg-white border border-[#CFD5E3] rounded-md text-pw-ink focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700 text-center">
+          <button onclick="loadProgramByCode()" class="btn-metal px-3 py-1.5 text-xs transition">Load</button>
         </div>
-        <button onclick="resetProgram()" class="btn-alpine text-xs px-3 py-1.5 transition">New</button>
+        <div class="hidden md:flex items-center gap-2 pl-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-pw-muted">Active</span>
+          <span id="headerCodeBadge" class="px-2 py-1 rounded-md text-xs font-mono font-bold text-blue-700 bg-blue-50 border border-blue-100">PW-NEW</span>
+        </div>
+        <button onclick="resetProgram()" class="btn-alpine text-xs px-3.5 py-2 transition">New Program</button>
       </div>
     </div>
   </header>
 
   <!-- ================= PRINT-ONLY HEADER ================= -->
-  <div class="print-only page-break-avoid p-4 border-b-2 border-slate-900">
-    <div class="flex justify-between items-start">
+  <div class="print-only page-break-avoid px-4 pt-4 pb-3">
+    <div class="flex justify-between items-start gap-6 pb-3 border-b border-slate-400">
       <div>
-        <h1 class="text-2xl font-black text-slate-900 whitespace-nowrap"><span class="text-blue-700">Physio</span> Works <span class="text-red-600">!</span> Physical Therapy</h1>
-        <p class="text-sm font-bold text-slate-700" id="printClinicLocation">Silverdale Clinic</p>
-        <p class="text-sm text-slate-600 font-medium">Home Exercise & Rehabilitation Prescription</p>
+        <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks Physical Therapy" class="pw-print-logo">
+        <p class="print-doc-title mt-3" id="printDocTitle">Home Exercise Program</p>
+        <p class="text-[10pt] font-semibold text-slate-700 mt-0.5" id="printClinicLocation">Silverdale Clinic</p>
+        <p class="text-[10pt] text-slate-700 mt-0.5" id="printClinicPhone"></p>
       </div>
-      <div class="text-right flex items-center space-x-4">
-        <div id="printQrCode" class="border border-slate-300 p-1 flex items-center justify-center" style="width:172px;height:172px"></div>
-        <div>
-          <div class="text-xs uppercase font-bold text-slate-500">Access Code</div>
-          <div id="printCodeDisplay" class="text-2xl font-mono font-black text-slate-900">PW-0000</div>
-          <div class="text-[10px] text-slate-500 mt-1">Scan for mobile video clips</div>
-          <div id="printQrFallback" class="hidden text-[10px] text-slate-700 mt-1 max-w-[220px] break-all"></div>
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <div class="text-[7.5pt] uppercase font-bold tracking-[0.08em] text-slate-500" id="printAccessLabel">Access Code</div>
+          <div id="printCodeDisplay" class="text-[20pt] leading-tight font-mono font-bold text-slate-900">PW-0000</div>
+          <div class="text-[8.5pt] text-slate-600 mt-1 max-w-[2.2in]" id="printScanText">Scan the code or enter it at the patient page to see your program on your phone.</div>
+          <div id="printQrFallback" class="hidden text-[8pt] text-slate-700 mt-1 max-w-[2.4in] break-all"></div>
         </div>
+        <div id="printQrCode" class="border border-slate-300 rounded p-1 flex items-center justify-center" style="width:172px;height:172px"></div>
       </div>
     </div>
-    <div class="page-break-avoid mt-3 p-2 bg-slate-100 border border-slate-300 rounded text-xs" id="printTherapistNotesContainer">
-      <strong>Therapist Instructions: </strong><span id="printNotesText">Perform gently within pain tolerance.</span>
+    <div class="page-break-avoid mt-3 px-3 py-2 border-l-[3px] border-slate-900 bg-slate-50 text-[10.5pt]" id="printTherapistNotesContainer">
+      <span class="block text-[7.5pt] uppercase font-bold tracking-[0.08em] text-slate-500" id="printNotesLabel">From your therapist</span>
+      <span id="printNotesText">Perform gently within pain tolerance.</span>
     </div>
   </div>
 
@@ -296,129 +324,146 @@
     <!-- Clinical Reasoning (PHI scrub -> Gemini -> routine); mounted by scripts/reasoning-ui.js -->
     <div id="reasoningEngineMount" class="min-w-0 min-[900px]:col-span-2"></div>
 
-    <section class="alpine-panel flex flex-col gap-3 p-4 min-w-0">
-      <h2 class="text-sm font-bold tracking-wide text-[#11224A] uppercase">Exercise Library</h2>
+    <section class="alpine-panel flex flex-col gap-3 p-4 sm:p-5 min-w-0 min-[900px]:sticky min-[900px]:top-[84px] min-[900px]:self-start min-[900px]:h-[calc(100vh-104px)]">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="pw-title">Exercise Library</h2>
+        <span id="catalogCount" class="pw-eyebrow tabular" aria-live="polite"></span>
+      </div>
       <div class="space-y-3">
         <div class="flex flex-wrap items-center gap-2">
-          <div class="relative flex-1 min-w-[220px]">
-            <input type="text" id="searchInput" oninput="filterCatalog()" placeholder="Search name, body area, or shorthand (neck, ankle, core)..." 
-                   class="w-full pl-8 pr-4 py-2 bg-white border border-slate-300 rounded-md text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] focus:border-[#1E3A5F] transition">
-            <svg class="w-4 h-4 absolute left-2.5 top-2.5 text-slate-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+          <div class="relative basis-full">
+            <input type="search" id="searchInput" oninput="filterCatalog()" aria-label="Search the exercise library" placeholder="Search exercises, body areas, or shorthand like SLR, TKE, cuff" 
+                   class="w-full pl-9 pr-4 py-2.5 bg-white border border-[#CFD5E3] rounded-lg text-sm text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 transition">
+            <svg class="w-4 h-4 absolute left-3 top-3 text-slate-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
           </div>
-          <div class="shrink-0 inline-flex rounded-md">
-            <button type="button" id="dictatePlanBtn" onclick="toggleDictatePlan()" aria-pressed="false" title="Voice dictation is off until you confirm: Chrome sends the audio to Google. Say no patient names or DOBs."
-                    class="relative whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 bg-[#1E3A5F] hover:bg-[#152C49] text-white font-semibold text-xs rounded-l-md transition">
-              <span id="dictateLiveDot" class="hidden absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-white"></span>
-              <span id="dictatePlanIcon" class="text-[11px] uppercase tracking-wider opacity-80" aria-hidden="true">Mic</span>
-              <span id="dictatePlanLabel">Dictate Plan</span>
-            </button>
-            <button type="button" onclick="openDictatePasteModal()" title="Paste an eval plan"
-                    class="whitespace-nowrap px-2.5 py-2 bg-[#1E3A5F] hover:bg-[#152C49] text-white font-semibold text-xs rounded-r-md border-l border-slate-500/50 transition">
-              Paste
-            </button>
-          </div>
-          <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2 bg-white border border-slate-300 hover:border-[#1E3A5F] hover:text-[#1E3A5F] text-slate-700 font-semibold text-xs rounded-md transition">
-            + Custom
+          <button type="button" id="openPlanBtn" onclick="openDictatePasteModal()" title="Dictate or paste an eval plan, review it, then add it to the program"
+                  class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[13px] rounded-lg transition">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
+            <span>Dictate or Paste Plan</span>
           </button>
-          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-md transition">
+          <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
+            Custom Exercise
+          </button>
+          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5H5.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V7l-4.5-4.5Z"/><path d="M11.5 2.5V7H16M7 11h6M7 14h4"/></svg>
             <span>Ingest MD Protocol</span>
           </button>
         </div>
 
-        <div id="dictateTranscriptPill" class="hidden items-center gap-2 max-w-full rounded-full bg-slate-900 text-white px-3 py-1.5 text-xs shadow-sm" aria-live="polite">
-          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-red-500 animate-pulse"></span>
-          <span id="dictateTranscriptText" class="truncate"></span>
-        </div>
-        <p id="dictateParseBadge" class="hidden max-w-full truncate rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600" aria-live="polite"></p>
 
         <!-- Filter Chips: Full Clinic Body Map -->
         <div class="flex flex-wrap gap-1.5" id="filterPillsContainer">
-          <button onclick="setFilter('all')" class="filter-pill active px-3 py-1 text-xs font-semibold transition">All</button>
-          <button onclick="setFilter('starter')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Starter 50</button>
-          <button onclick="setFilter('knee')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Knee</button>
-          <button onclick="setFilter('hip')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Hip</button>
-          <button onclick="setFilter('shoulder')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Shoulder</button>
-          <button onclick="setFilter('lumbar')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Spine</button>
-          <button onclick="setFilter('cervical')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Cervical</button>
-          <button onclick="setFilter('thoracic')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Thoracic</button>
-          <button onclick="setFilter('core')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Core</button>
-          <button onclick="setFilter('ankle')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Ankle</button>
-          <button onclick="setFilter('balance')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Balance</button>
-          <button onclick="setFilter('elbow_wrist')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Elbow/Wrist</button>
-          <button onclick="setFilter('hand')" class="filter-pill px-3 py-1 text-xs font-semibold transition">Hand</button>
+          <button onclick="setFilter('all')" class="filter-pill active px-3.5 py-1.5 text-[13px] transition">All</button>
+          <button onclick="setFilter('starter')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Starter 50</button>
+          <button onclick="setFilter('knee')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Knee</button>
+          <button onclick="setFilter('hip')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Hip</button>
+          <button onclick="setFilter('shoulder')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Shoulder</button>
+          <button onclick="setFilter('lumbar')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Spine</button>
+          <button onclick="setFilter('cervical')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Cervical</button>
+          <button onclick="setFilter('thoracic')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Thoracic</button>
+          <button onclick="setFilter('core')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Core</button>
+          <button onclick="setFilter('ankle')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Ankle</button>
+          <button onclick="setFilter('balance')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Balance</button>
+          <button onclick="setFilter('elbow_wrist')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Elbow/Wrist</button>
+          <button onclick="setFilter('hand')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Hand</button>
         </div>
       </div>
 
       <!-- Catalog Cards Scroll Area -->
-      <div id="catalogList" class="space-y-2 overflow-y-auto max-h-[calc(100vh-320px)] pr-1">
+      <div id="catalogList" class="space-y-2 overflow-y-auto -mr-2 pr-2 flex-1 min-h-0 max-h-[70vh] min-[900px]:max-h-none" aria-busy="true">
+          <div class="pw-skeleton-card" aria-hidden="true"><span class="pw-skel w-16 h-12"></span><span class="pw-skel w-16 h-12"></span><span class="flex-1 space-y-2"><span class="pw-skel block h-3.5 w-2/5"></span><span class="pw-skel block h-3 w-3/5"></span></span></div>
+          <div class="pw-skeleton-card" aria-hidden="true"><span class="pw-skel w-16 h-12"></span><span class="pw-skel w-16 h-12"></span><span class="flex-1 space-y-2"><span class="pw-skel block h-3.5 w-2/5"></span><span class="pw-skel block h-3 w-3/5"></span></span></div>
+          <div class="pw-skeleton-card" aria-hidden="true"><span class="pw-skel w-16 h-12"></span><span class="pw-skel w-16 h-12"></span><span class="flex-1 space-y-2"><span class="pw-skel block h-3.5 w-2/5"></span><span class="pw-skel block h-3 w-3/5"></span></span></div>
+          <div class="pw-skeleton-card" aria-hidden="true"><span class="pw-skel w-16 h-12"></span><span class="pw-skel w-16 h-12"></span><span class="flex-1 space-y-2"><span class="pw-skel block h-3.5 w-2/5"></span><span class="pw-skel block h-3 w-3/5"></span></span></div>
+          <div class="pw-skeleton-card" aria-hidden="true"><span class="pw-skel w-16 h-12"></span><span class="pw-skel w-16 h-12"></span><span class="flex-1 space-y-2"><span class="pw-skel block h-3.5 w-2/5"></span><span class="pw-skel block h-3 w-3/5"></span></span></div>
+          <span class="sr-only">Loading exercise library</span>
       </div>
     </section>
 
-    <section class="alpine-panel flex flex-col min-h-[70vh] min-[900px]:h-[calc(100vh-120px)] min-w-0">
-      <div class="p-4 border-b border-[#E2E8F0] space-y-2">
+    <section class="alpine-panel flex flex-col min-w-0 min-[900px]:self-start">
+      <div class="p-4 sm:p-5 border-b border-[#E4E8F1] space-y-3.5">
           <div class="flex justify-between items-center gap-2">
-            <h2 class="text-sm font-bold text-[#11224A] uppercase tracking-wide flex items-center gap-2">
+            <h2 class="pw-title flex items-center gap-2">
               <span>Program</span>
-              <span id="activeCountBadge" class="badge-selected text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+              <span id="activeCountBadge" class="pw-count">0</span>
             </h2>
-            <button onclick="generateFreshCode()" class="text-xs font-semibold text-[#11224A] hover:underline">New Code</button>
+            <div class="flex items-center gap-4">
+            <button type="button" onclick="openRoundOutModal()" class="btn-add inline-flex items-center gap-2 px-3.5 py-2 text-[13px]"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 2.5 6.5 10 10.5l7.5-4L10 2.5Z"/><path d="M2.5 10 10 14l7.5-4M2.5 13.5 10 17.5l7.5-4"/></svg> Round Out Program</button>
+            <button onclick="generateFreshCode()" class="text-[13px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-2">Generate New Code</button>
+            </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <label class="block space-y-1">
+            <span class="panel-label">Program Title</span>
+            <input type="text" id="programTitleInput" placeholder="e.g. Knee Rehabilitation, Phase 1"
+                   class="pw-field w-full px-3 py-2.5 text-[15px] font-semibold">
+          </label>
+          <p class="phi-warning" id="phiWarningProgram" title="Share links remove names, dates, phone numbers, emails, MRNs, and addresses.">No patient names or DOBs in the title, notes, or custom exercise names. Share links strip identifiers automatically.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-3">
             <label class="block space-y-1">
               <span class="panel-label">Protocol</span>
-              <select id="protocolPresetSelect" onchange="applyProtocolPreset()" aria-label="Load protocol preset" class="w-full text-xs px-2.5 py-2 focus:outline-none">
-                <option value="">Load Protocol Preset...</option>
+              <select id="protocolPresetSelect" onchange="applyProtocolPreset()" aria-label="Load protocol preset" class="w-full px-3 py-2 focus:outline-none">
+                <option value="">Load protocol preset…</option>
               </select>
             </label>
             <label class="block space-y-1">
               <span class="panel-label">Clinic</span>
-              <select id="clinicSelect" aria-label="Clinic location" class="w-full text-sm px-3 py-1.5 focus:outline-none">
+              <select id="clinicSelect" aria-label="Clinic location" class="w-full px-3 py-2 focus:outline-none">
                 <option value="Silverdale">Silverdale Clinic</option>
                 <option value="Kent">Kent Clinic</option>
               </select>
             </label>
+            <label class="block space-y-1">
+              <span class="panel-label">Patient Language</span>
+              <select id="patientLangSelect" aria-label="Patient language for the handout and patient page" onchange="onPatientLanguageChange()" class="pw-field w-full px-3 py-2 text-[13px] font-semibold">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="ru">Русский</option>
+                <option value="uk">Українська</option>
+              </select>
+            </label>
           </div>
 
-          <p class="phi-warning" id="phiWarningProgram">⚠️ No patient names or DOBs in the title, notes, or custom exercise names. Share links remove names, dates, phone numbers, emails, MRNs, and addresses.</p>
-          <input type="text" id="programTitleInput" placeholder="Program Title (e.g. Knee Rehabilitation - Phase 1). No patient names or DOBs" 
-                 class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
-
           <div class="space-y-1.5">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Clinical Directives & Precautions</p>
+            <p class="panel-label">Clinical Directives &amp; Precautions</p>
             <div id="directiveChipList" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <textarea id="patientNotesInput" rows="2" placeholder="Therapist instructions for patient. No patient names or DOBs..." 
-                    class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+          <label class="block space-y-1">
+            <span class="panel-label">Instructions for the Patient</span>
+            <textarea id="patientNotesInput" rows="2" placeholder="e.g. Perform daily within comfortable tolerance."
+                      class="w-full px-3 py-2 text-[13px] focus:outline-none focus:ring-4 focus:ring-blue-700/10"></textarea>
+          </label>
           <div id="safetyPanel" class="hidden rounded-lg border px-3 py-2 text-[11px] space-y-1" aria-live="polite"></div>
         </div>
 
         <!-- Selected Exercises List -->
-        <div id="activeProgramList" class="flex-1 p-3 overflow-y-auto space-y-2.5">
-          <div id="emptyProgramState" class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400">
-            <p class="text-sm font-medium text-[#11224A]">No exercises added yet.</p>
-            <p class="text-xs text-slate-400 mt-1">Select movements from the catalog or load a protocol preset.</p>
+        <div id="activeProgramList" class="p-3 sm:p-4 space-y-3 min-h-[300px]">
+          <div id="emptyProgramState" class="h-full min-h-[280px] flex flex-col items-center justify-center text-center p-8">
+            <img src="assets/brand/physioworks-mark.png" alt="" aria-hidden="true" class="w-12 h-12 opacity-90 mb-4">
+            <p class="text-sm font-semibold text-pw-ink">No exercises added yet</p>
+            <p class="text-xs text-pw-muted mt-1.5 max-w-[280px] leading-relaxed">Add movements from the library, dictate a plan, or load a protocol preset. Then use Round Out Program to fill in the joint above and below.</p>
           </div>
         </div>
 
         <!-- Builder Actions Footer -->
-        <div class="p-4 border-t border-slate-200 bg-slate-50 rounded-b-xl space-y-2">
+        <div class="pw-action-bar bg-[#F7F9FC] p-4 border-t border-[#E4E8F1] rounded-b-[14px] space-y-2">
           <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" onclick="openSaveTemplateModal()" class="btn-alpine w-full py-2 px-2 text-xs transition">Save &amp; Export Program</button>
-            <button type="button" onclick="exportClinicTemplates()" class="btn-alpine w-full py-2 px-2 text-xs transition">Export Templates JSON</button>
+            <button type="button" onclick="openSaveTemplateModal()" class="btn-alpine w-full py-2.5 px-2 text-[13px] transition">Save &amp; Export Program</button>
+            <button type="button" onclick="exportClinicTemplates()" class="btn-alpine w-full py-2.5 px-2 text-[13px] transition">Export Templates JSON</button>
           </div>
           <div class="grid grid-cols-3 gap-1.5">
-            <button onclick="copyEmrSnippet()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-xs transition">
+            <button onclick="copyEmrSnippet()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-[13px] transition">
               <span id="copyEmrBtnText">Copy EMR Note</span>
             </button>
-            <button onclick="triggerPrintHandout()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-xs transition">
+            <button onclick="triggerPrintHandout()" class="btn-metal w-full flex items-center justify-center py-2.5 px-2 text-[13px] transition">
               Print Handout
             </button>
-            <button onclick="previewPatientView()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-xs transition">
+            <button onclick="previewPatientView()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-[13px] transition">
               Patient View
             </button>
           </div>
-          <p class="text-[11px] text-center text-slate-500 font-medium">Auto-saves to code and generates the EMR note.</p>
+          <p class="text-[11px] text-center text-pw-muted">Auto-saves to the access code and generates the EMR note.</p>
         </div>
     </section>
 
@@ -433,11 +478,11 @@
       </div>
       <label class="block space-y-1">
         <span class="text-xs font-semibold text-slate-600">Template Title</span>
-        <input id="templateTitleInput" required placeholder="Balance Progression - Level 2 (no patient names)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
+        <input id="templateTitleInput" required placeholder="Balance Progression - Level 2 (no patient names)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white">
       </label>
       <label class="block space-y-1">
         <span class="text-xs font-semibold text-slate-600">Category</span>
-        <input id="templateCategoryInput" list="templateCategoryList" required placeholder="Balance" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
+        <input id="templateCategoryInput" list="templateCategoryList" required placeholder="Balance" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white">
         <datalist id="templateCategoryList">
           <option value="Shoulder"></option>
           <option value="Knee"></option>
@@ -449,7 +494,7 @@
       </label>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeSaveTemplateModal()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900">Cancel</button>
-        <button type="submit" class="px-3 py-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs rounded-lg">Save Template</button>
+        <button type="submit" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg">Save Template</button>
       </div>
     </form>
   </div>
@@ -460,21 +505,45 @@
   <!-- ================= DICTATE / PASTE PLAN MODAL ================= -->
   <div id="dictatePasteModal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dictatePasteTitle">
     <div class="absolute inset-0 bg-slate-900/40" onclick="closeDictatePasteModal()"></div>
-    <form id="dictatePasteForm" onsubmit="submitDictatePaste(event)" class="relative bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-xl p-5 space-y-4">
+    <form id="dictatePasteForm" onsubmit="submitDictatePaste(event)" class="relative bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-200 shadow-xl p-5 sm:p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 id="dictatePasteTitle" class="text-base font-bold text-slate-900">Dictate or Paste Eval Plan</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Paste an eval blurb or type the plan. Exercise names, side, dosing, and precautions are picked up automatically.</p>
-          <p class="phi-warning mt-1">⚠️ No patient names or DOBs.</p>
+          <h2 id="dictatePasteTitle" class="text-lg font-bold tracking-[-0.01em] text-pw-ink">Dictate or Paste the Plan</h2>
+          <p class="text-[13px] text-pw-muted mt-1 leading-relaxed">Talk, type, or paste. You can stop and start dictating as often as you like, and edit the text before anything is added. Exercise names, side, dosing, and precautions are picked up automatically.</p>
         </div>
-        <button type="button" onclick="closeDictatePasteModal()" class="text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="Close">✕</button>
+        <button type="button" onclick="closeDictatePasteModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </div>
-      <textarea id="dictatePasteInput" rows="6" required oninput="previewDictationDraft()" placeholder="Left quad set and right straight leg raise. Ice and elevate. Chin tuck stretch."
-                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
-      <p id="dictateParsePreview" class="hidden rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600" aria-live="polite"></p>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" id="dictatePlanBtn" onclick="toggleDictatePlan()" aria-pressed="false"
+                class="relative inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[13px] rounded-full transition">
+          <span id="dictateLiveDot" class="hidden h-2.5 w-2.5 rounded-full bg-white animate-pulse"></span>
+          <span id="dictatePlanIcon"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></span>
+          <span id="dictatePlanLabel">Start dictating</span>
+        </button>
+        <p id="dictateMicStatus" class="text-[12.5px] text-pw-muted" aria-live="polite">Mic is off.</p>
+        <button type="button" onclick="clearDictateDraft()" class="ml-auto text-[13px] font-semibold text-pw-muted hover:text-pw-ink">Clear text</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="dictatePasteInput" class="panel-label block">Plan text</label>
+        <textarea id="dictatePasteInput" rows="7" oninput="previewDictationDraft()" placeholder="e.g. Left quad sets and right straight leg raise, 3 sets of 10. Heel slides. Ice and elevate."
+                  class="pw-field w-full px-3.5 py-3 text-[14px] leading-relaxed"></textarea>
+        <p id="dictateLiveText" class="hidden text-[13px] italic text-blue-700" aria-live="polite"></p>
+        <p class="phi-warning">No patient names or DOBs. With the mic on, Chrome sends the audio to Google.</p>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="panel-label">What will be added</p>
+        <p id="dictateParsePreview" class="hidden rounded-xl border border-[#E4E8F1] bg-[#F7F9FC] px-3.5 py-2.5 text-[13px] leading-relaxed text-pw-ink-2" aria-live="polite"></p>
+        <p id="dictateParseEmpty" class="text-[13px] text-pw-muted">Nothing yet. Exercises and directives you mention will show here.</p>
+      </div>
+
+      <div id="dictateUnresolved" class="hidden space-y-2" aria-live="polite"></div>
+
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeDictatePasteModal()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900">Cancel</button>
-        <button type="submit" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg transition shadow-sm">Parse Routine</button>
+        <button type="button" onclick="closeDictatePasteModal()" class="btn-alpine px-4 py-2.5 text-[13px]">Cancel</button>
+        <button type="submit" id="dictateSubmitBtn" class="btn-metal px-5 py-2.5 text-[13px]">Add to Program</button>
       </div>
     </form>
   </div>
@@ -488,7 +557,7 @@
           <h2 id="protocolIngestTitle" class="text-base font-bold text-slate-900">Surgeon Protocol &amp; Fax Ingestion Engine</h2>
           <p class="text-xs text-slate-500 mt-0.5">Extract procedure, phase, restrictions, and permitted exercises from an inbound protocol. Nothing is added until you apply it.</p>
         </div>
-        <button type="button" onclick="closeProtocolIngestModal()" class="text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="Close">✕</button>
+        <button type="button" onclick="closeProtocolIngestModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </div>
 
       <div class="flex gap-1 bg-slate-100 p-1 rounded-lg" role="tablist">
@@ -498,17 +567,17 @@
 
       <div id="protocolPastePanel" class="space-y-1.5">
         <label for="protocolPasteInput" class="text-xs font-semibold text-slate-600">Paste raw text from inbound fax, CimFAX OCR, or surgeon discharge orders</label>
-        <p class="phi-warning">⚠️ No patient names or DOBs. Delete the patient header before pasting; only the protocol is needed.</p>
+        <p class="phi-warning">No patient names or DOBs. Delete the patient header before pasting; only the protocol is needed.</p>
         <textarea id="protocolPasteInput" rows="8" placeholder="Right TKA, Phase 1, Weeks 0-2. WBAT. Flexion limited to 90°. Ice and elevate. Quad sets, heel slides, patellar mobs, ankle pumps."
-                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white"></textarea>
       </div>
 
       <div id="protocolUploadPanel" class="hidden space-y-3">
         <input type="file" id="protocolCameraInput" accept="image/*" capture="environment" class="hidden" onchange="onProtocolCameraChange(event)">
         <input id="protocolFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,image/*,application/pdf" class="hidden" onchange="onProtocolFileChange(event)">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button type="button" onclick="openProtocolCamera()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition">📷 Take Photo with Camera</button>
-          <button type="button" onclick="openProtocolFilePicker()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-lg shadow-sm transition">📁 Choose Saved Image / PDF</button>
+          <button type="button" onclick="openProtocolCamera()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a1.5 1.5 0 0 1 1.5-1.5h2l1.2-2h4.6l1.2 2h2A1.5 1.5 0 0 1 17 7v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5V7Z"/><circle cx="10" cy="10.5" r="3"/></svg> Take Photo with Camera</button>
+          <button type="button" onclick="openProtocolFilePicker()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-lg shadow-sm transition"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6A1.5 1.5 0 0 1 4 4.5h3.5l2 2H16A1.5 1.5 0 0 1 17.5 8v6.5A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5V6Z"/></svg> Choose Saved Image / PDF</button>
         </div>
         <p class="text-[11px] text-slate-500">Photos are read on this device with local OCR. They are not uploaded.</p>
         <div id="protocolDropZone"
@@ -535,13 +604,13 @@
         <label for="protocolReviewInput" class="block space-y-1">
           <span class="text-xs font-semibold text-slate-600">Protocol Text</span>
           <textarea id="protocolReviewInput" rows="6" placeholder="Recognized text appears here for a quick check before it is applied."
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white"></textarea>
         </label>
         <p id="protocolFileStatus" class="text-xs text-slate-500">No document staged.</p>
       </div>
 
       <div class="flex justify-end">
-        <button type="button" onclick="parseProtocolFromModal()" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition">⚡ Parse Protocol &amp; Restrictions</button>
+        <button type="button" onclick="parseProtocolFromModal()" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition">Parse Protocol &amp; Restrictions</button>
       </div>
 
       <div id="protocolPreview" class="hidden border border-slate-200 rounded-xl bg-slate-50 p-3 space-y-3">
@@ -562,8 +631,41 @@
           <ul id="protocolPreviewExercises" class="mt-1 space-y-1 text-xs text-slate-700"></ul>
         </div>
         <div class="flex justify-end pt-1">
-          <button type="button" id="applyProtocolBtn" onclick="applySurgeonProtocolToRoutine()" class="px-3 py-2 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs rounded-lg shadow-sm transition">Apply to Routine</button>
+          <button type="button" id="applyProtocolBtn" onclick="applySurgeonProtocolToRoutine()" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs rounded-lg shadow-sm transition">Apply to Routine</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ROUND OUT PROGRAM MODAL ================= -->
+  <div id="roundOutModal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="roundOutTitle">
+    <div class="absolute inset-0 bg-slate-900/40" onclick="closeRoundOutModal()"></div>
+    <div class="relative bg-white w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-slate-200 shadow-xl">
+      <div class="p-5 sm:p-6 pb-4 border-b border-[#E4E8F1] space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 id="roundOutTitle" class="text-lg font-bold tracking-[-0.01em] text-pw-ink">Round Out the Program</h2>
+            <p class="hidden sm:block text-[13px] text-pw-muted mt-1 leading-relaxed max-w-[560px]">Draft suggestions from the library for the focus area and the joints above and below, matched to the phase. Protocol restrictions are applied. Review each one; nothing is added until you choose.</p>
+          </div>
+          <button type="button" onclick="closeRoundOutModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+        </div>
+        <div class="flex flex-wrap items-end gap-4">
+          <label class="block space-y-1">
+            <span class="panel-label block">Focus area</span>
+            <select id="roundOutFocus" onchange="renderRoundOut()" class="pw-field px-3 py-2 text-[13px] font-semibold min-w-[180px]"></select>
+          </label>
+          <div class="space-y-1">
+            <span class="panel-label block">Level</span>
+            <div id="roundOutLevel" class="inline-flex rounded-lg border border-[#CFD5E3] p-0.5 bg-[#F5F7FB]" role="group" aria-label="Exercise level"></div>
+          </div>
+          <p id="roundOutDetected" class="hidden sm:block text-[12.5px] text-pw-muted pb-2"></p>
+        </div>
+      </div>
+      <div id="roundOutList" class="flex-1 overflow-y-auto p-5 sm:p-6 pt-4 space-y-5"></div>
+      <div class="p-4 sm:px-6 border-t border-[#E4E8F1] bg-[#F7F9FC] rounded-b-2xl flex flex-wrap items-center gap-3">
+        <p id="roundOutNote" class="text-[12.5px] text-pw-muted mr-auto"></p>
+        <button type="button" onclick="closeRoundOutModal()" class="btn-alpine px-4 py-2.5 text-[13px]">Cancel</button>
+        <button type="button" id="roundOutAddBtn" onclick="applyRoundOut()" class="btn-metal px-5 py-2.5 text-[13px] disabled:opacity-50">Add selected</button>
       </div>
     </div>
   </div>
@@ -577,27 +679,27 @@
           <h2 id="customExerciseTitle" class="text-base font-bold text-slate-900">Add Custom Exercise</h2>
           <p class="text-xs text-slate-500 mt-0.5">Clinic dosing is applied from the movement type.</p>
         </div>
-        <button type="button" onclick="closeCustomExerciseModal()" class="text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="Close">✕</button>
+        <button type="button" onclick="closeCustomExerciseModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </div>
 
       <label class="block space-y-1">
         <span class="text-xs font-semibold text-slate-600">Exercise Name</span>
-        <span class="phi-warning block">⚠️ No patient names or DOBs.</span>
+        <span class="phi-warning block">No patient names or DOBs.</span>
         <input id="customExerciseName" required placeholder="e.g. Seated Hamstring Stretch"
-               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
+               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white">
       </label>
 
       <div class="grid grid-cols-2 gap-3">
         <label class="block space-y-1">
           <span class="text-xs font-semibold text-slate-600">Movement Type</span>
-          <select id="customExerciseType" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          <select id="customExerciseType" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
             <option value="strength">Strength</option>
             <option value="stretch">Stretch</option>
           </select>
         </label>
         <label class="block space-y-1">
           <span class="text-xs font-semibold text-slate-600">Side</span>
-          <select id="customExerciseSide" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          <select id="customExerciseSide" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
             <option value="Bilateral">Bilateral</option>
             <option value="Left">Left</option>
             <option value="Right">Right</option>
@@ -608,12 +710,12 @@
       <label class="block space-y-1">
         <span class="text-xs font-semibold text-slate-600">Therapist Cues</span>
         <textarea id="customExerciseCues" rows="3" placeholder="One cue per line"
-                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white"></textarea>
       </label>
 
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" onclick="closeCustomExerciseModal()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900">Cancel</button>
-        <button type="submit" class="px-3 py-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs rounded-lg transition shadow-sm">Add to Routine</button>
+        <button type="submit" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg transition shadow-sm">Add to Routine</button>
       </div>
     </form>
   </div>
@@ -658,6 +760,12 @@
       return `${preset.icon} ${preset.text}`;
     }
 
+    // Stored directive strings keep their legacy leading pictograph (share links and saved
+    // programs match on the exact string). Strip it only when the text is shown or exported.
+    function displayDirective(text) {
+      return String(text || "").replace(/^[^\p{L}\p{N}(\[]+\s*/u, "").trim();
+    }
+
     function toggleClinicalDirective(id) {
       const preset = clinicalDirectivePresets.find(item => item.id === id);
       if (!preset) return;
@@ -679,10 +787,8 @@
         button.type = "button";
         button.setAttribute("aria-pressed", active ? "true" : "false");
         button.title = preset.text;
-        button.className = active
-          ? "badge-selected px-2 py-1 rounded-full text-[11px] font-bold"
-          : "px-2 py-1 rounded-full text-[11px] font-semibold border border-[#E2E8EB] bg-[#E2E8EB] text-[#1D354E]";
-        button.textContent = `${active ? "☑" : "☐"} ${preset.icon} ${preset.label}`;
+        button.className = "directive-chip" + (active ? " is-on" : "");
+        button.textContent = preset.label;
         button.addEventListener("click", () => toggleClinicalDirective(preset.id));
         container.appendChild(button);
       });
@@ -691,8 +797,11 @@
         button.type = "button";
         button.title = text;
         button.setAttribute("aria-pressed", "true");
-        button.className = "badge-selected px-2 py-1 rounded-full text-[11px] font-bold max-w-[240px] truncate";
-        button.textContent = "☑ " + text;
+        button.className = "directive-chip is-on max-w-[260px]";
+        const label = document.createElement("span");
+        label.className = "truncate";
+        label.textContent = displayDirective(text);
+        button.appendChild(label);
         button.addEventListener("click", () => {
           currentProgramState.directives = currentProgramState.directives.filter(item => item !== text);
           renderDirectiveChips();
@@ -708,6 +817,7 @@
         if (event.key === "Escape") {
           closeCustomExerciseModal();
           closeDictatePasteModal();
+          closeRoundOutModal();
           closeSaveTemplateModal();
           closeProtocolIngestModal();
         }
@@ -900,6 +1010,7 @@
       if (img.dataset.regionFallback === "1") {
         img.dataset.regionFallback = "";
         img.onerror = null;
+        if (typeof pwResetFigureFit === "function") pwResetFigureFit(img);
         img.src = clinicalPlaceholderSrc({
           id: img.dataset.exId || "",
           name: img.dataset.exName || "",
@@ -928,9 +1039,9 @@
     function ownedDrawingFrames(ex) {
       const photos = (ex.photos || []).filter(Boolean).map(String);
       const captured = photos.filter(src => src.startsWith("data:") || src.startsWith("blob:"));
-      if (captured.length) return captured.slice(0, 2);
+      if (captured.length) return [...new Set(captured)].slice(0, 2);
       const webps = photos.filter(src => /^assets\/.+\.webp(\?|$)/i.test(src));
-      if (webps.length) return webps.slice(0, 2);
+      if (webps.length) return [...new Set(webps)].slice(0, 2);
       if (/^assets\/.+\.webp(\?|$)/i.test(String(ex.image_url || ""))) return [String(ex.image_url)];
       return [];
     }
@@ -968,16 +1079,20 @@
       };
     }
 
-    function exerciseFigureTags(ex, className) {
+    // aspect: frame width / height, used to crop the empty space around a drawing.
+    function exerciseFigureTags(ex, className, aspect = 4 / 3) {
       const subject = figureSubject(ex);
       const owned = ownedDrawingFrames(subject);
       const frames = owned.length ? owned : [clinicalPlaceholderSrc(subject)];
+      const alt = subject.name ? `${subject.name} illustration` : "";
       return frames.map(src => {
         const webp = /^assets\/.+\.webp(\?|$)/i.test(src);
         const fallback = webp
           ? ` data-region-fallback="1" data-ex-id="${escapeHtml(subject.id || subject.baseId || "")}" data-ex-name="${escapeHtml(subject.name || "")}" data-ex-category="${escapeHtml(subject.category || "")}" data-ex-region="${escapeHtml(subject.region || "")}"`
           : "";
-        return `<img src="${escapeHtml(src)}" data-fallbacks=""${fallback} alt="" class="diagram-frame ${className} ${photoFitClass(src)}" onerror="advanceExerciseImage(this)">`;
+        const fit = webp && typeof pwFigureFit === "function" ? pwFigureFit(src, aspect) : { cls: photoFitClass(src), style: "" };
+        const style = fit.style ? ` style="${fit.style}"` : "";
+        return `<img src="${escapeHtml(src)}" data-fallbacks=""${fallback} alt="${escapeHtml(alt)}" decoding="async" class="diagram-frame ${className} ${fit.cls} bg-white"${style} onerror="advanceExerciseImage(this)">`;
       }).join("");
     }
 
@@ -1096,6 +1211,7 @@
         title: document.getElementById("programTitleInput").value,
         notes: document.getElementById("patientNotesInput").value,
         directives: [...currentProgramState.directives],
+        lang: patientLanguage(),
         safetyContext: { ...safetyContext },
         exercises: currentProgram.map(item => {
           const copy = { ...item };
@@ -1127,6 +1243,8 @@
       currentAccessCode = data.code;
       document.getElementById("headerCodeBadge").textContent = currentAccessCode;
       document.getElementById("clinicSelect").value = data.clinic || "Silverdale";
+      document.getElementById("patientLangSelect").value = PWI18N.normCode(data.lang || "en");
+      onPatientLanguageChange();
       document.getElementById("programTitleInput").value = data.title || "";
       document.getElementById("patientNotesInput").value = data.notes || "";
       currentProgramState.directives = Array.isArray(data.directives) ? [...data.directives] : [];
@@ -1149,8 +1267,22 @@
     function setFilter(filterType) {
       currentFilter = filterType;
       document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
-      if (event && event.target) event.target.classList.add('active');
+      if (typeof event !== "undefined" && event && event.target && event.target.classList) event.target.classList.add('active');
+      else {
+        const pill = document.querySelector(`.filter-pill[onclick="setFilter('${filterType}')"]`);
+        if (pill) pill.classList.add('active');
+      }
       renderCatalog();
+    }
+
+    function clearCatalogSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      currentSearchTerm = "";
+      currentFilter = "all";
+      document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.toggle('active', btn.getAttribute('onclick') === "setFilter('all')"));
+      renderCatalog();
+      input.focus();
     }
 
     function filterCatalog() {
@@ -1296,7 +1428,7 @@
     function skippedSummary(skipped) {
       if (!skipped.length) return "";
       const names = [...new Set(skipped.map(entry => entry.name))];
-      return " ⛔ Not added (blocked by restrictions): " + names.join(", ") + ". Use Override in the catalog to add one deliberately.";
+      return " Not added (blocked by restrictions): " + names.join(", ") + ". Use Override in the catalog to add one deliberately.";
     }
 
     function normalizedExerciseName(name) {
@@ -1341,12 +1473,17 @@
         analysis.side && analysis.side !== "Unknown" ? analysis.side : (analysis.surgery ? "side not stated" : ""),
         analysis.phase ? analysis.phase.label : ""
       ].filter(Boolean).join(" \u00b7 ");
-      panel.className = "rounded-lg border px-3 py-2 text-[11px] space-y-1 " + (rules.some(r => r.severity === "block") ? "safety-block" : "safety-warn");
+      const hasBlock = rules.some(r => r.severity === "block");
+      let blockedCount = 0;
+      try { blockedCount = catalogData.filter(ex => evaluateSafety(ex, "Bilateral").status === "block").length; } catch (e) { blockedCount = 0; }
+      panel.className = "rounded-lg border px-3.5 py-3 text-[12.5px] leading-relaxed space-y-1.5 " + (hasBlock ? "safety-block" : "safety-warn");
       panel.innerHTML = `
-        <p class="font-bold uppercase tracking-wide text-[10px] text-slate-700">Active safety rules${header ? ": " + escapeHtml(header) : ""}</p>
-        ${analysis.warnings.map(w => `<p class="font-semibold text-amber-800">\u26a0\ufe0f ${escapeHtml(w)}</p>`).join("")}
-        ${sources.length ? `<ul class="list-disc list-inside text-slate-700">${sources.map(src => `<li>${escapeHtml(src)}</li>`).join("")}</ul>` : ""}
-        <p class="text-slate-500">Blocked exercises need a clinician override note before they can be added, printed, or shared.</p>
+        <p class="panel-label" style="color:${hasBlock ? "#991B1B" : "#92400E"}">Protocol safety check${header ? ": " + escapeHtml(header) : ""}</p>
+        ${analysis.warnings.map(w => `<p class="font-semibold text-amber-800"><span class="pw-tag pw-tag-warn">Check</span>${escapeHtml(w)}</p>`).join("")}
+        ${sources.length ? `<p class="text-slate-700">Restrictions found in the protocol and your notes:</p><ul class="list-disc pl-5 text-slate-800 space-y-0.5">${sources.map(src => `<li>${escapeHtml(src)}</li>`).join("")}</ul>` : ""}
+        <p class="text-slate-600">${hasBlock
+          ? `${blockedCount ? `${blockedCount} library exercise${blockedCount === 1 ? " conflicts" : "s conflict"} with these and ${blockedCount === 1 ? "is" : "are"} marked <strong>Blocked</strong>. ` : "Exercises that conflict are marked <strong>Blocked</strong>. "}They are left out automatically. To include one anyway, click <strong>Override</strong> on it and type your clinical reason; the reason is listed in the EMR note.`
+          : "Exercises that need care are marked <strong>Caution</strong>. They can still be added."}</p>
       `;
     }
 
@@ -1403,6 +1540,7 @@
     function renderCatalog() {
       const container = document.getElementById("catalogList");
       container.innerHTML = "";
+      container.removeAttribute("aria-busy");
 
       const filtered = catalogData.filter(item => {
         const matchesCategory = (currentFilter === 'all') || 
@@ -1412,8 +1550,29 @@
         return matchesCategory && matchesSearch;
       });
 
+      const countLabel = document.getElementById("catalogCount");
+      if (countLabel) {
+        const scoped = currentSearchTerm || currentFilter !== "all";
+        countLabel.textContent = scoped
+          ? `${filtered.length} of ${catalogData.length} exercises`
+          : `${catalogData.length} exercises`;
+      }
+
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">No exercises found matching criteria.</div>`;
+        const query = document.getElementById("searchInput").value.trim();
+        const pill = document.querySelector('.filter-pill.active');
+        const area = currentFilter !== "all" && pill ? pill.textContent.trim() : "";
+        const what = query ? `“${escapeHtml(query)}”` : "this filter";
+        container.innerHTML = `
+          <div class="pw-empty">
+            <svg class="w-9 h-9 mx-auto text-blue-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5"/></svg>
+            <p class="mt-3 text-sm font-semibold text-pw-ink">No matches for ${what}${area ? ` in ${escapeHtml(area)}` : ""}</p>
+            <p class="mt-1 text-xs text-pw-muted max-w-[280px] mx-auto leading-relaxed">Try a body area or shorthand such as “knee”, “SLR”, or “rotator cuff”, or add it as a custom exercise.</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+              <button type="button" onclick="clearCatalogSearch()" class="btn-alpine px-3 py-1.5 text-xs">Clear search</button>
+              <button type="button" onclick="openCustomExerciseModal()" class="btn-add px-3 py-1.5 text-xs">Add custom exercise</button>
+            </div>
+          </div>`;
         return;
       }
 
@@ -1423,9 +1582,9 @@
         const blockReasons = uniqueReasons(safety, "block");
         const warnReasons = uniqueReasons(safety, "warn");
         const safetyBadge = safety.status === "block"
-          ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-700 text-white" title="${escapeHtml(blockReasons.map(reasonText).join(" "))}">BLOCKED</span>`
+          ? `<span class="pw-tag pw-tag-block" title="${escapeHtml(blockReasons.map(reasonText).join(" "))}">BLOCKED</span>`
           : safety.status === "warn"
-            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-white" title="${escapeHtml(warnReasons.map(reasonText).join(" "))}">CAUTION</span>`
+            ? `<span class="pw-tag pw-tag-warn" title="${escapeHtml(warnReasons.map(reasonText).join(" "))}">CAUTION</span>`
             : "";
         const safetyLine = safety.status === "block"
           ? `<p class="text-[11px] text-red-800 font-semibold mt-1">${escapeHtml(reasonText(blockReasons[0]))}</p>`
@@ -1437,15 +1596,15 @@
           : ex.type === "strength"
             ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STRENGTH</span>`
             : "";
-        const thumbs = exerciseFigureTags(ex, "w-16 h-12 flex-shrink-0");
+        const thumbs = exerciseFigureTags(ex, "w-[96px] h-[72px] sm:w-[128px] sm:h-[96px] flex-shrink-0");
         const card = document.createElement("div");
-        card.className = "bg-white p-3 flex flex-wrap items-center justify-between gap-2 transition" + (safety.status === "block" ? " border-l-4 safety-block" : safety.status === "warn" ? " border-l-4 safety-warn" : "");
+        card.className = "bg-white p-3 sm:p-3.5 flex items-center justify-between gap-3 transition" + (safety.status === "block" ? " border-l-4 safety-block" : safety.status === "warn" ? " border-l-4 safety-warn" : "");
         card.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div class="flex gap-1 flex-shrink-0">${thumbs}</div>
+          <div class="flex items-center gap-4 min-w-0 flex-1">
+            <div class="pw-thumbs flex gap-1 flex-shrink-0">${thumbs}</div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
-                <h3 class="text-sm font-bold text-[#11224A]">${ex.name}</h3>
+                <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug">${escapeHtml(ex.name)}</h3>
                 ${typeBadge}
                 ${ex.starter ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STARTER</span>` : ''}
                 <span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">${escapeHtml(ex.movementType || "")}</span>
@@ -1459,8 +1618,8 @@
               ${safetyLine}
             </div>
           </div>
-          <button onclick="requestAddToProgram('${ex.id}')" class="${safety.status === "block" ? "px-3 py-1.5 text-xs font-bold rounded border border-red-700 text-red-800 bg-white" : "btn-alpine px-3 py-1.5 text-xs"} shrink-0 transition">
-            ${safety.status === "block" ? "Override…" : "+ Add"}
+          <button onclick="requestAddToProgram('${ex.id}')" class="${safety.status === "block" ? "px-3.5 py-2 text-[13px] font-semibold rounded-lg border border-red-700 text-red-800 bg-white hover:bg-red-50" : "btn-add px-4 py-2 text-[13px]"} shrink-0 transition">
+            ${safety.status === "block" ? "Override…" : "Add"}
           </button>
         `;
         container.appendChild(card);
@@ -1828,6 +1987,8 @@
     function resetProgram() {
       if (confirm("Clear current builder and start new routine?")) {
         clearProgram();
+        const langSelect = document.getElementById("patientLangSelect");
+        if (langSelect) langSelect.value = "en";
         generateFreshCode();
       }
     }
@@ -1848,9 +2009,9 @@
           <span class="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">${tags}</span>
         </span>`;
       if (loaded) {
-        return `<div class="flex items-center gap-2 rounded-lg border border-[#1D354E] bg-slate-50 px-2 py-1.5">${body}<span class="shrink-0 text-[10px] font-bold text-[#1D354E]">Loaded</span></div>`;
+        return `<div class="flex items-center gap-2 rounded-lg border border-[#0527AA] bg-slate-50 px-2 py-1.5">${body}<span class="shrink-0 text-[10px] font-bold text-[#0527AA]">Loaded</span></div>`;
       }
-      return `<button type="button" onclick="swapProgramMatch('${instanceId}', '${exercise.id}')" class="flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-left hover:border-[#1D354E]">${body}</button>`;
+      return `<button type="button" onclick="swapProgramMatch('${instanceId}', '${exercise.id}')" class="flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-left hover:border-[#0527AA]">${body}</button>`;
     }
 
     function renderMatchPicker(item) {
@@ -1878,11 +2039,10 @@
           <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">${query.trim() ? "Library search" : "Closest library matches"}</p>
           ${rows}
           <input type="search" data-match-search="${escapeHtml(item.uniqueInstanceId)}" value="${escapeHtml(query)}" oninput="setMatchQuery('${item.uniqueInstanceId}', this.value)" placeholder="Search the exercise library" class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-[11px]">
-          <button type="button" onclick="keepDictatedAsCustom('${item.uniqueInstanceId}')" class="w-full text-left px-2 py-1.5 rounded-lg border border-dashed border-slate-300 text-[11px] font-semibold text-slate-700 hover:bg-white">Keep as Custom Exercise ('${escapeHtml(dictated)}')</button>
         </div>` : "";
       return `
         <div class="space-y-1.5">
-          <button type="button" onclick="toggleMatchPicker('${item.uniqueInstanceId}')" class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-[#1D354E] hover:bg-slate-200" aria-expanded="${options.open ? "true" : "false"}">Swap Match / Options</button>
+          <button type="button" onclick="toggleMatchPicker('${item.uniqueInstanceId}')" class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-[#0527AA] hover:bg-slate-200" aria-expanded="${options.open ? "true" : "false"}">Swap Match / Options</button>
           ${panel}
         </div>`;
     }
@@ -1990,12 +2150,12 @@
         const safety = itemSafety(item);
         const blockReasons = uniqueReasons(safety, "block");
         const warnReasons = uniqueReasons(safety, "warn");
-        row.className = "bg-white p-3 rounded-lg border shadow-sm space-y-2 " +
-          (safety.status === "block" ? "border-2 safety-block" : safety.status === "warn" ? "safety-warn" : "border-[#B8C5CB]");
+        row.className = "bg-white p-3.5 rounded-lg border shadow-sm space-y-3 " +
+          (safety.status === "block" ? "border-2 safety-block" : safety.status === "warn" ? "safety-warn" : "border-[#E4E8F1]");
         const safetyHtml = safety.status === "ok" && !item.override ? "" : `
           <div class="text-[11px] space-y-0.5" data-safety-status="${safety.status}">
-            ${blockReasons.map(r => `<p class="text-red-800 font-semibold">⛔ ${escapeHtml(reasonText(r))}</p>`).join("")}
-            ${warnReasons.slice(0, 3).map(r => `<p class="text-amber-800">⚠️ ${escapeHtml(reasonText(r))}</p>`).join("")}
+            ${blockReasons.map(r => `<p class="text-red-800 font-semibold"><span class="pw-tag pw-tag-block">Blocked</span>${escapeHtml(reasonText(r))}</p>`).join("")}
+            ${warnReasons.slice(0, 3).map(r => `<p class="text-amber-800"><span class="pw-tag pw-tag-warn">Caution</span>${escapeHtml(reasonText(r))}</p>`).join("")}
             ${warnReasons.length > 3 ? `<p class="text-amber-800">+${warnReasons.length - 3} more caution(s)</p>` : ""}
             ${item.override
               ? `<p class="font-bold text-slate-900 bg-yellow-100 border border-yellow-400 rounded px-1.5 py-0.5" data-override-note>Clinician override: ${escapeHtml(item.override.note)}</p>`
@@ -2012,64 +2172,68 @@
             <div class="${figureCount === 1 ? "" : "grid grid-cols-2 gap-1.5"}">
               ${photoBoxes}
             </div>
-            <button type="button" onclick="snapCustomDemo('${item.uniqueInstanceId}')" class="inline-flex items-center gap-1 px-2 py-1 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[10px] rounded-lg">${(item.demoPhotos || 0) === 1 ? "📷 Snap Finish" : "📷 Snap Demo"}</button>
+            <button type="button" onclick="snapCustomDemo('${item.uniqueInstanceId}')" class="inline-flex items-center gap-1 px-2 py-1 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[10px] rounded-lg">${(item.demoPhotos || 0) === 1 ? "Snap Finish Photo" : "Snap Demo Photo"}</button>
           </div>
           ` : ""}
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
-              ${item.baseId === "custom" ? "" : exerciseFigureTags(item, "w-14 h-12 flex-shrink-0")}
-              <span class="text-xs font-bold text-slate-400 font-mono">#${index + 1}</span>
-              <span class="text-xs font-bold text-[#1D354E] truncate">${escapeHtml(item.name)}</span>
+              ${item.baseId === "custom" ? "" : exerciseFigureTags(item, "w-[72px] h-[54px] flex-shrink-0")}
+              <span class="text-xs font-semibold text-pw-muted font-mono tabular">${String(index + 1).padStart(2, "0")}</span>
+              <span class="text-[15px] font-semibold tracking-[-0.01em] text-pw-ink leading-snug min-w-0 sm:truncate">${escapeHtml(item.name)}</span>
             </div>
             <div class="flex items-center shrink-0">
-              <button type="button" onclick="moveProgramItemUp(${index})" ${index === 0 ? "disabled" : ""} title="Move up" class="text-xs text-slate-500 hover:text-slate-800 font-bold px-1 disabled:opacity-30 disabled:cursor-not-allowed">▲</button>
-              <button type="button" onclick="moveProgramItemDown(${index})" ${index === currentProgram.length - 1 ? "disabled" : ""} title="Move down" class="text-xs text-slate-500 hover:text-slate-800 font-bold px-1 disabled:opacity-30 disabled:cursor-not-allowed">▼</button>
-              <button type="button" onclick="removeFromProgram('${item.uniqueInstanceId}')" class="text-xs text-red-500 hover:text-red-700 font-bold px-1.5">✕</button>
+              <button type="button" onclick="moveProgramItemUp(${index})" ${index === 0 ? "disabled" : ""} title="Move up" aria-label="Move up" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5 10 8l4.5 4.5"/></svg></button>
+              <button type="button" onclick="moveProgramItemDown(${index})" ${index === currentProgram.length - 1 ? "disabled" : ""} title="Move down" aria-label="Move down" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg></button>
+              <button type="button" onclick="removeFromProgram('${item.uniqueInstanceId}')" title="Remove" aria-label="Remove exercise" class="pw-icon-btn is-danger"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>
             </div>
           </div>
           ${renderMatchPicker(item)}
           ${item.note ? `<p class="text-[11px] text-slate-600">Spoken cues: ${escapeHtml(item.note)}</p>` : ""}
           ${safetyHtml}
 
+          <div class="grid grid-cols-1 sm:grid-cols-[auto,minmax(0,1fr)] gap-x-4 gap-y-3 items-end pt-3 border-t border-[#EEF1F6]">
           <!-- Lateral Selector Chips -->
-          <div class="flex items-center space-x-1">
-            <span class="text-[10px] text-slate-400 font-semibold uppercase mr-1">Side:</span>
+          <div>
+            <span class="panel-label block mb-1">Side</span>
+            <div class="flex items-center gap-1">
             ${['Left', 'Right', 'Bilateral'].map(side => `
               <button type="button" onclick="setSide('${item.uniqueInstanceId}', '${side}')" 
-                      class="side-toggle px-2 py-0.5 text-[10px] rounded font-semibold transition ${item.side === side ? 'active' : ''}">
+                      aria-pressed="${item.side === side ? 'true' : 'false'}" class="side-toggle px-3 py-2 text-xs font-semibold transition ${item.side === side ? 'active' : ''}">
                 ${side}
               </button>
             `).join('')}
-            ${item.side === "Unilateral" ? `<span class="side-toggle active px-2 py-0.5 text-[10px] rounded font-semibold">One side</span>` : ""}
+            ${item.side === "Unilateral" ? `<span class="side-toggle active px-2.5 py-1 text-xs font-semibold">One side</span>` : ""}
+            </div>
           </div>
 
           <!-- Dosing Preset -->
-          <div class="pt-1 border-t border-slate-100">
-            <label class="text-[10px] text-slate-400 font-semibold uppercase block mb-0.5">Preset Dose:</label>
-            <select data-dose-for="${item.uniqueInstanceId}" onchange="applyDosingPreset('${item.uniqueInstanceId}', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded px-1.5 py-1 text-[11px] font-medium text-slate-700">
+          <div class="min-w-0">
+            <label class="panel-label block mb-1">Dose Preset</label>
+            <select data-dose-for="${item.uniqueInstanceId}" aria-label="Dose preset for ${escapeHtml(item.name)}" onchange="applyDosingPreset('${item.uniqueInstanceId}', this.value)" class="pw-field w-full px-2.5 py-2 text-[13px] font-medium">
               ${dosingPresets.map(preset => `
                 <option value="${preset.id}" ${selectedDosePresetId(item) === preset.id ? "selected" : ""}>${preset.label}</option>
               `).join("")}
             </select>
           </div>
+          </div>
 
           <!-- Parameter Fields -->
-          <div class="grid grid-cols-4 gap-2 text-[11px]">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div>
-              <label class="text-slate-400 font-medium block">Sets</label>
-              <input type="number" value="${item.sets}" onchange="updateDosing('${item.uniqueInstanceId}', 'sets', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-center font-bold">
+              <label class="panel-label block mb-1">Sets</label>
+              <input type="number" value="${item.sets}" aria-label="Sets for ${escapeHtml(item.name)}" onchange="updateDosing('${item.uniqueInstanceId}', 'sets', this.value)" class="pw-field w-full px-1.5 py-1.5 text-center text-[13px] font-semibold tabular">
             </div>
             <div>
-              <label class="text-slate-400 font-medium block">Reps</label>
-              <input type="number" value="${item.reps}" onchange="updateDosing('${item.uniqueInstanceId}', 'reps', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-center font-bold">
+              <label class="panel-label block mb-1">Reps</label>
+              <input type="number" value="${item.reps}" aria-label="Reps for ${escapeHtml(item.name)}" onchange="updateDosing('${item.uniqueInstanceId}', 'reps', this.value)" class="pw-field w-full px-1.5 py-1.5 text-center text-[13px] font-semibold tabular">
             </div>
             <div>
-              <label class="text-slate-400 font-medium block">Hold</label>
-              <input type="text" value="${escapeHtml(formatHold(item.hold))}" onchange="updateDosing('${item.uniqueInstanceId}', 'hold', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-center font-bold">
+              <label class="panel-label block mb-1">Hold</label>
+              <input type="text" value="${escapeHtml(formatHold(item.hold))}" aria-label="Hold for ${escapeHtml(item.name)}" onchange="updateDosing('${item.uniqueInstanceId}', 'hold', this.value)" class="pw-field w-full px-1.5 py-1.5 text-center text-[13px] font-semibold tabular">
             </div>
             <div>
-              <label class="text-slate-400 font-medium block">Freq</label>
-              <input type="text" value="${escapeHtml(item.freq)}" onchange="updateDosing('${item.uniqueInstanceId}', 'freq', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-center font-medium">
+              <label class="panel-label block mb-1">Freq</label>
+              <input type="text" value="${escapeHtml(item.freq)}" aria-label="Frequency for ${escapeHtml(item.name)}" onchange="updateDosing('${item.uniqueInstanceId}', 'freq', this.value)" class="pw-field w-full px-1.5 py-1.5 text-center text-[13px] font-medium">
             </div>
           </div>
         `;
@@ -2099,7 +2263,7 @@
       if (currentProgramState.directives.length > 0) {
         snippet += `CLINICAL DIRECTIVES & PRECAUTIONS:\n`;
         currentProgramState.directives.forEach(directive => {
-          snippet += `- ${directive}\n`;
+          snippet += `- ${displayDirective(directive)}\n`;
         });
       }
       if (notes) snippet += `Therapist Notes: ${notes}\n`;
@@ -2139,7 +2303,7 @@
       const { program, removed } = scrubbedShareProgram();
       const fit = forQr ? shareFragmentForQr(program) : { encoded: HEPSafety.encodeCompactProgram(program), dropped: [] };
       return {
-        url: patientPageBase() + "#p=" + fit.encoded + "&code=" + encodeURIComponent(code),
+        url: patientPageBase() + "#p=" + fit.encoded + "&code=" + encodeURIComponent(code) + (patientLanguage() !== "en" ? "&lang=" + patientLanguage() : ""),
         removed,
         dropped: fit.dropped
       };
@@ -2188,20 +2352,51 @@
       return { rendered, link };
     }
 
+    // Patient language: the handout and the patient page use it; the builder stays in English.
+    function patientLanguage() {
+      const select = document.getElementById("patientLangSelect");
+      return window.PWI18N ? PWI18N.normCode(select ? select.value : "en") : "en";
+    }
+
+    function onPatientLanguageChange() {
+      const code = patientLanguage();
+      if (code !== "en" && window.PWI18N) PWI18N.load(code);
+      saveCurrentProgramLocally();
+    }
+
     function triggerPrintHandout() {
       if (currentProgram.length === 0) {
         alert("Please add exercises before printing.");
         return;
       }
+      const lang = patientLanguage();
+      if (lang !== "en" && window.PWI18N && !PWI18N.isLoaded(lang)) {
+        PWI18N.load(lang).then(() => triggerPrintHandout());
+        return;
+      }
       if (!confirmSafeToShare("Printing")) return;
 
       saveCurrentProgramLocally();
+      const T = {
+        ui: (key, vars) => PWI18N.ui(lang, key, vars),
+        text: value => window.PWI18N ? PWI18N.text(lang, value) : value,
+        freq: value => window.PWI18N ? PWI18N.freq(lang, value) : value,
+        side: value => window.PWI18N ? PWI18N.side(lang, value) : value,
+        hold: value => window.PWI18N ? PWI18N.hold(lang, value) : value
+      };
 
       const clinic = document.getElementById("clinicSelect").value;
-      document.getElementById("printClinicLocation").textContent = `${clinic} Location`;
+      document.getElementById("printDocTitle").textContent = T.ui("homeExerciseProgram");
+      document.getElementById("printAccessLabel").textContent = T.ui("accessCode");
+      document.getElementById("printScanText").textContent = T.ui("scanText");
+      document.getElementById("printNotesLabel").textContent = T.ui("fromTherapist");
+      document.getElementById("printClinicLocation").textContent = `${T.ui("brandLine")} · ${T.ui("clinicName", { clinic })}`;
+      const printContact = typeof pwClinicContact === "function" ? pwClinicContact(clinic) : { phone: "" };
+      document.getElementById("printClinicPhone").textContent = printContact.phone ? T.ui("questionsCall", { phone: printContact.phone }) : "";
       document.getElementById("printCodeDisplay").textContent = currentAccessCode;
-      
-      const notes = document.getElementById("patientNotesInput").value || "Perform daily within comfortable tolerance.";
+
+      const typedNotes = document.getElementById("patientNotesInput").value;
+      const notes = typedNotes ? T.text(typedNotes) : T.ui("defaultNotes");
       document.getElementById("printNotesText").textContent = notes;
 
       renderPrintQr(currentAccessCode);
@@ -2211,11 +2406,11 @@
 
       if (currentProgramState.directives.length > 0) {
         const callout = document.createElement("div");
-        callout.className = "page-break-avoid p-3 border-4 border-slate-900 rounded-lg";
+        callout.className = "page-break-avoid print-callout";
         callout.innerHTML = `
-          <p class="text-sm font-black uppercase tracking-wide text-slate-900">Clinical Directives & Precautions</p>
-          <ul class="mt-2 space-y-1">
-            ${currentProgramState.directives.map(directive => `<li class="text-sm font-bold text-slate-900">${escapeHtml(directive)}</li>`).join("")}
+          <p class="print-callout-title">${escapeHtml(T.ui("precautions"))}</p>
+          <ul class="mt-1.5 space-y-1">
+            ${currentProgramState.directives.map(directive => `<li class="print-callout-item">${escapeHtml(T.text(displayDirective(directive)))}</li>`).join("")}
           </ul>
         `;
         printSheet.appendChild(callout);
@@ -2223,26 +2418,49 @@
 
       currentProgram.forEach((item, index) => {
         const card = document.createElement("div");
-        card.className = "exercise-card page-break-avoid p-3 border-2 border-slate-900 rounded-lg";
-        const printFrames = exerciseFigureTags(item, "print-photo rounded");
+        card.className = "exercise-card print-card page-break-avoid";
+        const printFrames = exerciseFigureTags(item, "print-photo", 4 / 3);
         card.innerHTML = `
-          <div class="flex space-x-4">
-          <div class="flex space-x-2 flex-shrink-0">
-            ${printFrames}
-          </div>
-          <div class="flex-1">
-            <h3 class="text-base font-black text-slate-900">${index + 1}. [${escapeHtml(item.side)}] ${escapeHtml(item.name)}</h3>
-            <p class="text-sm font-bold text-slate-800 mt-1">
-              Dosing: ${formatSetsReps(item.sets, item.reps).replace(" x ", " × ")} | Hold: ${formatHold(item.hold)} | ${escapeHtml(item.freq)}
-            </p>
-            <ul class="text-xs text-slate-700 mt-1.5 list-disc list-inside space-y-0.5">
-              ${(item.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}
-            </ul>
-          </div>
+          <div class="flex gap-5">
+            <div class="flex flex-col gap-2 flex-shrink-0">${printFrames}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-3">
+                <span class="print-num">${index + 1}</span>
+                <div class="min-w-0">
+                  <p class="print-side">${escapeHtml(T.side(item.side))}</p>
+                  <h3 class="print-name">${escapeHtml(T.text(item.name))}</h3>
+                </div>
+              </div>
+              <table class="print-dose">
+                <tr><th>${escapeHtml(T.ui("sets"))}</th><th>${escapeHtml(T.ui("reps"))}</th><th>${escapeHtml(T.ui("hold"))}</th><th>${escapeHtml(T.ui("howOften"))}</th></tr>
+                <tr><td>${escapeHtml(String(item.sets ?? ""))}</td><td>${escapeHtml(String(item.reps ?? ""))}</td><td>${escapeHtml(T.hold(formatHold(item.hold)))}</td><td>${escapeHtml(T.freq(item.freq || ""))}</td></tr>
+              </table>
+              <ul class="print-cues">
+                ${(item.cues || []).map(c => `<li>${escapeHtml(T.text(c))}</li>`).join('')}
+              </ul>
+            </div>
           </div>
         `;
         printSheet.appendChild(card);
       });
+
+      const contact = typeof pwClinicContact === "function" ? pwClinicContact(clinic) : { name: `${clinic} Clinic`, lines: [] };
+      const footer = document.createElement("div");
+      footer.className = "page-break-avoid pt-3 mt-2 border-t border-slate-400 flex items-center justify-between gap-4 text-[10pt] text-slate-700";
+      footer.innerHTML = `
+        <div class="flex items-center gap-2">
+          <img src="assets/brand/physioworks-mark.png" alt="" style="height:0.32in;width:auto">
+          <span><strong>${escapeHtml(T.ui("brandLine"))}</strong> · ${escapeHtml(T.ui("clinicName", { clinic }))}</span>
+        </div>
+        <div class="text-right">${[contact.phone ? escapeHtml(T.ui("questionsCall", { phone: contact.phone })) : ""].concat(contact.lines.map(line => escapeHtml(line))).filter(Boolean).join(" · ")}</div>
+      `;
+      printSheet.appendChild(footer);
+      if (lang !== "en") {
+        const notice = document.createElement("p");
+        notice.className = "page-break-avoid text-[8.5pt] text-slate-600";
+        notice.textContent = T.ui("aiNotice");
+        printSheet.appendChild(notice);
+      }
 
       window.print();
     }
@@ -2366,8 +2584,22 @@
     let dictateLiveTranscript = "";
     let dictateSessionOpen = false;
 
+    // Speech engines often spell out numbers ("three sets of ten"). Turn them into digits.
+    const SPOKEN_NUMBERS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+      eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
+      twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, ninety: 90 };
+    function spokenNumbersToDigits(text) {
+      return String(text || "")
+        .replace(/\b(twenty|thirty|forty|fifty)[\s-](one|two|three|four|five|six|seven|eight|nine)\b/gi,
+          (m, tens, ones) => String(SPOKEN_NUMBERS[tens.toLowerCase()] + SPOKEN_NUMBERS[ones.toLowerCase()]))
+        .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|ninety)\b(?=\s*(x|times|sets?|reps?|repetitions?|seconds?|secs?|minutes?|mins?|of\b|each|per|a day|daily|\/|$|[.,;]))/gi,
+          m => String(SPOKEN_NUMBERS[m.toLowerCase()]))
+        .replace(/\b(sets?|reps?|times|x|of|hold(?: for)?|for)\s+(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety)\b/gi,
+          (m, lead, n) => lead + " " + SPOKEN_NUMBERS[n.toLowerCase()]);
+    }
+
     function normalizeSpeech(text) {
-      let value = String(text || "")
+      let value = spokenNumbersToDigits(String(text || ""))
         .toLowerCase()
         .replace(/[’']/g, "")
         .replace(/[×✕]/g, "x")
@@ -3173,12 +3405,18 @@
         };
       });
       const customExercises = [];
+      const unresolved = [];
       clauseSpans(normalized).forEach(clause => {
         const covered = matches.some(match => match.start < clause.end && clause.start < match.end);
         if (covered || isDirectiveOnlyClause(clause.text) || isDoseOnlyClause(clause.text) || isUnmatchedAbbreviation(clause.text)) return;
         if (/^\s*(?:please\s+|and\s+|then\s+)*(?:no|avoid|without|dont|do not)\b/.test(clause.text)) return;
         const split = splitSpokenNameAndCues(clause.text);
         const report = split.searchText ? libraryMatchReport(split.searchText) : { bestGuess: null, exact: false, alternativeMatches: [] };
+        // "I want to do some TKA exercises for the right knee" asks for a program,
+        // it does not name an exercise. The plan builder handles it instead.
+        const namesSurgery = !!(window.HEPSafety && HEPSafety.analyzeProtocolText(clause.text).surgery);
+        const isIntent = window.PWSuggest && (PWSuggest.INTENT.test(clause.text) || namesSurgery) && !(report.bestGuess && report.exact);
+        if (isIntent) return;
         if (report.bestGuess) {
           const spoken = parseSpokenDose(clause.text);
           catalogExercises.push({
@@ -3196,32 +3434,72 @@
           });
           return;
         }
+        // Not in the library: never invent a custom exercise from dictation.
+        // List the phrase so the clinician can pick a library exercise for it.
         const built = customMovementFromClause(clause.text);
         if (!built) return;
-        const spoken = parseSpokenDose(clause.text);
-        const presetId = built.type === "stretch" ? "standard_stretch" : "standard_strength";
-        const preset = dosingPresets.find(item => item.id === presetId);
-        const overrides = spokenDoseOverrides(spoken);
-        customExercises.push({
-          custom: true,
-          name: built.name,
+        const phrase = (split.dictatedName || built.name || clause.text).replace(/\s+/g, " ").trim();
+        if (!phrase) return;
+        unresolved.push({
+          phrase,
           side: sideForText(clause.text) || "Bilateral",
-          region: built.region,
-          type: built.type,
-          cues: built.cues,
-          sets: spoken.sets != null ? spoken.sets : preset.sets,
-          reps: spoken.reps != null ? spoken.reps : preset.reps,
-          hold: spoken.hold || preset.hold,
-          freq: spoken.freq || preset.freq,
-          dosePreset: Object.keys(overrides).length ? "custom" : presetId,
+          overrides: spokenDoseOverrides(parseSpokenDose(clause.text)),
+          spokenCues: split.cues,
           start: clause.start
         });
       });
       const exercises = catalogExercises.concat(customExercises).sort((a, b) => a.start - b.start);
       const unmatched = [];
       if (/\bsaq\b|\bshort arc quads?\b/.test(normalized)) unmatched.push("SAQ: not in catalog");
-      return { directives, exercises, transcript: normalized, unmatched };
+      return { directives, exercises, transcript: normalized, unmatched, unresolved };
     }
+
+    const LIMB_CATEGORIES = new Set(["knee", "hip", "ankle", "shoulder", "elbow_wrist", "hand", "balance"]);
+
+    // Full program from a request like "TKA exercises for the right knee": the
+    // matching protocol (with its doses and precautions), topped up to 6 to 8
+    // balanced exercises that favor the Starter 50. Skipped when 3+ exercises are named.
+    function transcriptPlan(transcript, parsed) {
+      if (!window.PWSuggest || !window.HEPSafety) return null;
+      const named = (parsed.exercises || []).filter(entry => !entry.guess).length;
+      if (named >= 3) return null;
+      const evalWith = text => {
+        const a = HEPSafety.analyzeProtocolText([text, safetySourceText()].filter(Boolean).join("\n"));
+        const ctx = { surgicalSide: a.side, surgicalJoint: a.surgery ? a.surgery.joint : null };
+        return ex => HEPSafety.evaluateExercise(ex, a.rules, ctx, "Bilateral");
+      };
+      return PWSuggest.buildPlan({
+        catalog: catalogData,
+        registry: protocolRegistry || [],
+        text: transcript,
+        analyze: HEPSafety.analyzeProtocolText,
+        safety: evalWith(transcript),
+        safetyFor: evalWith,
+        existingIds: currentProgram.map(item => item.baseId).concat((parsed.exercises || []).map(entry => entry.id)),
+        target: 8
+      });
+    }
+
+    // Used after Clinical Reasoning (Gemini): if it returned a thin program, fill it
+    // out to a full one from the same notes. Returns how many exercises were added.
+    function topUpProgramFromNotes(notesText, minimum) {
+      const target = 8;
+      if (!window.PWSuggest || currentProgram.length >= (minimum || 6)) return 0;
+      const text = String(notesText || "") + " program";
+      const plan = transcriptPlan(text, { exercises: [] });
+      if (!plan) return 0;
+      const skipped = [];
+      let added = 0;
+      plan.items.forEach(planItem => {
+        if (currentProgram.length >= target) return;
+        const side = plan.side && LIMB_CATEGORIES.has(planItem.category) ? plan.side : "Bilateral";
+        if (addToProgram(planItem.id, side, null, false, { skipped })) added += 1;
+      });
+      renderActiveProgram();
+      if (typeof saveCurrentProgramLocally === "function") saveCurrentProgramLocally();
+      return added;
+    }
+    window.topUpProgramFromNotes = topUpProgramFromNotes;
 
     function dictationPreviewModel(transcript) {
       const parsed = parseClinicalTranscript(transcript);
@@ -3239,23 +3517,43 @@
           freq: entry.custom ? (entry.freq || "") : (overrides.freq || "")
         };
       });
-      return { rows, directives: parsed.directives, unmatched: parsed.unmatched || [] };
+      return { rows, directives: parsed.directives, unmatched: parsed.unmatched || [], unresolved: parsed.unresolved || [], plan: transcriptPlan(transcript, parsed) };
     }
 
     function formatDictationRow(row) {
-      const sets = row.sets == null ? "—" : String(row.sets);
-      const reps = row.reps == null ? "—" : String(row.reps);
-      const hold = row.hold || "—";
-      const side = row.side || "—";
-      const freq = row.freq ? " · " + row.freq : "";
-      const guess = row.guess ? "≈ " + row.name + " · " : "";
-      return guess + row.id + " · sets " + sets + " · reps " + reps + " · hold " + hold + " · " + side + freq;
+      const ex = catalogData.find(e => e.id === row.id);
+      const name = (ex && ex.name) || row.name || row.id;
+      const parts = [row.guess ? `${name} (closest match)` : name];
+      if (row.side) parts.push(row.side);
+      if (row.sets != null && row.reps != null) parts.push(`${row.sets} × ${row.reps}`);
+      else if (row.sets != null) parts.push(`${row.sets} sets`);
+      else if (row.reps != null) parts.push(`${row.reps} reps`);
+      else parts.push("default dose");
+      if (row.hold) parts.push(`hold ${row.hold}`);
+      if (row.freq) parts.push(row.freq);
+      return parts.join(" · ");
     }
 
     function formatDictationBadge(model, multiline) {
+      const directiveNames = (model.directives || []).map(id => {
+        const preset = clinicalDirectivePresets.find(item => item.id === id);
+        return preset ? preset.label : "";
+      }).filter(Boolean);
       const lines = model.rows.map(formatDictationRow).concat(model.unmatched || []);
+      if (model.plan) {
+        const plan = model.plan;
+        const head = plan.source === "protocol" ? `Full program from the ${plan.title} protocol` : `Full ${plan.title.toLowerCase()}`;
+        if (multiline) {
+          lines.push(`${head}${plan.side ? ` · ${plan.side}` : ""} (${plan.items.length} exercises):`);
+          plan.items.forEach(item => lines.push(`   ${item.name}`));
+          if (plan.protocol && plan.protocol.precautions) lines.push("Protocol precautions are added to the instructions.");
+        } else {
+          lines.push(`${head} (${plan.items.length})`);
+        }
+      }
+      if (multiline && directiveNames.length) lines.push("Directives: " + directiveNames.join(", "));
       if (!lines.length) {
-        if (model.directives && model.directives.length) return "Directives only";
+        if (directiveNames.length) return "Directives: " + directiveNames.join(", ");
         return "";
       }
       return lines.join(multiline ? "\n" : "  |  ");
@@ -3278,7 +3576,84 @@
 
     function previewDictationDraft() {
       const input = document.getElementById("dictatePasteInput");
-      renderDictationPreview(input ? input.value : "", "dictateParsePreview", true);
+      const text = input ? input.value : "";
+      renderDictationPreview(text, "dictateParsePreview", true);
+      const empty = document.getElementById("dictateParseEmpty");
+      const preview = document.getElementById("dictateParsePreview");
+      if (empty) empty.classList.toggle("hidden", !!(preview && !preview.classList.contains("hidden")));
+      renderDictateUnresolved(text);
+    }
+
+    // Phrases that match nothing in the library. The clinician picks a library
+    // exercise for each, or it is skipped. Dictation never creates custom exercises.
+    let dictatePicks = {};
+
+    function phraseKey(phrase) { return String(phrase || "").toLowerCase().trim(); }
+
+    function closestLibraryFor(phrase, limit) {
+      const words = String(phrase || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !["the", "and", "with", "for", "your"].includes(w));
+      const stems = words.map(w => w.replace(/(ings?|es|s|ed)$/, "").slice(0, 6));
+      return catalogData
+        .map(ex => {
+          const hay = `${ex.name} ${ex.category} ${(ex.joints || []).join(" ")} ${(ex.motions || []).join(" ")}`.toLowerCase();
+          let score = 0;
+          stems.forEach(st => { if (st.length >= 3 && hay.includes(st)) score += 1; });
+          words.forEach(w => { if (exerciseMatchesQuery(ex, w)) score += 0.5; });
+          return { ex, score };
+        })
+        .filter(row => row.score > 0)
+        .sort((a, b) => b.score - a.score || a.ex.name.localeCompare(b.ex.name))
+        .slice(0, limit || 6)
+        .map(row => row.ex);
+    }
+
+    function libraryOptionsHtml(selectedId, closest) {
+      const groups = {};
+      catalogData.forEach(ex => { (groups[ex.category] = groups[ex.category] || []).push(ex); });
+      const opt = ex => `<option value="${ex.id}" ${ex.id === selectedId ? "selected" : ""}>${escapeHtml(ex.name)}</option>`;
+      const closestHtml = closest.length ? `<optgroup label="Closest matches">${closest.map(opt).join("")}</optgroup>` : "";
+      const all = Object.keys(groups).sort().map(cat => {
+        const label = cat === "elbow_wrist" ? "Elbow and wrist" : cat === "lumbar" ? "Low back" : cat.charAt(0).toUpperCase() + cat.slice(1);
+        return `<optgroup label="${escapeHtml(label)}">${groups[cat].slice().sort((a, b) => a.name.localeCompare(b.name)).map(ex => closest.includes(ex) ? "" : opt(ex)).join("")}</optgroup>`;
+      }).join("");
+      return `<option value="" ${selectedId ? "" : "selected"}>Skip (do not add)</option>` + closestHtml + all;
+    }
+
+    function setDictatePick(key, id) {
+      if (id) dictatePicks[key] = id;
+      else delete dictatePicks[key];
+      const select = document.querySelector(`[data-pick-key="${CSS.escape(key)}"]`);
+      if (select) select.closest(".pw-unresolved").classList.toggle("is-picked", !!id);
+    }
+
+    function renderDictateUnresolved(text) {
+      const box = document.getElementById("dictateUnresolved");
+      if (!box) return;
+      const spoken = String(text || "").trim();
+      const unresolved = spoken.length >= 3 ? (parseClinicalTranscript(spoken).unresolved || []) : [];
+      const keys = new Set(unresolved.map(item => phraseKey(item.phrase)));
+      Object.keys(dictatePicks).forEach(key => { if (!keys.has(key)) delete dictatePicks[key]; });
+      if (!unresolved.length) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <p class="panel-label" style="color:#92400E">Not in the library</p>
+        <p class="text-[12.5px] text-pw-muted -mt-1">Pick a library exercise for each phrase, or leave it on Skip. Dictation never creates custom exercises.</p>
+        ${unresolved.map(item => {
+          const key = phraseKey(item.phrase);
+          const picked = dictatePicks[key] || "";
+          return `
+            <div class="pw-unresolved ${picked ? "is-picked" : ""} rounded-xl border px-3.5 py-3 space-y-2">
+              <p class="text-[13.5px] text-pw-ink"><span class="pw-tag pw-tag-warn">Not found</span>“${escapeHtml(item.phrase)}”${item.side && item.side !== "Bilateral" ? ` · ${escapeHtml(item.side)}` : ""}</p>
+              <select data-pick-key="${escapeHtml(key)}" aria-label="Library exercise for ${escapeHtml(item.phrase)}" onchange="setDictatePick(this.getAttribute('data-pick-key'), this.value)" class="pw-field w-full px-3 py-2 text-[13px]">
+                ${libraryOptionsHtml(picked, closestLibraryFor(item.phrase, 6))}
+              </select>
+            </div>`;
+        }).join("")}
+      `;
     }
 
     function dictationTest(text) {
@@ -3316,8 +3691,34 @@
       showPrescribeToast.timer = setTimeout(() => toast.classList.add("hidden"), 4200);
     }
 
-    function applyClinicalTranscript(transcript) {
+    function applyClinicalTranscript(transcript, picks) {
       const parsed = parseClinicalTranscript(transcript);
+      const chosen = picks || {};
+      const notInLibrary = [];
+      (parsed.unresolved || []).forEach(item => {
+        const id = chosen[phraseKey(item.phrase)];
+        const ex = id && catalogData.find(e => e.id === id);
+        if (!ex) { notInLibrary.push(item.phrase); return; }
+        parsed.exercises.push({
+          custom: false, guess: false, id: ex.id, name: ex.name, side: item.side,
+          dosePreset: dosingPresetForText(item.phrase, ex), overrides: item.overrides || {},
+          spokenCues: item.spokenCues || [], start: item.start
+        });
+      });
+      parsed.exercises.sort((a, b) => a.start - b.start);
+      const plan = transcriptPlan(transcript, parsed);
+      if (plan) {
+        const titleInput = document.getElementById("programTitleInput");
+        const notesInput = document.getElementById("patientNotesInput");
+        if (titleInput && !titleInput.value.trim()) titleInput.value = plan.title;
+        if (plan.protocol && notesInput && !notesInput.value.trim()) {
+          const entry = plan.protocol;
+          const phase = entry.phase ? `${entry.phase}. ` : "";
+          const criteria = entry.criteria ? `Criteria to progress: ${entry.criteria}. ` : "";
+          const precautions = entry.precautions ? `${criteria ? "Precautions: " : ""}${entry.precautions}` : "";
+          notesInput.value = `${phase}${criteria}${precautions}`.replace(/\s+/g, " ").trim();
+        }
+      }
       // Spoken restrictions ("no ankle pumps", "PROM only") become safety rules before anything is added.
       if (window.HEPSafety) {
         const rules = HEPSafety.parseRestrictions(String(transcript || ""), {});
@@ -3337,6 +3738,22 @@
       renderDirectiveChips();
       recomputeSafety();
       let addedCount = 0;
+      if (plan) {
+        plan.items.forEach(planItem => {
+          const side = plan.side && LIMB_CATEGORIES.has(planItem.category) ? plan.side : "Bilateral";
+          const item = addToProgram(planItem.id, side, null, false, { skipped });
+          if (!item) return;
+          addedCount += 1;
+          const dose = planItem.dose || {};
+          if (dose.sets != null) item.sets = dose.sets;
+          if (dose.reps != null) item.reps = dose.reps;
+          const hold = dose.hold_sec ?? dose.hold;
+          if (hold != null && hold !== "") item.hold = formatHold(hold);
+          const frequency = dose.frequency || dose.freq;
+          if (frequency) item.freq = frequency;
+          if (Object.keys(dose).length) item.dosePreset = "custom";
+        });
+      }
       parsed.exercises.forEach(entry => {
         if (entry.custom) {
           const customItem = gateCustomProgramItem({
@@ -3387,7 +3804,8 @@
         }
       });
       refreshSafety(true);
-      showPrescribeToast(prescribeSummary(addedCount, parsed.directives.length) + skippedSummary(skipped));
+      showPrescribeToast(prescribeSummary(addedCount, parsed.directives.length) + skippedSummary(skipped)
+        + (notInLibrary.length ? ` Not in the library, skipped: ${notInLibrary.join(", ")}.` : ""));
       parsed.skipped = skipped;
       return parsed;
     }
@@ -3401,6 +3819,8 @@
       const button = document.getElementById("dictatePlanBtn");
       const label = document.getElementById("dictatePlanLabel");
       const dot = document.getElementById("dictateLiveDot");
+      const icon = document.getElementById("dictatePlanIcon");
+      const status = document.getElementById("dictateMicStatus");
       if (!button || !label || !dot) return;
       button.setAttribute("aria-pressed", active ? "true" : "false");
       button.classList.toggle("dictate-live", active);
@@ -3409,54 +3829,55 @@
       button.classList.toggle("bg-blue-700", !active);
       button.classList.toggle("hover:bg-blue-800", !active);
       dot.classList.toggle("hidden", !active);
-      label.textContent = active ? "Stop" : "Dictate Plan";
-      if (!active) {
-        const pill = document.getElementById("dictateTranscriptPill");
-        if (pill) pill.classList.add("hidden");
-        const badge = document.getElementById("dictateParseBadge");
-        if (badge) {
-          badge.textContent = "";
-          badge.classList.add("hidden");
-        }
-      }
+      if (icon) icon.classList.toggle("hidden", active);
+      const hasText = !!(document.getElementById("dictatePasteInput") || {}).value;
+      label.textContent = active ? "Stop" : (hasText ? "Dictate more" : "Start dictating");
+      if (status) status.textContent = active ? "Listening. Click Stop when you finish a thought." : "Mic is off.";
+      if (!active) showDictateLiveText("");
     }
 
-    function showDictateTranscript(text) {
-      const pill = document.getElementById("dictateTranscriptPill");
-      const node = document.getElementById("dictateTranscriptText");
-      if (!pill || !node) return;
+    function showDictateLiveText(text) {
+      const node = document.getElementById("dictateLiveText");
+      if (!node) return;
       const spoken = String(text || "").trim();
-      if (!spoken) {
-        pill.classList.add("hidden");
-        pill.classList.remove("flex");
-        node.textContent = "";
-        return;
-      }
       node.textContent = spoken;
-      pill.classList.remove("hidden");
-      pill.classList.add("flex");
-      renderDictationPreview(spoken, "dictateParseBadge", false);
+      node.classList.toggle("hidden", !spoken);
+    }
+
+    // Adds a finished stretch of speech to the end of the editable plan text.
+    function appendDictatedText(text) {
+      const input = document.getElementById("dictatePasteInput");
+      const piece = String(text || "").trim();
+      if (!input || !piece) return;
+      const current = input.value.replace(/\s+$/, "");
+      const joiner = !current ? "" : /[.!?]$/.test(current) ? " " : ". ";
+      input.value = current + joiner + piece.charAt(0).toUpperCase() + piece.slice(1);
+      input.scrollTop = input.scrollHeight;
+      previewDictationDraft();
+    }
+
+    function clearDictateDraft() {
+      const input = document.getElementById("dictatePasteInput");
+      if (input) { input.value = ""; input.focus(); }
+      previewDictationDraft();
+      setDictateListening(dictateListening);
     }
 
     function finishDictateSession() {
       if (!dictateSessionOpen && !dictateListening) return;
       dictateSessionOpen = false;
-      const spoken = dictateLiveTranscript.trim();
+      const pending = dictateLiveTranscript.trim();
       dictateLiveTranscript = "";
+      if (pending) appendDictatedText(pending);
       setDictateListening(false);
-      if (spoken) applyClinicalTranscript(spoken);
     }
 
     function startDictatePlan() {
       const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!Ctor) {
-        openDictatePasteModal();
-        return;
-      }
+      if (!Ctor) return;
       try {
         dictateRecognition = new Ctor();
       } catch (err) {
-        openDictatePasteModal();
         return;
       }
       dictateLiveTranscript = "";
@@ -3465,33 +3886,31 @@
       dictateRecognition.interimResults = true;
       dictateRecognition.lang = "en-US";
       dictateRecognition.onresult = (event) => {
-        let finalText = "";
         let interim = "";
-        for (let i = 0; i < event.results.length; i++) {
+        for (let i = event.resultIndex; i < event.results.length; i++) {
           const piece = event.results[i][0].transcript;
-          if (event.results[i].isFinal) finalText += piece + " ";
+          if (event.results[i].isFinal) appendDictatedText(piece);
           else interim += piece;
         }
-        dictateLiveTranscript = (finalText + interim).trim();
-        showDictateTranscript(dictateLiveTranscript);
+        dictateLiveTranscript = interim.trim();
+        showDictateLiveText(dictateLiveTranscript ? dictateLiveTranscript + "…" : "");
       };
       dictateRecognition.onerror = (event) => {
         const blocked = event.error === "not-allowed" || event.error === "service-not-allowed" || event.error === "audio-capture";
         dictateSessionOpen = false;
         dictateLiveTranscript = "";
         setDictateListening(false);
-        if (blocked) openDictatePasteModal();
+        const status = document.getElementById("dictateMicStatus");
+        if (status && blocked) status.textContent = "The browser blocked the mic. You can still type or paste.";
       };
       dictateRecognition.onend = () => finishDictateSession();
       setDictateListening(true);
-      showDictateTranscript("Listening…");
       try {
         dictateRecognition.start();
       } catch (err) {
         dictateSessionOpen = false;
         dictateLiveTranscript = "";
         setDictateListening(false);
-        openDictatePasteModal();
       }
     }
 
@@ -3503,9 +3922,13 @@
       finishDictateSession();
     }
 
+    // Mic button inside the plan box. The box opens first so the clinician always
+    // sees and can edit the text before anything is added to the program.
     function toggleDictatePlan() {
+      showDictateModal();
       if (!speechRecognitionSupported()) {
-        openDictatePasteModal();
+        const status = document.getElementById("dictateMicStatus");
+        if (status) status.textContent = "Dictation needs Chrome or Edge. You can type or paste instead.";
         return;
       }
       if (dictateListening) {
@@ -3517,10 +3940,11 @@
           "Voice dictation is off by default.\n\n" +
           "Chrome's speech recognition sends the audio to Google's servers. " +
           "Do not say patient names, dates of birth, or any other identifying details.\n\n" +
-          "Turn on voice dictation for this session? (Cancel opens the type/paste box instead.)"
+          "Turn on voice dictation for this session? (Cancel keeps the type/paste box open.)"
         );
         if (!ok) {
-          openDictatePasteModal();
+          const input = document.getElementById("dictatePasteInput");
+          if (input) input.focus();
           return;
         }
         dictationConsent = true;
@@ -3528,23 +3952,35 @@
       startDictatePlan();
     }
 
-    function openDictatePasteModal() {
+    function stopDictationNow() {
       if (dictateListening || dictateSessionOpen) {
         dictateSessionOpen = false;
         dictateLiveTranscript = "";
-        setDictateListening(false);
         if (dictateRecognition) {
-          try { dictateRecognition.abort(); } catch (err) { /* paste fallback stays available */ }
+          try { dictateRecognition.abort(); } catch (err) { /* already stopped */ }
         }
+        setDictateListening(false);
       }
+    }
+
+    function showDictateModal() {
       const modal = document.getElementById("dictatePasteModal");
       if (!modal) return;
-      modal.classList.remove("hidden");
+      if (modal.classList.contains("hidden")) {
+        modal.classList.remove("hidden");
+        setDictateListening(dictateListening);
+        previewDictationDraft();
+      }
+    }
+
+    function openDictatePasteModal() {
+      showDictateModal();
       const input = document.getElementById("dictatePasteInput");
       if (input) input.focus();
     }
 
     function closeDictatePasteModal() {
+      stopDictationNow();
       const modal = document.getElementById("dictatePasteModal");
       if (modal) modal.classList.add("hidden");
     }
@@ -3554,10 +3990,166 @@
       const input = document.getElementById("dictatePasteInput");
       const text = input ? input.value.trim() : "";
       if (!text) return;
-      applyClinicalTranscript(text);
+      stopDictationNow();
+      applyClinicalTranscript(text, dictatePicks);
+      dictatePicks = {};
       if (input) input.value = "";
       previewDictationDraft();
       closeDictatePasteModal();
+    }
+
+    // --- Round Out Program (scripts/program-suggest.js) ---
+    // Draft suggestions only. Blocked exercises are never offered, and picked items
+    // go through addToProgram, which runs the safety gate again.
+    const roundOutState = { focus: "", level: 0, extraText: "", result: null, picked: new Set() };
+    const ROUND_OUT_GROUPS = [
+      ["focus", "Focus area"],
+      ["above", "Joint above"],
+      ["below", "Joint below"],
+      ["whole", "Whole body"]
+    ];
+    const LIMB_REGIONS = new Set(["knee", "hip", "ankle", "shoulder", "elbow_wrist", "hand", "balance"]);
+
+    function roundOutContextText() {
+      const title = (document.getElementById("programTitleInput") || {}).value || "";
+      return [title, safetySourceText(), roundOutState.extraText].filter(Boolean).join("\n");
+    }
+
+    function openRoundOutModal(extraText) {
+      if (!window.PWSuggest) return;
+      roundOutState.extraText = typeof extraText === "string" ? extraText : "";
+      roundOutState.focus = "";
+      roundOutState.level = 0;
+      document.getElementById("roundOutModal").classList.remove("hidden");
+      renderRoundOut(true);
+    }
+
+    function closeRoundOutModal() {
+      const modal = document.getElementById("roundOutModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function setRoundOutLevel(level) {
+      roundOutState.level = level;
+      renderRoundOut();
+    }
+
+    function toggleRoundOutPick(id, checked) {
+      if (checked) roundOutState.picked.add(id);
+      else roundOutState.picked.delete(id);
+      updateRoundOutButton();
+    }
+
+    function selectRoundOutGroup(group) {
+      const result = roundOutState.result;
+      if (!result) return;
+      const ids = result.suggestions.filter(item => item.group === group).map(item => item.id);
+      const allOn = ids.every(id => roundOutState.picked.has(id));
+      ids.forEach(id => allOn ? roundOutState.picked.delete(id) : roundOutState.picked.add(id));
+      document.querySelectorAll("#roundOutList .pw-check").forEach(box => {
+        const id = box.getAttribute("data-id");
+        if (ids.includes(id)) box.checked = roundOutState.picked.has(id);
+      });
+      updateRoundOutButton();
+    }
+
+    function updateRoundOutButton() {
+      const btn = document.getElementById("roundOutAddBtn");
+      if (!btn) return;
+      const n = roundOutState.picked.size;
+      btn.textContent = n ? `Add ${n} exercise${n === 1 ? "" : "s"}` : "Add selected";
+      btn.disabled = !n;
+    }
+
+    function renderRoundOut(initial) {
+      const focusSelect = document.getElementById("roundOutFocus");
+      if (!initial && focusSelect) roundOutState.focus = focusSelect.value;
+      const text = roundOutContextText();
+      const result = PWSuggest.suggest({
+        catalog: catalogData,
+        program: currentProgram,
+        text,
+        focus: roundOutState.focus || undefined,
+        level: roundOutState.level || undefined,
+        safety: ex => evaluateSafety(ex, "Bilateral")
+      });
+      roundOutState.result = result;
+      roundOutState.focus = result.focus;
+      roundOutState.level = result.level;
+      // Nothing is pre-selected: the clinician checks only what they want.
+      roundOutState.picked = new Set();
+
+      const regions = Object.keys(PWSuggest.CHAIN);
+      const ordered = result.regions.filter(r => regions.includes(r)).concat(regions.filter(r => !result.regions.includes(r)));
+      focusSelect.innerHTML = (result.focus ? "" : `<option value="">Choose a focus area</option>`) +
+        ordered.map(r => `<option value="${r}" ${r === result.focus ? "selected" : ""}>${escapeHtml(PWSuggest.regionLabel(r).replace(/^./, c => c.toUpperCase()))}</option>`).join("");
+
+      const levelWrap = document.getElementById("roundOutLevel");
+      levelWrap.innerHTML = [1, 2, 3].map(l => `<button type="button" onclick="setRoundOutLevel(${l})" aria-pressed="${l === result.level}" class="px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition ${l === result.level ? "bg-white text-blue-700 shadow-sm" : "text-pw-muted hover:text-pw-ink"}">${PWSuggest.LEVEL_NAMES[l]}</button>`).join("");
+
+      const detected = document.getElementById("roundOutDetected");
+      const autoLevel = PWSuggest.detectLevel(text);
+      detected.textContent = result.focus
+        ? (autoLevel ? `Level set from the phase in your notes or protocol.` : `No phase found in your notes, so the level is estimated.`)
+        : "";
+
+      const list = document.getElementById("roundOutList");
+      if (!result.focus) {
+        list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">Pick a focus area to see suggestions</p><p class="mt-1 text-xs text-pw-muted">Add an exercise, load a protocol, or mention the body area in your notes and it is chosen for you.</p></div>`;
+      } else if (!result.suggestions.length) {
+        list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">No new suggestions at this level</p><p class="mt-1 text-xs text-pw-muted">Everything that fits is already in the program or blocked by the protocol. Try another level.</p></div>`;
+      } else {
+        list.innerHTML = ROUND_OUT_GROUPS.map(([key, label]) => {
+          const items = result.suggestions.filter(item => item.group === key);
+          if (!items.length) return "";
+          return `
+            <section>
+              <div class="flex items-center justify-between mb-2">
+                <p class="panel-label">${label} <span class="text-pw-faint font-medium normal-case tracking-normal">(${items.length})</span></p>
+                <button type="button" onclick="selectRoundOutGroup('${key}')" class="text-[12.5px] font-semibold text-blue-700 hover:underline underline-offset-2">Select all</button>
+              </div>
+              <div class="space-y-2">
+                ${items.map(item => {
+                  const ex = catalogData.find(e => e.id === item.id) || item;
+                  const checked = roundOutState.picked.has(item.id);
+                  return `
+                    <label class="pw-suggest flex items-center gap-3.5 p-2.5 pr-3.5 rounded-xl border border-[#E4E8F1] hover:border-blue-200 cursor-pointer">
+                      <input type="checkbox" class="pw-check" data-id="${item.id}" ${checked ? "checked" : ""} onchange="toggleRoundOutPick('${item.id}', this.checked)" aria-label="Add ${escapeHtml(item.name)}">
+                      ${exerciseFigureTags(ex, "w-[76px] h-[57px] flex-shrink-0 rounded-lg")}
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-[14.5px] font-semibold text-pw-ink leading-snug">${escapeHtml(item.name)}</span>
+                        <span class="block text-[12.5px] text-pw-muted mt-0.5">${escapeHtml(item.why)}</span>
+                      </span>
+                      ${item.caution ? `<span class="pw-tag pw-tag-warn" title="${escapeHtml(uniqueReasons(item.verdict, "warn").map(reasonText).join(" "))}">Caution</span>` : ""}
+                      <span class="pw-tag pw-tag-info shrink-0" style="margin:0">${PWSuggest.LEVEL_NAMES[item.level]}</span>
+                    </label>`;
+                }).join("")}
+              </div>
+            </section>`;
+        }).join("");
+      }
+      const note = document.getElementById("roundOutNote");
+      note.textContent = result.blockedCount
+        ? `${result.blockedCount} exercise${result.blockedCount === 1 ? " was" : "s were"} left out because the protocol restrictions block them.`
+        : `${result.suggestions.length} options. Check the ones you want.`;
+      updateRoundOutButton();
+    }
+
+    function applyRoundOut() {
+      const result = roundOutState.result;
+      if (!result) return;
+      const analysis = safetyState.analysis;
+      const opSide = analysis && (analysis.side === "Left" || analysis.side === "Right") ? analysis.side : "Bilateral";
+      const skipped = [];
+      let added = 0;
+      result.suggestions.filter(item => roundOutState.picked.has(item.id)).forEach(item => {
+        const side = LIMB_REGIONS.has(item.category) ? opSide : "Bilateral";
+        if (addToProgram(item.id, side, null, false, { skipped })) added++;
+      });
+      renderActiveProgram();
+      if (typeof saveCurrentProgramLocally === "function") saveCurrentProgramLocally();
+      closeRoundOutModal();
+      showPrescribeToast(`Added ${added} exercise${added === 1 ? "" : "s"} to round out the program.` + skippedSummary(skipped));
     }
 
     let protocolIngestTab = "paste";
@@ -3814,7 +4406,7 @@
         if (!lines.length) lines.push("No safety warnings.");
         lines.forEach(text => {
           const li = document.createElement("li");
-          li.textContent = (text.startsWith("Operative side") ? "" : "⚠️ ") + text;
+          li.textContent = displayDirective(text);
           warningList.appendChild(li);
         });
       }
@@ -3827,7 +4419,7 @@
       } else {
         parsed.directives.forEach(item => {
           const li = document.createElement("li");
-          li.textContent = item.kind === "preset" ? item.label : item.text;
+          li.textContent = displayDirective(item.kind === "preset" ? item.label : item.text);
           restrictionList.appendChild(li);
         });
       }
@@ -3847,7 +4439,7 @@
             const reason = uniqueReasons(safety, safety.status)[0];
             const note = document.createElement("span");
             note.className = safety.status === "block" ? "block text-red-800 font-semibold" : "block text-amber-800";
-            note.textContent = (safety.status === "block" ? "⛔ Blocked, will not be added: " : "⚠️ Caution: ") + (reason ? reasonText(reason) : "");
+            note.textContent = (safety.status === "block" ? "Blocked, will not be added: " : "Caution: ") + (reason ? reasonText(reason) : "");
             li.appendChild(note);
           }
           exerciseList.appendChild(li);

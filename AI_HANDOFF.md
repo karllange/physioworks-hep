@@ -1,5 +1,5 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-11-24 PST
+- **Last Updated:** 2026-12-03 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
 - **Active Branch:** `cursor/rcr-conflicts-and-catalog-review` (ready for Karl's review & merge into `main`; `main` publishes GitHub Pages and requires Karl's 1-tap approval since `scripts/`, `index.html`, and `patient.html` changed)
 - **Working Tree:** Modified on `cursor/rcr-conflicts-and-catalog-review` (uncommitted stale-ID cleanup, EMR UI polish, and handoff update on top of `c6a3433`)
@@ -16,6 +16,52 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 - **Feature Branch (`cursor/rcr-conflicts-and-catalog-review`):** Validated **289-exercise illustrated database** (`exercises.json`, **0 missing illustrations**, **0 blocked** protocol conflicts across 89 phases), clinical safety & contraindication engine (`hep-safety.js`, **14/14** tests passing in `tests/run.js`), cleaned `docs/asset_gaps.md` / `scripts/batch_asset_prompts.py` / `docs/asset_batches/`, and EMR-grade clinical UI polish in `index.html` and `patient.html`. Waits for Karl's 1-tap approval/merge to `main` (touches `scripts/`, `index.html`, `patient.html`).
 
 ## Completed Today
+
+### 2026-12-03
+
+- **TKA towel-roll precaution reworded (`protocols.json`, fork branch).** Clinic clarification: a towel roll under the knee is fine during quad sets; the precaution is not to sleep or rest with a pillow or towel roll under the knee. `tka-phase-1` and `tka-phase-2` now read "Do not sleep or rest with a pillow or towel roll under the knee; keep the knee straight at rest to promote extension. A towel roll under the knee during quad sets is fine." (`tka-phase-1` also fixes the run-on into "Passive extension overpressure."). `tka-phase-3` already said "Avoid sleeping with pillow under knee." The safety engine correctly never blocked Quad Set with Towel Roll; the earlier note calling that a gap was wrong and is removed. Safety verdicts across the catalog are identical for the old and new wording; `node scripts/check_protocol_conflicts.js` still reports 0 blocked, 43 caution. Regression test added in `tests/run.js` (22/22).
+
+### 2026-12-02
+
+- **Round 2 on 2026-12-02 (fork branch, commits `a8846ca`, `ac7c149`, and the translation commit).**
+  - Round Out Program lists 14 to 30 options grouped by joint, nothing pre-checked, Select all per group.
+  - Dictation never creates custom exercises. Unmatched phrases appear under "Not in the library" in the plan box with a library picker (closest matches first) and are skipped unless one is chosen. Swap Match no longer offers Keep as Custom.
+  - Dictation builds a full program from a request (`PWSuggest.buildPlan` in `scripts/program-suggest.js`): a sentence naming a surgery uses the matching protocol from `protocols.json` (exercises, doses, precautions into the notes, side), default Phase 1; a body-area request ("low back pain program") builds 6 to 8 balanced exercises favoring the Starter 50. Skipped when 3+ exercises are named. Protocol precautions are applied before any top-up. Clinical Reasoning results under 6 exercises are topped up the same way.
+  - Patient translations: Spanish, Russian, Ukrainian (`scripts/i18n.js`, `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js`, loaded on demand). Covers every catalog exercise name and cue, the 7 directive presets, dose labels and frequencies, and all patient page and handout text. "Patient Language" select in the builder is saved with the program, added to the share link (`&lang=`), and used for the printed handout. Patients can switch language on their page; the choice is remembered. Therapist free text, protocol titles, and protocol notes stay as written (labelled). The packs were drafted with AI assistance and **need review by a fluent clinician before patient use**.
+  - Tests: `node tests/run.js` 22/22 (adds plan builder and translation coverage tests); browser suite 13/13 with the QR library served locally.
+- **Feedback round on the fork's GitHub Pages build (`claude/upbeat-planck-k7ogpo`, fork `clinicdirector-code/physioworks-hep-mk` only; no PR).**
+  - Clinic phones in `clinics.js`: Silverdale (360) 516-1210, Kent (253) 850-9780. Patient view shows a "Questions about your exercises?" card with a tap-to-call button and the number in the footer; the handout prints "Questions? Call ..." in the header and footer. Follows the selected clinic.
+  - Safety panel reworded: lists the restrictions found, says how many library exercises are blocked, and explains Override plainly. Engine logic unchanged.
+  - Dictate and Paste merged into one "Dictate or Paste Plan" box. The mic starts and stops as often as needed; each finished phrase is appended to editable text; a live preview lists exercise names, side, dose, and directives; nothing is added until "Add to Program". The consent prompt before first mic use is kept. Spoken numbers ("three sets of ten") are converted to digits before parsing.
+  - New "Round Out Program" (`scripts/program-suggest.js`, button in the Program header). Suggests from the catalog: range of motion, flexibility, and strength for the focus area, the joint above and below, and trunk and balance at higher levels. Level (Gentle, Building, Advanced) comes from the phase in notes or protocol and can be changed. Every suggestion runs through `evaluateSafety`; blocked exercises are never offered and the count is shown. The clinician checks what to add. Opens automatically after Clinical Reasoning (Gemini) adds exercises. 4 new engine tests.
+  - Tests: `node tests/run.js` 18/18; browser suite 13/13 (QR library served locally); simulated-mic dictation test passes; axe 0 violations on builder, plan box, Round Out, patient views.
+
+### 2026-12-01
+
+- **Brand pass, round 3 (`claude/upbeat-planck-k7ogpo`, fork only).**
+  - Every catalog entry lists the same drawing twice (`photos[0] == photos[1]` for all 289), and each drawing already shows start and end positions, so cards showed one image twice at half size. `ownedDrawingFrames()` in both pages now drops duplicates. `exercises.json` is unchanged.
+  - New `scripts/build_drawing_fit.py` writes `assets/drawing-fit.js` (vertical extent of the figure in each of 279 drawings). New `scripts/figure-fit.js` uses it to crop the empty space above and below a figure in 4:3 frames (`object-fit: cover` plus `object-position`), and falls back to `object-contain` when cropping would cut the figure. Rerun the script after adding or replacing drawings.
+  - Builder layout: the library panel stays in view (sticky) while the program column scrolls with the page; the program action buttons are pinned to the bottom of the screen on desktop. Search has its own row. Program setup reordered (title first). Program cards are more compact (side and dose preset on one row; dose fields 2 columns on phones).
+  - Larger type and controls throughout the builder; bigger library thumbnails (128x96).
+  - Printed handout redesigned: logo header, "Home Exercise Program" title, access code beside the QR, a dose table per exercise, one 4:3 drawing per exercise. The old "Scan for mobile video clips" line was replaced because no exercise has a video.
+  - Accessibility: labels on every dose field and preset select, `aria-pressed` on side buttons, page-level headings, image alt text on exercise drawings.
+  - QC: six screenshot passes (1440, 1024, 768, and 390 px; patient view at 390 and 820 px; print). axe-core reports 0 violations on the builder (empty and filled), patient code entry, and patient program. 0 console errors, 0 broken images. `node tests/run.js` 14/14; browser suite 13/13 with the QR library served locally.
+- **Brand pass, round 2 (`claude/upbeat-planck-k7ogpo`, pushed to the fork `clinicdirector-code/physioworks-hep-mk` only; not on `karllange/physioworks-hep`, no PR).**
+  - Tailwind Play CDN removed. `tailwind.config.js`, `package.json` (`npm run build:css`), and `styles/tailwind.input.css` compile `styles/tailwind.css` (about 25 KB, committed so GitHub Pages needs no build). Rerun `npm run build:css` after adding Tailwind classes. `brand.css` moved to `styles/brand.css`.
+  - Clinical Reasoning panel starts collapsed; the whole header toggles it, and the choice is kept in `localStorage` key `PW_UI_REASONING_OPEN` (UI preference only).
+  - Exercise library: skeleton cards while `exercises.json` loads, a live exercise count, a no-results state with Clear search and Add custom exercise, larger thumbnails (one frame on phones).
+  - New `clinics.js` (`PW_CLINICS`, `pwClinicContact`) feeds a clinic footer on `patient.html` and the printed handout. Address, phone, and hours are empty and hidden until Karl fills them in.
+  - Patient view headings use Plus Jakarta Sans (Google Fonts); body text stays Inter.
+  - `tests/browser.js` now waits for more than 250 exercises (was 300; catalog is 289). Results: `node tests/run.js` 14/14; browser suite 12/13 in the sandbox, 13/13 when the QR library is served locally (the sandbox blocks cdnjs).
+- **PhysioWorks brand pass on `claude/upbeat-planck-k7ogpo` (not merged; UI change, waits for Karl's 1-tap).** Separate branch only, per Karl's request. No PR opened.
+  - New `brand.css` (shared by `index.html` and `patient.html`): color tokens sampled from the logo (blue `#0527AA`, red `#C80513`, ink `#0B1433`), shadows, radii, directive chips, safety tags, icon buttons, modal and focus styles. Red is accent only; it is not used for buttons because red marks safety blocks and clinical holds.
+  - New `assets/brand/`: `physioworks-logo.png` (transparent, from the supplied logo), `physioworks-mark.png` (figure mark only), `favicon-32.png`, `apple-touch-icon.png`.
+  - Both pages: inline `tailwind.config` remaps the Tailwind `blue` scale to the brand blue and adds `pw-*` colors. Guarded with `window.tailwind = window.tailwind || {}` so a blocked CDN does not throw.
+  - `index.html`: logo header with "HEP Builder" label, sentence-case panel titles, pill filters, lighter catalog meta and dose line, one primary footer action (Print Handout), SVG icons replace emoji and glyph buttons, logo on the printed handout, branded empty state.
+  - `scripts/reasoning-ui.js`: Clinical Reasoning panel restyled as a white card; Approve button is brand blue (was red); the collapse button now works; clinical hold banner uses a text tag instead of an emoji.
+  - `patient.html`: logo header, code chip hidden until a program loads, redesigned code entry, larger dose numbers, pill Done toggle, dedicated precautions box. Sets, reps, and frequency are now HTML-escaped (they come from the share link).
+  - Directive strings are unchanged in storage and share links (they still start with the legacy pictograph so `HEPSafety.DIRECTIVE_PRESETS` matching keeps working). A new `displayDirective()` strips the pictograph when chips, the print sheet, the protocol preview, the EMR note, and the patient view show it.
+  - Tests: `node tests/run.js` 14/14. `tests/browser.js` times out on `main` as well because it waits for `catalogData.length > 300` and the catalog has 289. With that threshold lowered in a throwaway copy, 12/13 passed; the QR test failed because the sandbox blocks the qrcodejs CDN.
 
 ### 2026-11-24
 
@@ -52,6 +98,10 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Pending Tasks
 
+- **Translation review:** have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js` before giving translated handouts to patients.
+- **Protocol notes are clinician jargon:** loading a protocol fills "Instructions for the patient" with its precautions as written (for example "WBAT w/ AD"). Consider patient-friendly wording in `protocols.json`.
+- **Karl's 1-tap review of the brand pass (`claude/upbeat-planck-k7ogpo`):** touches `index.html`, `patient.html`, `scripts/reasoning-ui.js`, and new CSS. Not merged and no PR yet.
+- **Clinic contact details:** phones are in `clinics.js`; addresses and hours are still empty.
 - **Karl's 1-tap review & merge (`cursor/rcr-conflicts-and-catalog-review` -> `main`):** Required per `AGENTS.md` because `scripts/`, `index.html`, and `patient.html` changed (`main` publishes GitHub Pages).
 - **Unreferenced `assets/` cleanup decision:** 214 unreferenced files (6.55 MB) identified in `assets/` — awaiting Karl's approval to archive or remove.
 - **Catalog expansion:** 289 active illustrated exercises; goal is 400+ (thin regions: thoracic, hand, balance, elbow/wrist, cervical).
@@ -60,6 +110,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Next Immediate Micro-Step
 
+- `[Phone-Friendly]` Open `index.html` and `patient.html` from `claude/upbeat-planck-k7ogpo` on GitHub Pages or locally and decide whether the brand pass goes forward as a PR.
 - `[Mac/PC Deep Build]` Commit the remaining `cursor/rcr-conflicts-and-catalog-review` changes (stale-ID cleanup, EMR UI polish, `AI_HANDOFF.md`), visually inspect `index.html` and `patient.html` in the browser, and open/approve PR into `main` (GitHub Pages).
 - `[Phone-Friendly]` Decide whether to archive or delete the 214 unreferenced files (6.55 MB) in `assets/` (mostly legacy numbered `.jpg`/`.webp` duplicates and 8 removed-ID `.webp` files).
 

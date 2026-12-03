@@ -1,0 +1,13 @@
+{
+  "name": "physioworks-hep",
+  "private": true,
+  "description": "PhysioWorks HEP Engine build tooling. The site itself is static HTML.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i styles/tailwind.input.css -o styles/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i styles/tailwind.input.css -o styles/tailwind.css --watch",
+    "test": "node tests/run.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
