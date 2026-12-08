@@ -272,6 +272,21 @@
         font-variant-numeric: tabular-nums;
       }
     }
+    /* max-h-12 is not in the compiled stylesheet. Keep the logo off the card edges. */
+    #clinicianGateForm {
+      padding: 2rem;
+      border: 1px solid #E4E8F1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    #clinicianGateLogo {
+      display: block;
+      max-height: 3rem;
+      width: auto;
+      height: auto;
+      margin: 0 auto 1.25rem;
+    }
     /* w-10 is not in the compiled stylesheet, so the mic button would collapse to the icon. */
     #mdPrecautionsMicBtn { width: 40px; height: 40px; flex: 0 0 40px; }
     /* Shared-computer screen lock. Not a login system. */
@@ -290,11 +305,11 @@
 <body class="text-[#1A2C3F] min-h-screen flex flex-col">
 
   <div id="clinicianGate" class="no-print fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#F8FAFC]" role="dialog" aria-modal="true" aria-labelledby="clinicianGateTitle">
-    <form id="clinicianGateForm" onsubmit="submitClinicianGate(event)" class="w-full max-w-sm bg-white rounded-2xl border border-[#E4E8F1] shadow-xl p-6 space-y-4">
-      <div class="space-y-1.5">
-        <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks" class="h-8 w-auto" width="92" height="32">
-        <h2 id="clinicianGateTitle" class="text-lg font-bold tracking-[-0.01em] text-pw-ink pt-2">Clinician builder</h2>
-        <p class="text-[13px] text-pw-muted leading-relaxed">Enter this year's clinic code. Patient exercise pages stay open without it.</p>
+    <form id="clinicianGateForm" onsubmit="submitClinicianGate(event)" class="w-full max-w-sm bg-white rounded-2xl border border-[#E4E8F1] shadow-sm p-8">
+      <div class="text-center">
+        <img id="clinicianGateLogo" src="assets/brand/physioworks-logo.png" alt="PhysioWorks" class="max-h-12 w-auto mx-auto mb-5">
+        <h2 id="clinicianGateTitle" class="text-lg font-bold tracking-[-0.01em] text-pw-ink">Clinician Builder</h2>
+        <p class="text-[13px] text-pw-muted leading-relaxed mt-1.5">Enter this year's clinic code. Patient exercise pages stay open without it.</p>
       </div>
       <label class="block space-y-1">
         <span class="panel-label">Clinic code</span>
