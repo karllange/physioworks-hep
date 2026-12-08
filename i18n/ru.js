@@ -665,7 +665,7 @@ PWI18N.register("ru", {
 "Sleep propped at a ~45-degree angle with supportive pillows.": "Спите полусидя, под углом около 45 градусов, с опорой на подушки.",
 "Per surgeon orders: Do not lift anything > 10 lbs with your affected extremity.": "По назначению хирурга: не поднимайте поражённой конечностью ничего тяжелее 4,5 кг (10 фунтов).",
 "Hip precautions: Do not bend hip past 90°, do not cross legs, and do not rotate foot inward.": "Меры предосторожности для тазобедренного сустава: не сгибайте бедро больше 90°, не скрещивайте ноги и не поворачивайте стопу внутрь.",
-"Consider OTC anti-inflammatories (NSAIDs) with food for the next 3 days; clear with your MD or pharmacist if any concerns.": "Можно принимать безрецептурные противовоспалительные препараты (НПВП) во время еды в течение следующих 3 дней; при сомнениях проконсультируйтесь с врачом или фармацевтом.",
+"Take any prescribed or over-the-counter medications strictly as directed by your physician or pharmacist.": "Принимайте любые назначенные или безрецептурные лекарства строго по указанию врача или фармацевта.",
 "Perform daily within comfortable tolerance.": "Выполняйте ежедневно в комфортном для вас объёме."
 }
 });
