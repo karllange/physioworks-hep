@@ -1,7 +1,7 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
 - **Last Updated:** 2026-12-08 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
-- **Active Branch:** `grok/passcode-card` (stacked on [PR #9](https://github.com/karllange/physioworks-hep/pull/9); passcode card padding, centered logo, and "Clinician Builder" title in `index.html`. Waits for Karl's 1-tap. Not pushed to `main`.)
+- **Active Branch:** `grok/passcode-card` ([PR #10](https://github.com/karllange/physioworks-hep/pull/10), stacked on [PR #9](https://github.com/karllange/physioworks-hep/pull/9); passcode card padding, centered logo, and "Clinician Builder" title in `index.html`. Waits for Karl's 1-tap. Not pushed to `main`.)
 - **Working Tree:** Clean on `grok/clinician-passcode` after the year-based builder lock. PR #7's handout work is the parent branch.
 
 Shared state for every agent in `AGENTS.md`. Newest entry first in each section. Never paste PHI, secrets, or personal information; if any shows up, record only its location.
@@ -125,7 +125,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Next Immediate Micro-Step
 
-- `[Phone-Friendly]` Review the passcode card on `grok/passcode-card` after [PR #9](https://github.com/karllange/physioworks-hep/pull/9). 1-tap required (`index.html`). Not pushed to `main`.
+- `[Phone-Friendly]` Review [PR #10](https://github.com/karllange/physioworks-hep/pull/10) (`grok/passcode-card`) after [PR #9](https://github.com/karllange/physioworks-hep/pull/9). 1-tap required (`index.html`). Not pushed to `main`.
 - `[Phone-Friendly]` Review [PR #9](https://github.com/karllange/physioworks-hep/pull/9) (`grok/precautions-row`) after [PR #8](https://github.com/karllange/physioworks-hep/pull/8). 1-tap required (`index.html`).
 - `[Phone-Friendly]` Review [PR #8](https://github.com/karllange/physioworks-hep/pull/8) (`grok/clinician-passcode`) after [PR #7](https://github.com/karllange/physioworks-hep/pull/7). 1-tap required (`index.html`).
 - `[Phone-Friendly]` Review [PR #7](https://github.com/karllange/physioworks-hep/pull/7) (`grok/patient-done-and-precautions`): Done checks, medication wording, clinician-only phase notes, MD Precautions, and the tighter print header. 1-tap required (`index.html`, `patient.html`, `hep-safety.js`).
