@@ -689,9 +689,67 @@
       }
     }
 
+    const LEGACY_NSAID_TEXT = "Consider OTC anti-inflammatories (NSAIDs) with food for the next 3 days; clear with your MD or pharmacist if any concerns.";
+    const MEDICATION_PRECAUTION_TEXT = "Take any prescribed or over-the-counter medications strictly as directed by your physician or pharmacist.";
+
+    function patientFacingDirective(directive) {
+      const text = String(directive).replace(/^[^\p{L}\p{N}(\[]+\s*/u, "").trim();
+      return text === LEGACY_NSAID_TEXT ? MEDICATION_PRECAUTION_TEXT : text;
+    }
+
+    // Done checks are local to this device, this access code, and today's date.
+    // The key holds only booleans. A new local date starts a fresh list.
+    function hepLocalDateStamp() {
+      const now = new Date();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return now.getFullYear() + "-" + month + "-" + day;
+    }
+
+    function hepDoneStorageKey(code) {
+      const access = String(code || "").trim().toUpperCase();
+      if (!access) return "";
+      return "hep_done_" + access + "_" + hepLocalDateStamp();
+    }
+
+    function pruneHepDoneKeys(code, keepKey) {
+      const prefix = "hep_done_" + String(code || "").trim().toUpperCase() + "_";
+      if (prefix === "hep_done__") return;
+      const stale = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const existing = localStorage.key(i);
+        if (existing && existing.indexOf(prefix) === 0 && existing !== keepKey) stale.push(existing);
+      }
+      stale.forEach(item => localStorage.removeItem(item));
+    }
+
+    function readHepDoneChecks(code, count) {
+      const key = hepDoneStorageKey(code);
+      if (!key) return [];
+      try {
+        pruneHepDoneKeys(code, key);
+        const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+        if (!Array.isArray(parsed)) return [];
+        return parsed.slice(0, count).map(value => !!value);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeHepDoneChecks(code, checks) {
+      const key = hepDoneStorageKey(code);
+      if (!key) return;
+      try {
+        pruneHepDoneKeys(code, key);
+        localStorage.setItem(key, JSON.stringify(checks.map(value => !!value)));
+      } catch (e) { /* private mode or full storage */ }
+    }
+
     function renderProgram(program, opts) {
       const keepChecks = opts && opts.keepChecks;
-      const doneBefore = keepChecks ? Array.from(document.querySelectorAll("#exerciseCardsList .done-check")).map(c => c.checked) : [];
+      const exerciseCount = Array.isArray(program.exercises) ? program.exercises.length : 0;
+      const domChecks = keepChecks ? Array.from(document.querySelectorAll("#exerciseCardsList .done-check")).map(c => c.checked) : null;
+      const doneBefore = domChecks || readHepDoneChecks(program.code, exerciseCount);
       if (!lastProgram && !keepChecks) {
         lastProgram = program;
         // First render: pick the language (link, program, saved choice, or phone setting).
@@ -725,7 +783,7 @@
       if (directives.length > 0) {
         directives.forEach(directive => {
           // Stored directives may start with a legacy pictograph; show the instruction text only.
-          const text = String(directive).replace(/^[^\p{L}\p{N}(\[]+\s*/u, "").trim();
+          const text = patientFacingDirective(directive);
           const item = document.createElement("li");
           item.className = "flex items-start gap-2.5 text-[15px] font-medium text-pw-ink leading-snug";
           item.innerHTML = `<span>${escapeHtml(L.text(text))}</span>`;
@@ -802,6 +860,7 @@
           checkbox.addEventListener("change", () => {
             card.classList.toggle("is-complete", checkbox.checked);
             updateSessionProgress();
+            writeHepDoneChecks(program.code, Array.from(container.querySelectorAll(".done-check")).map(c => c.checked));
           });
         }
         container.appendChild(card);

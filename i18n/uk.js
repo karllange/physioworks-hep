@@ -665,7 +665,7 @@ PWI18N.register("uk", {
 "Sleep propped at a ~45-degree angle with supportive pillows.": "Спіть напівсидячи, під кутом близько 45 градусів, з опорою на подушки.",
 "Per surgeon orders: Do not lift anything > 10 lbs with your affected extremity.": "За призначенням хірурга: не піднімайте ураженою кінцівкою нічого важчого за 4,5 кг (10 фунтів).",
 "Hip precautions: Do not bend hip past 90°, do not cross legs, and do not rotate foot inward.": "Застереження для кульшового суглоба: не згинайте стегно більше ніж на 90°, не схрещуйте ноги та не повертайте стопу всередину.",
-"Consider OTC anti-inflammatories (NSAIDs) with food for the next 3 days; clear with your MD or pharmacist if any concerns.": "Можна приймати безрецептурні протизапальні препарати (НПЗП) під час їжі протягом наступних 3 днів; якщо маєте сумніви, порадьтеся з лікарем або фармацевтом.",
+"Take any prescribed or over-the-counter medications strictly as directed by your physician or pharmacist.": "Приймайте будь-які призначені або безрецептурні ліки суворо за вказівкою лікаря або фармацевта.",
 "Perform daily within comfortable tolerance.": "Виконуйте щодня в комфортному для вас обсязі."
 }
 });

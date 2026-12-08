@@ -711,7 +711,7 @@
     { id: "sleep", icon: "\u{1F6CF}\uFE0F", text: "Sleep propped at a ~45-degree angle with supportive pillows." },
     { id: "weight", icon: "\u26A0\uFE0F", text: "Per surgeon orders: Do not lift anything > 10 lbs with your affected extremity." },
     { id: "hip", icon: "\u{1F6D1}", text: "Hip precautions: Do not bend hip past 90\u00B0, do not cross legs, and do not rotate foot inward." },
-    { id: "nsaid", icon: "\u{1F48A}", text: "Consider OTC anti-inflammatories (NSAIDs) with food for the next 3 days; clear with your MD or pharmacist if any concerns." }
+    { id: "nsaid", icon: "\u{1F48A}", text: "Take any prescribed or over-the-counter medications strictly as directed by your physician or pharmacist." }
   ];
 
   function encodeCompactProgram(program, opts) {

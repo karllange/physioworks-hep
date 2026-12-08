@@ -28,7 +28,7 @@
     
     .safety-block { border-color: #b91c1c !important; background: #fef2f2 !important; }
     .safety-warn { border-color: #b45309 !important; background: #fffbeb !important; }
-    #printQrCode img, #printQrCode canvas { width: 160px !important; height: 160px !important; image-rendering: pixelated; }
+    #printQrCode img, #printQrCode canvas { width: 112px !important; height: 112px !important; image-rendering: pixelated; }
 
     /* Print Engine: Clean, High-Contrast B&W Laser Handout */
     @media print {
@@ -64,7 +64,15 @@
       }
       .print-border { border: 1px solid #1f2937 !important; }
       .print-doc-title { font-size: 16pt; font-weight: 700; letter-spacing: -0.01em; color: #000; }
-      .print-card { padding: 0.16in 0.18in; border: 1px solid #9CA3AF; border-radius: 10px; }
+      .print-handout-header { padding: 0.04in 0.12in 0.02in !important; }
+      .print-header-row { gap: 0.14in !important; padding-bottom: 0.04in !important; }
+      .print-doc-title { margin-top: 0.03in !important; }
+      .print-qr-block { width: 116px !important; height: 116px !important; padding: 1px !important; }
+      #printTherapistNotesContainer { margin-top: 0.05in !important; padding: 0.03in 0.08in !important; }
+      #printExerciseSheet { padding: 0.04in 0.12in 0.06in !important; }
+      #printExerciseSheet > * + * { margin-top: 0.07in !important; }
+      .pw-print-logo { height: 0.42in !important; }
+      .print-card { padding: 0.1in 0.12in; border: 1px solid #9CA3AF; border-radius: 10px; }
       .print-num { display: inline-flex; align-items: center; justify-content: center; width: 0.3in; height: 0.3in; border-radius: 50%; border: 1.5px solid #111827; font-weight: 700; font-size: 11pt; flex: 0 0 0.3in; }
       .print-side { font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4B5563; }
       .print-name { font-size: 13.5pt; font-weight: 700; line-height: 1.2; color: #000; }
@@ -73,7 +81,7 @@
       .print-dose td { font-size: 11.5pt; font-weight: 700; padding: 4px 8px; color: #000; }
       .print-dose th + th, .print-dose td + td { border-left: 1px solid #D1D5DB; }
       .print-cues { margin-top: 0.08in; padding-left: 1.1em; list-style: disc; font-size: 10pt; line-height: 1.45; color: #1F2937; }
-      .print-callout { padding: 0.14in 0.18in; border: 2px solid #111827; border-radius: 10px; }
+      .print-callout { padding: 0.05in 0.1in; border: 2px solid #111827; border-radius: 8px; }
       .print-callout-title { font-size: 9pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #111827; }
       .print-callout-item { font-size: 11pt; font-weight: 600; color: #000; }
       .print-shadow-none, .alpine-panel, .btn-alpine, #catalogList > div { box-shadow: none !important; background: #fff !important; background-image: none !important; }
@@ -294,11 +302,11 @@
   </header>
 
   <!-- ================= PRINT-ONLY HEADER ================= -->
-  <div class="print-only page-break-avoid px-4 pt-4 pb-3">
-    <div class="flex justify-between items-start gap-6 pb-3 border-b border-slate-400">
+  <div class="print-only print-handout-header page-break-avoid px-4 pt-2 pb-1">
+    <div class="print-header-row flex justify-between items-start gap-4 pb-2 border-b border-slate-400">
       <div>
         <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks Physical Therapy" class="pw-print-logo">
-        <p class="print-doc-title mt-3" id="printDocTitle">Home Exercise Program</p>
+        <p class="print-doc-title mt-1" id="printDocTitle">Home Exercise Program</p>
         <p class="text-[10pt] font-semibold text-slate-700 mt-0.5" id="printClinicLocation">Silverdale Clinic</p>
         <p class="text-[10pt] text-slate-700 mt-0.5" id="printClinicPhone"></p>
       </div>
@@ -309,10 +317,10 @@
           <div class="text-[8.5pt] text-slate-600 mt-1 max-w-[2.2in]" id="printScanText">Scan the code or enter it at the patient page to see your program on your phone.</div>
           <div id="printQrFallback" class="hidden text-[8pt] text-slate-700 mt-1 max-w-[2.4in] break-all"></div>
         </div>
-        <div id="printQrCode" class="border border-slate-300 rounded p-1 flex items-center justify-center" style="width:172px;height:172px"></div>
+        <div id="printQrCode" class="print-qr-block border border-slate-300 rounded p-0.5 flex items-center justify-center" style="width:116px;height:116px"></div>
       </div>
     </div>
-    <div class="page-break-avoid mt-3 px-3 py-2 border-l-[3px] border-slate-900 bg-slate-50 text-[10.5pt]" id="printTherapistNotesContainer">
+    <div class="page-break-avoid mt-1.5 px-2.5 py-1 border-l-[3px] border-slate-900 bg-slate-50 text-[10.5pt]" id="printTherapistNotesContainer">
       <span class="block text-[7.5pt] uppercase font-bold tracking-[0.08em] text-slate-500" id="printNotesLabel">From your therapist</span>
       <span id="printNotesText">Perform gently within pain tolerance.</span>
     </div>
@@ -341,6 +349,18 @@
             <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
             <span>Dictate or Paste Plan</span>
           </button>
+          <div class="flex items-center gap-1.5 min-w-0 flex-1 basis-[18rem]">
+            <label for="mdPrecautionsInput" class="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-pw-muted">MD Precautions</label>
+            <input type="text" id="mdPrecautionsInput" enterkeyhint="done" autocomplete="off" spellcheck="true"
+                   placeholder="loaf of bread, no BLT, keep it dry"
+                   title="Type or dictate an MD precaution. Press Enter to add it to Precautions. Common shorthand is rewritten for the patient. Nothing is sent off this device except Chrome's mic audio."
+                   onkeydown="if (event.key === 'Enter') { event.preventDefault(); applyMdPrecautionsInput(); }"
+                   class="min-w-0 flex-1 px-2.5 py-2 bg-white border border-[#CFD5E3] rounded-lg text-[13px] text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
+            <button type="button" id="mdPrecautionsMicBtn" onclick="toggleMdPrecautionsMic()" aria-pressed="false" title="Dictate MD precautions" aria-label="Dictate MD precautions"
+                    class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#CFD5E3] bg-white text-pw-ink hover:border-blue-700 hover:text-blue-700 transition">
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
+            </button>
+          </div>
           <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
             Custom Exercise
           </button>
@@ -429,6 +449,11 @@
             <div id="directiveChipList" class="flex flex-wrap gap-1.5"></div>
           </div>
 
+          <div id="clinicianProtocolMeta" class="hidden rounded-lg border border-[#E4E8F1] bg-[#F7F9FC] px-3 py-2 text-[12.5px] leading-relaxed text-pw-ink-2 space-y-1">
+            <p class="panel-label">Clinician notes — not on the handout</p>
+            <p id="clinicianPhaseText"></p>
+            <p id="clinicianCriteriaText"></p>
+          </div>
           <label class="block space-y-1">
             <span class="panel-label">Instructions for the Patient</span>
             <textarea id="patientNotesInput" rows="2" placeholder="e.g. Perform daily within comfortable tolerance."
@@ -753,7 +778,7 @@
       { id: "sleep", icon: "🛏️", label: "Sleep Angle", text: "Sleep propped at a ~45-degree angle with supportive pillows." },
       { id: "weight", icon: "⚠️", label: "Weight Limit", text: "Per surgeon orders: Do not lift anything > 10 lbs with your affected extremity." },
       { id: "hip", icon: "🛑", label: "Hip Precautions", text: "Hip precautions: Do not bend hip past 90°, do not cross legs, and do not rotate foot inward." },
-      { id: "nsaid", icon: "💊", label: "NSAID Guidance", text: "Consider OTC anti-inflammatories (NSAIDs) with food for the next 3 days; clear with your MD or pharmacist if any concerns." }
+      { id: "nsaid", icon: "💊", label: "Medications", text: "Take any prescribed or over-the-counter medications strictly as directed by your physician or pharmacist." }
     ];
 
     function directiveString(preset) {
@@ -762,8 +787,90 @@
 
     // Stored directive strings keep their legacy leading pictograph (share links and saved
     // programs match on the exact string). Strip it only when the text is shown or exported.
+    const LEGACY_NSAID_TEXT = "Consider OTC anti-inflammatories (NSAIDs) with food for the next 3 days; clear with your MD or pharmacist if any concerns.";
+    const MEDICATION_PRECAUTION_TEXT = "Take any prescribed or over-the-counter medications strictly as directed by your physician or pharmacist.";
+
     function displayDirective(text) {
-      return String(text || "").replace(/^[^\p{L}\p{N}(\[]+\s*/u, "").trim();
+      const shown = String(text || "").replace(/^[^\p{L}\p{N}(\[]+\s*/u, "").trim();
+      return shown === LEGACY_NSAID_TEXT ? MEDICATION_PRECAUTION_TEXT : shown;
+    }
+
+    // Local shorthand -> patient-facing precaution. Runs in the browser only.
+    const MD_PRECAUTION_RULES = [
+      { pattern: /\bloaf of bread\b/i, text: "No lifting > 2 lbs." },
+      { pattern: /\b(?:coffee cup|cup of coffee)\b/i, text: "No lifting > 1 lb." },
+      { pattern: /\bgallon of milk\b/i, text: "No lifting > 8–10 lbs." },
+      { pattern: /\b(?:no\s+bending,?\s+lifting,?\s+(?:or|and)\s+twisting|no\s+blt)\b/i, text: "Avoid bending, lifting, and twisting (No BLT)." },
+      { pattern: /\b(?:non[-\s]?weight[-\s]?bearing|no\s+weight\s+bearing|nwb|no\s+weight(?!\s+bearing)|stay off it)\b/i, text: "Non-weight bearing (NWB) on the affected extremity." },
+      { pattern: /\b(?:toe[-\s]?touch(?:\s+weight[-\s]?bearing)?|ttwb|touch down)\b/i, text: "Toe-touch weight bearing (TTWB) only." },
+      { pattern: /\b(?:keep it dry|no soaking)\b/i, text: "Keep incision clean and dry; no soaking, tubs, or pools until cleared by your surgeon." }
+    ];
+
+    function cleanPrecautionBullet(text) {
+      let sentence = String(text || "").replace(/\s+/g, " ").trim().replace(/^[-•*]+\s*/, "");
+      sentence = sentence.replace(/\s+([,.;!?])/g, "$1");
+      if (!sentence) return "";
+      sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
+      if (!/[.!?]$/.test(sentence)) sentence += ".";
+      return sentence;
+    }
+
+    function meaningfulPrecautionRemainder(text) {
+      const words = String(text || "").split(/\s+/).filter(word => word && !/^(?:and|or|also|plus|with|please|just|then|the|a|an|on|it|of|to|for|my|your|in|at)$/i.test(word));
+      return words.length >= 3;
+    }
+
+    function normalizeMdPrecautions(raw) {
+      const chunks = String(raw || "").split(/\n+|;\s+|(?<=[.!?])\s+/).map(part => part.trim()).filter(Boolean);
+      const bullets = [];
+      const push = (line) => {
+        const clean = String(line || "").trim();
+        if (!clean || bullets.includes(clean)) return;
+        bullets.push(clean);
+      };
+      chunks.forEach(chunk => {
+        let rest = " " + chunk + " ";
+        let matched = false;
+        MD_PRECAUTION_RULES.forEach(rule => {
+          const next = rest.replace(new RegExp(rule.pattern.source, "gi"), " ");
+          if (next === rest) return;
+          matched = true;
+          push(rule.text);
+          rest = next;
+        });
+        rest = rest.replace(/[•*]/g, " ").replace(/\s+/g, " ").trim();
+        rest = rest.replace(/^(?:and|or|also|plus|with|please|just|then|[,.;:\-–—])+/i, "").trim();
+        rest = rest.replace(/(?:and|or|also|plus|[,.;:\-–—])+$/i, "").trim();
+        if (!matched) push(cleanPrecautionBullet(chunk));
+        else if (meaningfulPrecautionRemainder(rest)) push(cleanPrecautionBullet(rest));
+      });
+      return bullets;
+    }
+    window.normalizeMdPrecautions = normalizeMdPrecautions;
+
+    function appendPrecautionBullets(lines) {
+      let added = 0;
+      lines.forEach(line => {
+        if (currentProgramState.directives.some(existing => displayDirective(existing) === line)) return;
+        currentProgramState.directives.push(line);
+        added += 1;
+      });
+      if (!added) return 0;
+      renderDirectiveChips();
+      refreshSafety();
+      saveCurrentProgramLocally();
+      return added;
+    }
+
+    function applyMdPrecautionsInput() {
+      const input = document.getElementById("mdPrecautionsInput");
+      const raw = input ? input.value.trim() : "";
+      if (!raw) return;
+      const bullets = normalizeMdPrecautions(raw);
+      if (!bullets.length) return;
+      const added = appendPrecautionBullets(bullets);
+      if (input) input.value = "";
+      showPrescribeToast(added ? (added === 1 ? "Added 1 precaution" : "Added " + added + " precautions") : "Already in Precautions");
     }
 
     function toggleClinicalDirective(id) {
@@ -1247,6 +1354,7 @@
       onPatientLanguageChange();
       document.getElementById("programTitleInput").value = data.title || "";
       document.getElementById("patientNotesInput").value = data.notes || "";
+      hideClinicianProtocolMeta();
       currentProgramState.directives = Array.isArray(data.directives) ? [...data.directives] : [];
       safetyContext = data.safetyContext && typeof data.safetyContext === "object"
         ? { protocolText: data.safetyContext.protocolText || "", extraText: data.safetyContext.extraText || "" }
@@ -1814,12 +1922,34 @@
       }
     }
 
+    function hideClinicianProtocolMeta() {
+      const box = document.getElementById("clinicianProtocolMeta");
+      if (box) box.classList.add("hidden");
+      const phaseEl = document.getElementById("clinicianPhaseText");
+      const criteriaEl = document.getElementById("clinicianCriteriaText");
+      if (phaseEl) phaseEl.textContent = "";
+      if (criteriaEl) criteriaEl.textContent = "";
+    }
+
+    // Patient handout gets precautions only. Phase windows and progression criteria stay in the builder.
+    function applyProtocolPatientText(entry, opts) {
+      const onlyIfEmpty = opts && opts.onlyIfEmpty;
+      const notesInput = document.getElementById("patientNotesInput");
+      const precautions = String(entry && entry.precautions || "").replace(/\s+/g, " ").trim();
+      if (notesInput && (!onlyIfEmpty || !notesInput.value.trim())) notesInput.value = precautions;
+      const phase = String(entry && entry.phase || "").trim();
+      const criteria = String(entry && entry.criteria || "").trim();
+      const box = document.getElementById("clinicianProtocolMeta");
+      const phaseEl = document.getElementById("clinicianPhaseText");
+      const criteriaEl = document.getElementById("clinicianCriteriaText");
+      if (phaseEl) phaseEl.textContent = phase ? "Phase: " + phase : "";
+      if (criteriaEl) criteriaEl.textContent = criteria ? "Criteria to progress: " + criteria : "";
+      if (box) box.classList.toggle("hidden", !phase && !criteria);
+    }
+
     function applyRegistryPreset(entry) {
       document.getElementById("programTitleInput").value = entry.protocol_title || "";
-      const phase = entry.phase ? `${entry.phase}. ` : "";
-      const criteria = entry.criteria ? `Criteria to progress: ${entry.criteria}. ` : "";
-      const precautions = entry.precautions ? `${criteria ? "Precautions: " : ""}${entry.precautions}` : "";
-      document.getElementById("patientNotesInput").value = `${phase}${criteria}${precautions}`.replace(/\s+/g, " ").trim();
+      applyProtocolPatientText(entry);
       currentProgram = [];
       safetyContext = { protocolText: "", extraText: "" };
       recomputeSafety();
@@ -1979,6 +2109,7 @@
       if (titleInput) titleInput.value = "";
       const notesInput = document.getElementById("patientNotesInput");
       if (notesInput) notesInput.value = "";
+      hideClinicianProtocolMeta();
       renderDirectiveChips();
       renderActiveProgram();
       refreshSafety(true);
@@ -2266,6 +2397,10 @@
           snippet += `- ${displayDirective(directive)}\n`;
         });
       }
+      const clinicianPhase = document.getElementById("clinicianPhaseText");
+      const clinicianCriteria = document.getElementById("clinicianCriteriaText");
+      if (clinicianPhase && clinicianPhase.textContent) snippet += `${clinicianPhase.textContent}\n`;
+      if (clinicianCriteria && clinicianCriteria.textContent) snippet += `${clinicianCriteria.textContent}\n`;
       if (notes) snippet += `Therapist Notes: ${notes}\n`;
       const overridden = currentProgram.filter(item => item.override);
       if (overridden.length > 0) {
@@ -2326,8 +2461,8 @@
         try {
           new QRCode(qrContainer, {
             text: link.url,
-            width: 160,
-            height: 160,
+            width: 112,
+            height: 112,
             colorDark: "#000000",
             colorLight: "#ffffff",
             correctLevel: link.url.length > 900 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M
@@ -3709,15 +3844,8 @@
       const plan = transcriptPlan(transcript, parsed);
       if (plan) {
         const titleInput = document.getElementById("programTitleInput");
-        const notesInput = document.getElementById("patientNotesInput");
         if (titleInput && !titleInput.value.trim()) titleInput.value = plan.title;
-        if (plan.protocol && notesInput && !notesInput.value.trim()) {
-          const entry = plan.protocol;
-          const phase = entry.phase ? `${entry.phase}. ` : "";
-          const criteria = entry.criteria ? `Criteria to progress: ${entry.criteria}. ` : "";
-          const precautions = entry.precautions ? `${criteria ? "Precautions: " : ""}${entry.precautions}` : "";
-          notesInput.value = `${phase}${criteria}${precautions}`.replace(/\s+/g, " ").trim();
-        }
+        if (plan.protocol) applyProtocolPatientText(plan.protocol, { onlyIfEmpty: true });
       }
       // Spoken restrictions ("no ankle pumps", "PROM only") become safety rules before anything is added.
       if (window.HEPSafety) {
@@ -3873,6 +4001,7 @@
     }
 
     function startDictatePlan() {
+      stopMdPrecautionsMic(true);
       const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!Ctor) return;
       try {
@@ -3920,6 +4049,117 @@
         return;
       }
       finishDictateSession();
+    }
+
+    let mdPrecautionRecognition = null;
+    let mdPrecautionListening = false;
+    let mdPrecautionSessionOpen = false;
+    let mdPrecautionCommitted = "";
+
+    function setMdPrecautionListening(active) {
+      mdPrecautionListening = active;
+      const button = document.getElementById("mdPrecautionsMicBtn");
+      if (!button) return;
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      button.classList.toggle("dictate-live", active);
+      button.classList.toggle("bg-red-700", active);
+      button.classList.toggle("text-white", active);
+      button.classList.toggle("border-red-700", active);
+    }
+
+    function showMdPrecautionDraft(interim) {
+      const input = document.getElementById("mdPrecautionsInput");
+      if (!input) return;
+      input.value = (mdPrecautionCommitted + " " + String(interim || "")).trim();
+    }
+
+    // apply=true writes the current phrase into Precautions. Used when the clinician
+    // stops the mic or switches to the plan mic. A natural onend also applies once.
+    function stopMdPrecautionsMic(apply) {
+      const wasOpen = mdPrecautionListening || mdPrecautionSessionOpen;
+      mdPrecautionSessionOpen = false;
+      setMdPrecautionListening(false);
+      if (mdPrecautionRecognition) {
+        mdPrecautionRecognition.onend = null;
+        try { mdPrecautionRecognition.stop(); } catch (err) { /* already stopped */ }
+      }
+      if (apply && wasOpen) applyMdPrecautionsInput();
+    }
+
+    function finishMdPrecautionsMic() {
+      if (!mdPrecautionSessionOpen && !mdPrecautionListening) return;
+      mdPrecautionSessionOpen = false;
+      setMdPrecautionListening(false);
+      applyMdPrecautionsInput();
+    }
+
+    function startMdPrecautionsMic() {
+      const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Ctor) {
+        showPrescribeToast("Dictation needs Chrome or Edge. You can type and press Enter.");
+        return;
+      }
+      stopDictatePlan();
+      const input = document.getElementById("mdPrecautionsInput");
+      mdPrecautionCommitted = input ? input.value.trim() : "";
+      try {
+        mdPrecautionRecognition = new Ctor();
+      } catch (err) {
+        showPrescribeToast("Dictation needs Chrome or Edge. You can type and press Enter.");
+        return;
+      }
+      mdPrecautionSessionOpen = true;
+      mdPrecautionRecognition.continuous = true;
+      mdPrecautionRecognition.interimResults = true;
+      mdPrecautionRecognition.lang = "en-US";
+      mdPrecautionRecognition.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) mdPrecautionCommitted = (mdPrecautionCommitted + " " + piece).trim();
+          else interim += piece;
+        }
+        showMdPrecautionDraft(interim);
+      };
+      mdPrecautionRecognition.onerror = () => {
+        mdPrecautionSessionOpen = false;
+        setMdPrecautionListening(false);
+        showPrescribeToast("The browser blocked the mic. You can still type and press Enter.");
+      };
+      mdPrecautionRecognition.onend = () => finishMdPrecautionsMic();
+      setMdPrecautionListening(true);
+      try {
+        mdPrecautionRecognition.start();
+      } catch (err) {
+        mdPrecautionSessionOpen = false;
+        setMdPrecautionListening(false);
+      }
+    }
+
+    function toggleMdPrecautionsMic() {
+      if (mdPrecautionListening) {
+        stopMdPrecautionsMic(true);
+        return;
+      }
+      if (!speechRecognitionSupported()) {
+        showPrescribeToast("Dictation needs Chrome or Edge. You can type and press Enter.");
+        return;
+      }
+      if (!dictationConsent) {
+        const ok = window.confirm(
+          "Voice dictation is off by default.\n\n" +
+          "Chrome's speech recognition sends the audio to Google's servers. " +
+          "Do not say patient names, dates of birth, or any other identifying details.\n\n" +
+          "Turn on voice dictation for this session?"
+        );
+        if (!ok) {
+          const input = document.getElementById("mdPrecautionsInput");
+          if (input) input.focus();
+          return;
+        }
+        dictationConsent = true;
+      }
+      startMdPrecautionsMic();
     }
 
     // Mic button inside the plan box. The box opens first so the clinician always

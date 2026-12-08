@@ -663,7 +663,7 @@ PWI18N.register("es", {
 "Sleep propped at a ~45-degree angle with supportive pillows.": "Duerma recostado a unos 45 grados con almohadas de apoyo.",
 "Per surgeon orders: Do not lift anything > 10 lbs with your affected extremity.": "Según las indicaciones del cirujano: no levante nada de más de 10 libras con la extremidad afectada.",
 "Hip precautions: Do not bend hip past 90°, do not cross legs, and do not rotate foot inward.": "Precauciones de cadera: no doble la cadera más de 90°, no cruce las piernas y no gire el pie hacia adentro.",
-"Consider OTC anti-inflammatories (NSAIDs) with food for the next 3 days; clear with your MD or pharmacist if any concerns.": "Puede considerar antiinflamatorios de venta libre (AINE) con comida durante los próximos 3 días; consulte a su médico o farmacéutico si tiene dudas.",
+"Take any prescribed or over-the-counter medications strictly as directed by your physician or pharmacist.": "Tome cualquier medicamento recetado o de venta libre estrictamente según las indicaciones de su médico o farmacéutico.",
 "Perform daily within comfortable tolerance.": "Hágalo todos los días dentro de un nivel cómodo."
 }
 });

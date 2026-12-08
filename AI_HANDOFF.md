@@ -1,8 +1,8 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-12-03 PST
+- **Last Updated:** 2026-12-08 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
-- **Active Branch:** `cursor/rcr-conflicts-and-catalog-review` (ready for Karl's review & merge into `main`; `main` publishes GitHub Pages and requires Karl's 1-tap approval since `scripts/`, `index.html`, and `patient.html` changed)
-- **Working Tree:** Modified on `cursor/rcr-conflicts-and-catalog-review` (uncommitted stale-ID cleanup, EMR UI polish, and handoff update on top of `c6a3433`)
+- **Active Branch:** `grok/patient-done-and-precautions` ([PR #7](https://github.com/karllange/physioworks-hep/pull/7), commit `eac669f`; waits for Karl's 1-tap because it touches `index.html`, `patient.html`, and `hep-safety.js`)
+- **Working Tree:** Clean on `grok/patient-done-and-precautions` after the Done-check, medication wording, clinician-only phase notes, MD precaution shorthand, and print-spacing commit. `protocols.json` had no OTC NSAID sentence, so it was not edited.
 
 Shared state for every agent in `AGENTS.md`. Newest entry first in each section. Never paste PHI, secrets, or personal information; if any shows up, record only its location.
 
@@ -16,6 +16,15 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 - **Feature Branch (`cursor/rcr-conflicts-and-catalog-review`):** Validated **289-exercise illustrated database** (`exercises.json`, **0 missing illustrations**, **0 blocked** protocol conflicts across 89 phases), clinical safety & contraindication engine (`hep-safety.js`, **14/14** tests passing in `tests/run.js`), cleaned `docs/asset_gaps.md` / `scripts/batch_asset_prompts.py` / `docs/asset_batches/`, and EMR-grade clinical UI polish in `index.html` and `patient.html`. Waits for Karl's 1-tap approval/merge to `main` (touches `scripts/`, `index.html`, `patient.html`).
 
 ## Completed Today
+
+### 2026-12-08
+
+- **Patient Done checks persist for the local day (`patient.html`).** Each program stores only booleans under `hep_done_${accessCode}_${YYYY-MM-DD}`. Reload restores today's checks. The next local date starts empty. Older keys for that code are removed. No names or notes are stored in that key.
+- **Medication wording (`index.html`, `hep-safety.js`, `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js`).** The OTC NSAID chip text is now "Take any prescribed or over-the-counter medications strictly as directed by your physician or pharmacist." The chip label is Medications. The id stays `nsaid` so existing share links pick up the new sentence. A saved program that still has the old sentence is rewritten when it is shown. `protocols.json` does not contain that sentence.
+- **Protocol phase load no longer copies clinician metadata onto the handout (`index.html`).** "Instructions for the Patient" receives `precautions` only. Phase (for example "0-2 Weeks") and "Criteria to progress" (including "often patient has not even come into the clinic") stay in a clinician-only box and are added to the EMR note. Dictated protocol plans use the same split.
+- **MD Precautions quick-add (`index.html`).** A compact field and mic sit next to Dictate or Paste Plan. Enter, or stopping the mic, runs a local normalizer and appends bullets to Precautions. Mappings: loaf of bread, coffee cup, gallon of milk, no BLT, no weight / stay off it, toe touch / touch down, keep it dry / no soaking. Unmatched text is capitalized and appended as its own bullet. Chrome mic consent is unchanged.
+- **Print spacing (`index.html`).** Header, QR block, and precaution box use less vertical padding. In print emulation, a 3-exercise handout measured about 929px of content against a 1056px letter page.
+- **Checks:** `node tests/run.js` 22/22. Browser: Achilles phase 1 notes stayed precautions-only; MD shorthand via Enter added the two expected bullets; patient reload restored 1 of 2 Done checks; yesterday's key was not restored. Gemini review script is not on this machine, so no gemini-3.5-flash pass was run. [PR #7](https://github.com/karllange/physioworks-hep/pull/7) waits for Karl.
 
 ### 2026-12-03
 
@@ -110,6 +119,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Next Immediate Micro-Step
 
+- `[Phone-Friendly]` Review [PR #7](https://github.com/karllange/physioworks-hep/pull/7) (`grok/patient-done-and-precautions`): Done checks, medication wording, clinician-only phase notes, MD Precautions, and the tighter print header. 1-tap required (`index.html`, `patient.html`, `hep-safety.js`).
 - `[Phone-Friendly]` Open `index.html` and `patient.html` from `claude/upbeat-planck-k7ogpo` on GitHub Pages or locally and decide whether the brand pass goes forward as a PR.
 - `[Mac/PC Deep Build]` Commit the remaining `cursor/rcr-conflicts-and-catalog-review` changes (stale-ID cleanup, EMR UI polish, `AI_HANDOFF.md`), visually inspect `index.html` and `patient.html` in the browser, and open/approve PR into `main` (GitHub Pages).
 - `[Phone-Friendly]` Decide whether to archive or delete the 214 unreferenced files (6.55 MB) in `assets/` (mostly legacy numbered `.jpg`/`.webp` duplicates and 8 removed-ID `.webp` files).
