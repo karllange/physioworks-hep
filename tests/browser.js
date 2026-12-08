@@ -77,6 +77,7 @@ function watchConsole(page) {
         await dialog.accept();
       }
     });
+    await page.evaluateOnNewDocument(() => { localStorage.setItem("pw_clinician_auth", "true"); });
     await page.goto(base + "index.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(() => typeof catalogData !== "undefined" && catalogData.length > 250);
 
