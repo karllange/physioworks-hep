@@ -272,9 +272,37 @@
         font-variant-numeric: tabular-nums;
       }
     }
+    /* Shared-computer screen lock. Not a login system. */
+    html.clinician-locked body > :not(#clinicianGate) { display: none !important; }
+    html.clinician-open #clinicianGate { display: none !important; }
   </style>
+  <script>
+    try {
+      if (localStorage.getItem("pw_clinician_auth") === "true") document.documentElement.classList.add("clinician-open");
+      else document.documentElement.classList.add("clinician-locked");
+    } catch (e) {
+      document.documentElement.classList.add("clinician-locked");
+    }
+  </script>
 </head>
 <body class="text-[#1A2C3F] min-h-screen flex flex-col">
+
+  <div id="clinicianGate" class="no-print fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#F8FAFC]" role="dialog" aria-modal="true" aria-labelledby="clinicianGateTitle">
+    <form id="clinicianGateForm" onsubmit="submitClinicianGate(event)" class="w-full max-w-sm bg-white rounded-2xl border border-[#E4E8F1] shadow-xl p-6 space-y-4">
+      <div class="space-y-1.5">
+        <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks" class="h-8 w-auto" width="92" height="32">
+        <h2 id="clinicianGateTitle" class="text-lg font-bold tracking-[-0.01em] text-pw-ink pt-2">Clinician builder</h2>
+        <p class="text-[13px] text-pw-muted leading-relaxed">Enter this year's clinic code. Patient exercise pages stay open without it.</p>
+      </div>
+      <label class="block space-y-1">
+        <span class="panel-label">Clinic code</span>
+        <input type="password" id="clinicianPasscodeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" required
+               class="pw-field w-full px-3 py-2.5 text-[15px] font-semibold tracking-wide">
+      </label>
+      <p id="clinicianGateError" class="hidden text-[13px] font-semibold text-red-700" role="alert"></p>
+      <button type="submit" class="btn-metal w-full py-2.5 text-[13px]">Unlock</button>
+    </form>
+  </div>
 
   <!-- ================= HEADER (NO-PRINT) ================= -->
   <header class="clinic-header pw-header no-print sticky top-0 z-30">
@@ -296,6 +324,7 @@
           <span class="text-[11px] font-semibold uppercase tracking-wider text-pw-muted">Active</span>
           <span id="headerCodeBadge" class="px-2 py-1 rounded-md text-xs font-mono font-bold text-blue-700 bg-blue-50 border border-blue-100">PW-NEW</span>
         </div>
+        <button type="button" id="clinicianLockBtn" onclick="lockClinicianGate()" class="btn-alpine text-xs px-3.5 py-2 transition" title="Lock the builder on this computer">Lock</button>
         <button onclick="resetProgram()" class="btn-alpine text-xs px-3.5 py-2 transition">New Program</button>
       </div>
     </div>
@@ -918,7 +947,55 @@
       });
     }
 
+    const CLINICIAN_AUTH_KEY = "pw_clinician_auth";
+
+    function clinicianPasscode() {
+      return "PW" + new Date().getFullYear();
+    }
+
+    function showClinicianGateError(message) {
+      const error = document.getElementById("clinicianGateError");
+      if (!error) return;
+      error.textContent = message || "";
+      error.classList.toggle("hidden", !message);
+    }
+
+    function focusClinicianGate() {
+      const input = document.getElementById("clinicianPasscodeInput");
+      if (!input) return;
+      input.value = "";
+      input.focus();
+    }
+
+    function unlockClinicianGate() {
+      try { localStorage.setItem(CLINICIAN_AUTH_KEY, "true"); } catch (e) { /* this page stays open; the next visit asks again */ }
+      document.documentElement.classList.add("clinician-open");
+      document.documentElement.classList.remove("clinician-locked");
+      showClinicianGateError("");
+    }
+
+    function lockClinicianGate() {
+      try { localStorage.removeItem(CLINICIAN_AUTH_KEY); } catch (e) { /* still hide the builder on this page */ }
+      document.documentElement.classList.remove("clinician-open");
+      document.documentElement.classList.add("clinician-locked");
+      showClinicianGateError("");
+      focusClinicianGate();
+    }
+
+    function submitClinicianGate(event) {
+      event.preventDefault();
+      const input = document.getElementById("clinicianPasscodeInput");
+      const entered = String(input ? input.value : "").trim().toUpperCase();
+      if (entered && entered === clinicianPasscode()) {
+        unlockClinicianGate();
+        return;
+      }
+      showClinicianGateError("That code isn't recognized.");
+      if (input) input.select();
+    }
+
     document.addEventListener("DOMContentLoaded", async () => {
+      if (document.documentElement.classList.contains("clinician-locked")) focusClinicianGate();
       document.getElementById("headerCodeBadge").textContent = currentAccessCode;
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
