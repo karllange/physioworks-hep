@@ -140,6 +140,10 @@ def existing_group_key(exercise):
 
 
 def choose_group(exercise, groups):
+    # A file named after the exercise id (pull-ups.png, pull-ups-start.png) wins.
+    by_id = kebab_stem(exercise.get("id") or "")
+    if by_id and by_id in groups:
+        return by_id
     wanted = name_slug(exercise.get("name") or "")
     named = [key for key in groups if group_slug(key) == wanted]
     if named:
@@ -162,6 +166,8 @@ def reconcile_catalog(processed):
             missing.append(exercise)
             continue
         exercise["photos"] = photo_list(groups[key])
+        exercise["image_url"] = exercise["photos"][0]
+        exercise["image_status"] = "active"
         used.add(key)
         matched.append((exercise, exercise["photos"]))
     referenced = {photo for exercise in catalog for photo in exercise.get("photos") or []}

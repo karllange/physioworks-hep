@@ -15,14 +15,15 @@
  * Works in the browser (window.PWSuggest) and in Node (module.exports) for tests.
  */
 (function (root, factory) {
-  var api = factory();
-  if (typeof module === "object" && module.exports) module.exports = api;
+  var node = typeof module === "object" && module.exports;
+  var api = factory(node ? require("./phases.js") : root.PWPhases);
+  if (node) module.exports = api;
   else root.PWSuggest = api;
-})(typeof window !== "undefined" ? window : this, function () {
+})(typeof window !== "undefined" ? window : this, function (PWPhases) {
   var REGION_LABELS = {
     knee: "knee", hip: "hip", ankle: "ankle and foot", shoulder: "shoulder",
     lumbar: "low back", core: "trunk", cervical: "neck", thoracic: "mid back",
-    elbow_wrist: "elbow and wrist", hand: "hand", balance: "balance"
+    elbow_wrist: "elbow and wrist", hand: "hand", balance: "balance", vestibular: "dizziness and balance"
   };
 
   // Joint above and joint below for each focus region.
@@ -37,7 +38,8 @@
     thoracic: { above: ["cervical"], below: ["lumbar", "shoulder"], trunk: true, balance: false },
     elbow_wrist: { above: ["shoulder"], below: ["hand"], trunk: false, balance: false },
     hand: { above: ["elbow_wrist"], below: [], trunk: false, balance: false },
-    balance: { above: ["hip"], below: ["ankle"], trunk: true, balance: false }
+    balance: { above: ["hip"], below: ["ankle"], trunk: true, balance: false },
+    vestibular: { above: [], below: ["balance"], trunk: false, balance: true }
   };
 
   var REGION_WORDS = [
@@ -49,30 +51,66 @@
     ["cervical", /\b(cervical|neck|whiplash)\b/i],
     ["thoracic", /\b(thoracic|mid back|upper back|posture)\b/i],
     ["elbow_wrist", /\b(elbow|wrist|epicondyl\w*|forearm|tennis elbow|golfer)\b/i],
-    ["hand", /\b(hand|finger|thumb|grip)\b/i]
+    ["hand", /\b(hand|finger|thumb|grip)\b/i],
+    ["vestibular", /\b(vertigo|dizz\w*|bppv|vestibular|concussion|oculomotor|gaze)\b/i]
   ];
 
-  var LEVEL_NAMES = { 1: "Gentle", 2: "Building", 3: "Advanced" };
+  // Levels are the 7 COMEBACK phases (scripts/phases.js).
+  var MAX_LEVEL = 7;
+  var LEVEL_NAMES = {};
+  (PWPhases ? PWPhases.PHASES : []).forEach(function (p) { LEVEL_NAMES[p.n] = p.name; });
 
   function regionLabel(region) { return REGION_LABELS[region] || String(region || "").replace(/_/g, " "); }
 
-  // 1 = protected or early, 2 = building strength, 3 = advanced or return to activity.
+  function clampLevel(n) { return Math.max(1, Math.min(MAX_LEVEL, Math.round(Number(n) || 1))); }
+
+  // The exercise's COMEBACK phase (exercises.json "phase"). Entries without one
+  // (custom or older saved programs) get an estimate from their safety fields.
   function exerciseLevel(ex) {
+    if (ex && Number(ex.phase) >= 1) return clampLevel(ex.phase);
     var mt = String(ex.movementType || "").toLowerCase();
-    if (mt === "prom" || mt === "aarom" || mt === "arom" || mt === "stretch" || ex.type === "stretch") return 1;
-    if (ex.impact) return 3;
+    if (mt === "prom" || mt === "aarom") return 1;
+    if (mt === "arom" || mt === "stretch" || ex.type === "stretch") return 2;
+    if (ex.impact) return 5;
     if (ex.isometric) return 1;
-    if (ex.weightBearing || ex.chain === "closed" || ex.category === "balance") return ex.starter ? 2 : 3;
+    if (ex.weightBearing || ex.chain === "closed" || ex.category === "balance") return 3;
     // Bands, weights, cables, and machines are never early-phase work.
     if (/\b(band|theraband|tubing|weight|weighted|dumbbell|db|kettlebell|cable|resist\w*|machine|press|row|ball)\b/i.test(ex.name || "")) return 2;
-    return ex.starter ? 1 : 2;
+    return 2;
   }
 
+  // Last phase the exercise still fits (exercises.json "phase_max"), never below its first phase.
+  function exerciseTop(ex) {
+    var lv = exerciseLevel(ex);
+    var top = Number(ex && ex.phase_max) || lv;
+    return Math.max(lv, clampLevel(top));
+  }
+
+  var ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7 };
+  var PHASE_WORDS = [
+    [7, /return to (sport|play|competition|performance)|\bcompete\b/],
+    [6, /decel\w*|\bagility\b|cutting|change of direction/],
+    [5, /intro\w* to impact|\bbound\b|\bplyo\w*|\bpower\b|return to run\w*|jogging progression/],
+    [4, /progressive overload|expand the load|\bhypertrophy\b|heavy (strength|loading)/],
+    [3, /functional restoration|move well/],
+    [1, /max\w* protection|calm and protect|prom only|\bnwb\b|\bttwb\b|\btdwb\b|\bpost[- ]?op\b|weeks?\s*0\b|\b0\s*-\s*[2-6]\s*weeks?\b|\bacute\b/],
+    [2, /open up loading|early loading|protection phase|\bprotection\b|\bwbat\b|\barom\b|strengthen\w*/]
+  ];
+
+  // Reads "Phase 3", "phase IV", or a COMEBACK phase name from clinical text. 0 when none is found.
   function detectLevel(text) {
     var t = String(text || "").toLowerCase();
-    if (/\bphase\s*(3|4|5|iii|iv|v)\b|return to (sport|run\w*|play|work)|plyo\w*|advanced|late stage|power/.test(t)) return 3;
-    if (/\bphase\s*(1|i)\b|weeks?\s*0|\b0\s*-\s*[2-6]\s*weeks?\b|post[- ]?op|acute|max\w* protection|protection phase|prom only|\bnwb\b|\bttwb\b/.test(t)) return 1;
-    if (/\bphase\s*(2|ii)\b|\bwbat\b|\barom\b|strengthen\w*/.test(t)) return 2;
+    // A named protocol phase ("Phase 2: Progressive Overload") wins over its number,
+    // because some protocols number their phases differently from COMEBACK.
+    var named = t.match(/\bphase\s*(?:[1-7]|vii|vi|iv|v|iii|ii|i)\s*:\s*([^)\n]+)/);
+    if (named) {
+      if (/high level adult/.test(named[1])) return 5;
+      for (var j = 0; j < PHASE_WORDS.length; j++) if (PHASE_WORDS[j][1].test(named[1])) return PHASE_WORDS[j][0];
+    }
+    var m = t.match(/\bphase\s*([1-7]|vii|vi|iv|v|iii|ii|i)\b/);
+    if (m) return clampLevel(ROMAN[m[1]] || Number(m[1]));
+    for (var k = 0; k < PHASE_WORDS.length; k++) if (PHASE_WORDS[k][1].test(t)) return PHASE_WORDS[k][0];
+    if (/\badvanced\b|late stage/.test(t)) return 4;
     return 0;
   }
 
@@ -104,6 +142,8 @@
 
   function inRegion(ex, region) {
     if (ex.category === region) return true;
+    // An exercise can serve more than one body area (a hop works the knee, ankle, hip, and balance).
+    if (Array.isArray(ex.regions) && ex.regions.indexOf(region) !== -1) return true;
     var joints = ex.joints || [];
     return joints.length === 1 && joints[0] === region;
   }
@@ -137,7 +177,7 @@
     if (kind === "mobility") return isMobility(ex);
     if (kind === "stretch") return isStretch(ex);
     if (kind === "strength") return isStrength(ex);
-    if (kind === "balance") return ex.category === "balance" || (ex.weightBearing && /balance|single[- ]leg|stance|tandem/i.test(ex.name || ""));
+    if (kind === "balance") return ex.category === "balance" || (ex.regions || []).indexOf("balance") !== -1 || (ex.weightBearing && /balance|single[- ]leg|stance|tandem/i.test(ex.name || ""));
     return false;
   }
 
@@ -164,8 +204,9 @@
     var level = Number(opts.level) || detectLevel(text);
     if (!level) {
       var lv = program.map(function (item) { return byId[item.baseId] ? exerciseLevel(byId[item.baseId]) : 0; }).filter(Boolean);
-      level = lv.length ? Math.max(1, Math.min(3, Math.round(lv.reduce(function (a, b) { return a + b; }, 0) / lv.length))) : 2;
+      level = lv.length ? clampLevel(lv.reduce(function (a, b) { return a + b; }, 0) / lv.length) : 2;
     }
+    level = clampLevel(level);
 
     var safety = typeof opts.safety === "function" ? opts.safety : function () { return { status: "ok" }; };
     var taken = {};
@@ -195,7 +236,12 @@
         if (taken[ex.id] || takenNames[String(ex.name || "").toLowerCase()]) return false;
         if (!slot.regions.some(function (r) { return inRegion(ex, r); })) return false;
         if (!kindMatches(ex, slot.kind)) return false;
-        if (exerciseLevel(ex) > level) return false;
+        var lv = exerciseLevel(ex);
+        if (lv > level) return false;
+        // Every suggestion must still fit the chosen phase (phase to phase_max).
+        if (exerciseTop(ex) < level) return false;
+        // Repositioning maneuvers are only offered when the notes name BPPV.
+        if (/maneuver/i.test(ex.name || "") && !/\b(bppv|epley|semont|canal|positional vertigo)\b/i.test(text)) return false;
         return verdict(ex).status !== "block";
       });
       for (var n = 0; n < slot.count && pool.length; n++) {
@@ -224,6 +270,7 @@
       var s = 0;
       var lv = exerciseLevel(ex);
       s += lv === level ? 3 : lv === level - 1 ? 2 : 1;
+      if (ex.category === focus) s += 1;
       // The Starter 50 are the clinic's go-to exercises: prefer them at every level.
       if (ex.starter) s += level === 1 ? 2 : 1.5;
       if (verdict(ex).status === "ok") s += 2;
@@ -331,7 +378,7 @@
         plan.source = "protocol";
         plan.protocol = entry;
         plan.title = entry.protocol_title;
-        plan.level = Math.min(3, phaseOfTitle(analyze, entry.protocol_title));
+        plan.level = clampLevel(phaseOfTitle(analyze, entry.protocol_title));
         (entry.exercise_ids || []).forEach(function (id) {
           var ex = byId[id];
           if (!ex || existing[id]) return;
@@ -371,8 +418,10 @@
     detectLevel: detectLevel,
     detectRegions: detectRegions,
     exerciseLevel: exerciseLevel,
+    exerciseTop: exerciseTop,
     regionLabel: regionLabel,
     CHAIN: CHAIN,
-    LEVEL_NAMES: LEVEL_NAMES
+    LEVEL_NAMES: LEVEL_NAMES,
+    MAX_LEVEL: MAX_LEVEL
   };
 });

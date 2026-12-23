@@ -528,7 +528,7 @@
     "region": "Foot/Ankle",
     "exercise_ids": [
       "ankle-pumps",
-      "exaggerated-ankle-circles",
+      "gentle-ankle-circles",
       "knee-105",
       "great-toe-rom",
       "seated-baps-board",
@@ -547,7 +547,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "exaggerated-ankle-circles": {
+      "gentle-ankle-circles": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -615,7 +615,8 @@
       }
     },
     "criteria": "Pain < 5/10. Incision closed. DF neutral passively. Full ankle ROM (PF, Ev, Inv) within 95% of uninvolved ankle. Ambulate in CAM boot without crutches",
-    "precautions": "WBAT with crutches, CAM boot, and wedge (1 wedge removed every 1-2 weeks beginning at 2 weeks). AROM/PROM DF to neutral ONLY. No scar tissue work until incision is healed Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "WBAT with crutches, CAM boot, and wedge (1 wedge removed every 1-2 weeks beginning at 2 weeks). AROM/PROM DF to neutral ONLY. No scar tissue work until incision is healed Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Pain stays below 5 out of 10.\nYour incision has fully closed.\nYour foot can be gently moved up to flat (a right angle with your shin).\nYour ankle moves almost as well as your other ankle in the other directions.\nYou can walk in your boot without crutches."
   },
   {
     "id": "achilles-repair-phase-3",
@@ -625,7 +626,7 @@
     "phase": "6-14 Weeks",
     "region": "Foot/Ankle",
     "exercise_ids": [
-      "ankle-circles",
+      "gentle-ankle-circles",
       "ankle-pumps",
       "balance-102",
       "knee-105",
@@ -646,7 +647,7 @@
       "retro-walking"
     ],
     "exercise_doses": {
-      "ankle-circles": {
+      "gentle-ankle-circles": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -762,7 +763,8 @@
       }
     },
     "criteria": "AROM DF to 5° in long sitting. Knee to wall test within 4cm of the uninvolved side. 5/5 ankle strength (DF, Inv, Ev). 10 double leg calf raises (straight knee). SLS x 30sec (straight and soft bent knee (20-30°)). Y balance reach 80% of uninvolved side without hip strategy. Normal gait pattern ambulating without the boot or wedge",
-    "precautions": "No aggressive DF stretching. No IASTM over scar. Begin phase in CAM boot > shoe with wedge > shoe without wedges. (removing a wedge each week) Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "No aggressive DF stretching. No IASTM over scar. Begin phase in CAM boot > shoe with wedge > shoe without wedges. (removing a wedge each week) Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "You can pull your foot up a little past flat while sitting with your legs straight.\nYour knee-to-wall test is within 4 centimeters of your other side.\nYour ankle tests at full strength.\nYou can do 10 calf raises on both feet with your knees straight.\nYou can stand on your surgery leg for 30 seconds, both with your knee straight and slightly bent.\nYour reach-balance test is at least 80 percent of your other side.\nYou walk normally without the boot or heel wedge."
   },
   {
     "id": "achilles-repair-phase-4",
@@ -786,7 +788,7 @@
       "star-drill-on-unstable-surface",
       "hamstring-ball-curls",
       "sl-romanian-deadlift-reaches",
-      "prone-hamstring-curls",
+      "hamstring-curls",
       "tandem-walking",
       "db-rdls",
       "hip-102"
@@ -864,7 +866,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "prone-hamstring-curls": {
+      "hamstring-curls": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -902,7 +904,8 @@
       }
     },
     "criteria": "Knee to wall test within 2cm of uninvolved side. Y balance within 95% of uninvolved side. 10 SL calf raises (80% of available ROM). 30 lateral step downs (8\" step, back flat against wall) with no hip compensation. 15 forward step downs (8\" step). 25 SL squats to box (20\") with minimal trunk flexion. 25 SL bridges on bench (knee bent at 20°)",
-    "precautions": "Initiate passive stretching of the calf/achilles gently and for short durations. No sled pushes or training in positions in maximum DF."
+    "precautions": "Initiate passive stretching of the calf/achilles gently and for short durations. No sled pushes or training in positions in maximum DF.",
+    "criteria_patient": "Your knee-to-wall test is within 2 centimeters of your other side.\nYour reach-balance test is at least 95 percent of your other side.\nYou can do 10 single-leg calf raises through most of your range.\nYou can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up.\nYou can do 25 single-leg bridges with your foot on a bench."
   },
   {
     "id": "achilles-repair-phase-5",
@@ -993,7 +996,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). Able to perform 25 SL calf raises through. 90% of available ROM. 12 reps at 70% Novice Goblet Squats. 12 reps at 70% Novice Forward Lunges. 12 reps at 70% Novice DB RDLs. To Move Onto Phase 6:. Able to perform and tolerate run walk program for 2 weeks without significant pain or swelling",
-    "precautions": "Avoid overstretching of the Achilles. Don’t initiate running until patient has passed the criteria below for return to jogging"
+    "precautions": "Avoid overstretching of the Achilles. Don’t initiate running until patient has passed the criteria below for return to jogging",
+    "criteria_patient": "Before you start jogging:\nYou can do 25 single-leg calf raises through almost your full range.\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nBefore the next phase:\nYou can follow your walk-run program for 2 weeks without much pain or swelling."
   },
   {
     "id": "achilles-repair-phase-6",
@@ -1126,7 +1130,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward Lunges. 8 reps at 80% of Intermediate DB RDLs. Decel efficiently in the sagittal plane. 15 SL hops in place w/ good load acceptance. & landing in same spot. To Move Onto Phase 7:. Sprint w/o compensation. ATHLETES: Run 1mi w/o limping. GENERAL POP: Jog 5min w/o limping. Land symmetrical <10% w/ 5 squat jumps on. Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nYou can slow down and stop from a run with good control.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nYou can sprint with good form.\nAthletes: you can run 1 mile without limping.\nEveryone else: you can jog 5 minutes without limping.\nYou land evenly on both legs when you jump on the force plates."
   },
   {
     "id": "achilles-repair-phase-7",
@@ -1196,7 +1201,8 @@
       }
     },
     "criteria": "SL hop test >90% LSI with average of 3 trials. Triple hop test >90% LSI with average of 3 trials. <10% deficit for Deceleration RFD and Peak. Force with landing w/ SL Countermovement. Jump on Force Plates. SL drop vertical jump RSI > .5. Girth measurements of the calf within 95% of uninvolved limb. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": "Monitor swelling and pain after exercises; running, and plyometrics"
+    "precautions": "Monitor swelling and pain after exercises; running, and plyometrics",
+    "criteria_patient": "Your single-leg hop and triple hop distances are at least 90 percent of your other side.\nYour landing force is within 10 percent of your other side on the force plate jump test.\nYou meet your therapist's target on the quick drop-and-jump test.\nYour calf muscle size is at least 95 percent of your other side.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "acl-reconstruction-phase-1",
@@ -1215,7 +1221,7 @@
       "nu-step-and-bike",
       "knee-102",
       "gait-training-with-crutches",
-      "low-hurdle-gait-training",
+      "low-hurdle",
       "ankle-104"
     ],
     "exercise_doses": {
@@ -1273,7 +1279,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "low-hurdle-gait-training": {
+      "low-hurdle": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -1287,7 +1293,8 @@
       }
     },
     "criteria": "0°-100° of knee AROM in supine. Able to perform 1 SLR without lag. Comfortable with unilateral weight bearing",
-    "precautions": "Avoid active knee extension 40°-0°. Avoid ambulation without knee brace locked at 0° (until patient able to do SLR w/o lag). Avoid standing and walking for a prolonged period. Hamstring Graft: Avoid isolated resisted hamstring exercises"
+    "precautions": "Avoid active knee extension 40°-0°. Avoid ambulation without knee brace locked at 0° (until patient able to do SLR w/o lag). Avoid standing and walking for a prolonged period. Hamstring Graft: Avoid isolated resisted hamstring exercises",
+    "criteria_patient": "Your knee straightens fully and bends to 100 degrees.\nYou can lift your leg straight up without your knee bending.\nYou are comfortable putting full weight on your surgery leg."
   },
   {
     "id": "acl-reconstruction-phase-2",
@@ -1303,9 +1310,9 @@
       "leg-press-into-physioball",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -1347,7 +1354,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -1359,7 +1366,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -1385,7 +1392,8 @@
       }
     },
     "criteria": "0°-125° of knee AROM in supine. SLS x 30sec without LOB. 30 consecutive SLR without lag. Normal gait pattern without AD and with full terminal knee extension",
-    "precautions": "Hamstring Graft: Avoid isolated resisted hamstring exercises. Patella Graft: Avoid deep squatting. No resisted knee extension past 60° Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "Hamstring Graft: Avoid isolated resisted hamstring exercises. Patella Graft: Avoid deep squatting. No resisted knee extension past 60° Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee straightens fully and bends to 125 degrees.\nYou can stand on your surgery leg for 30 seconds without losing your balance.\nYou can do 30 straight leg raises in a row without your knee bending.\nYou walk normally without a limp, crutches, or a cane, and your knee straightens fully."
   },
   {
     "id": "acl-reconstruction-phase-3",
@@ -1401,7 +1409,7 @@
       "prone-quad-stretch",
       "hip-104",
       "quadruped-hip-extension-over-bench-holds",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
       "hip-101",
@@ -1438,7 +1446,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -1518,7 +1526,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 95% of the uninvolved knee in supine. Ascend/descend stairs reciprocal pattern without pain or UE assist. 5 steps ups (10\" step). 5 lateral step downs (8\" step). Squat symmetrically to 90°. Y balance reach 80% of uninvolved side without hip strategy",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running. No resisted knee extension past 60° Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running. No resisted knee extension past 60° Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 95 percent as well as your other knee.\nYou can walk up and down stairs one foot per step without pain or the handrail.\nYou can do 5 step-ups onto a 10-inch step.\nYou can do 5 slow side step-downs from an 8-inch step.\nYou can squat evenly to chair height.\nYour reach-balance test is at least 80 percent of your other side."
   },
   {
     "id": "acl-reconstruction-phase-4",
@@ -1616,7 +1625,8 @@
       }
     },
     "criteria": "Y balance reach 95% of uninvolved side without hip strategy in supine. 30 lateral step downs (8\" step, back flat against wall) with no hip compensation. 15 forward step downs (8\" step). 25 SL bridges on bench (knee bent at 20°). 25 SL calf raises (10° incline to 60bpm metronome). 25 SL squats to box (20\") with minimal trunk flexion",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps.",
+    "criteria_patient": "Your reach-balance test is at least 95 percent of your other side.\nYou can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg bridges with your foot on a bench.\nYou can do 25 single-leg calf raises in time with a slow beat.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up."
   },
   {
     "id": "acl-reconstruction-phase-5",
@@ -1714,7 +1724,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). 12 reps at 70% of Novice Goblet Squats. 12 reps at 70% of Novice Forward Lunges. 12 reps at 70% of Novice DB RDLs. <30% quad strength deficit for average force with Isometric testing at 60° knee flexion. 15 SL hops in place w/ good load acceptance. & landing in same spot. To Move Onto Phase 6:. ATHLETES: Run 1mi w/o limping. GENERAL POP: Jog 5min w/o limping. Sprint w/o compensation. Land symmetrical <10% difference w/ 5 squat jumps on Force Plates. Decel efficiently in the sagittal plane",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps.",
+    "criteria_patient": "Before you start jogging:\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nYour thigh strength is within 30 percent of your other side on your therapist's strength test.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nAthletes: you can run 1 mile without limping.\nEveryone else: you can jog 5 minutes without limping.\nYou can sprint with good form.\nYou land evenly on both legs when you jump on the force plates.\nYou can slow down and stop from a run with good control."
   },
   {
     "id": "acl-reconstruction-phase-6",
@@ -1861,7 +1872,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward. Lunges. 8 reps at 80% of Intermediate DB RDLs. <20% quad strength deficit for average force with isometric testing at 60° knee flexion. To Move Onto Phase 7:. SL hop test >80% LSI with average of 3 trials. <20% deficit for Deceleration RFD and Peak. Force with landing w/ 3 SL Countermovement. Jump on Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nYour thigh strength is within 20 percent of your other side on your therapist's strength test.\nBefore the next phase:\nYour single-leg hop distance is at least 80 percent of your other side.\nYour landing force is within 20 percent of your other side on the force plate jump test."
   },
   {
     "id": "acl-reconstruction-phase-7",
@@ -1871,10 +1883,10 @@
     "phase": "Return to Sport",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -1882,7 +1894,8 @@
       }
     },
     "criteria": "(whichever comes. 6-12 Months. SL hop test >95% LSI with average of 3 trials. Triple hop test >95% LSI with average of 3 trials. <10% quad strength deficit for average force with isometric testing at 60° knee flexion last). Girth measurements of the quad within 1 cm of non-surgical limb. Hamstring/Quadriceps ratio at 60% using seated isometric testing at 60° of knee flexion. ACL RSI 80% or greater score",
-    "precautions": "Patient should remain non-contact until at least 9 months post op or until they get through the"
+    "precautions": "Patient should remain non-contact until at least 9 months post op or until they get through the",
+    "criteria_patient": "Enough time has passed since surgery, usually 6 to 12 months.\nYour single-leg hop and triple hop distances are at least 95 percent of your other side.\nYour thigh strength is within 10 percent of your other side.\nYour thigh muscle size is within 1 centimeter of your other side.\nYour hamstring strength is at least 60 percent of your thigh strength.\nYou score at least 80 percent on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "advanced-meniscal-repair-phase-1",
@@ -1890,7 +1903,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 1: Maximum Protection)",
     "phase": "0-6 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-prone-knee-extension-hang-01",
       "knee-101",
@@ -1924,7 +1937,8 @@
       }
     },
     "criteria": "0°-110° of knee AROM. 30 consecutive SLR without lag",
-    "precautions": "NWB. 0°-90° A/PROM for first 2 weeks. No isolated HS activation for radial/root repairs"
+    "precautions": "NWB. 0°-90° A/PROM for first 2 weeks. No isolated HS activation for radial/root repairs",
+    "criteria_patient": "Your knee straightens fully and bends to 110 degrees.\nYou can do 30 straight leg raises in a row without your knee bending."
   },
   {
     "id": "advanced-meniscal-repair-phase-2",
@@ -1932,7 +1946,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 2: Protection)",
     "phase": "6-10 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "nu-step",
       "knee-102",
@@ -1940,9 +1954,9 @@
       "leg-press-into-physioball",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -1984,7 +1998,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -1996,7 +2010,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -2022,7 +2036,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 80% of the uninvolved knee. SLS x 30sec without LOB. Normal gait pattern without AD and with full terminal knee extension",
-    "precautions": "WBAT to full WB with no AD by 8 weeks. Closed Kinetic chain exercises limited to 40° of knee flexion Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "WBAT to full WB with no AD by 8 weeks. Closed Kinetic chain exercises limited to 40° of knee flexion Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 80 percent as well as your other knee.\nYou can stand on your surgery leg for 30 seconds without losing your balance.\nYou walk normally without a limp, crutches, or a cane, and your knee straightens fully."
   },
   {
     "id": "advanced-meniscal-repair-phase-3",
@@ -2030,14 +2045,14 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 3: Functional Restoration)",
     "phase": "8-16 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
@@ -2063,7 +2078,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -2075,7 +2090,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -2155,7 +2170,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 95% of the uninvolved knee in supine. Ascend/descend stairs reciprocal pattern without pain or UE assist. 5 steps ups (10\" step). 5 lateral step downs (8\" step). Y balance reach 80% of uninvolved side without hip strategy",
-    "precautions": "Avoid exercises that are painful and cause swelling. Closed Kinetic chain exercises limited to 70° of knee flexion. Still avoid aggressive PROM into knee flexion Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Closed Kinetic chain exercises limited to 70° of knee flexion. Still avoid aggressive PROM into knee flexion Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 95 percent as well as your other knee.\nYou can walk up and down stairs one foot per step without pain or the handrail.\nYou can do 5 step-ups onto a 10-inch step.\nYou can do 5 slow side step-downs from an 8-inch step.\nYour reach-balance test is at least 80 percent of your other side."
   },
   {
     "id": "advanced-meniscal-repair-phase-4",
@@ -2163,7 +2179,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 4: Progressive Overload)",
     "phase": "14-20 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "dip-bar-assisted-slantboard-squat",
       "hip-104",
@@ -2260,7 +2276,8 @@
       }
     },
     "criteria": "Y balance reach 95% of uninvolved side without hip strategy in supine. 30 lateral step downs (8\" step, back flat against wall) with no hip compensation. 15 forward step downs (8\" step). 25 SL bridges on bench (knee bent at 20°). 25 SL calf raises (10° incline to 60bpm metronome). 25 SL squats to box (20\") with minimal trunk flexion",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps.",
+    "criteria_patient": "Your reach-balance test is at least 95 percent of your other side.\nYou can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg bridges with your foot on a bench.\nYou can do 25 single-leg calf raises in time with a slow beat.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up."
   },
   {
     "id": "advanced-meniscal-repair-phase-5",
@@ -2268,7 +2285,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 5: Intro to Impact)",
     "phase": "16-22 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "split-squat-isometric-holds",
       "agility-ladder",
@@ -2358,7 +2375,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). 12 reps at 70% of Novice Goblet Squats. 12 reps at 70% of Novice Forward Lunges. 12 reps at 70% of Novice DB RDLs. <30% quad strength deficit for average force with Isometric testing at 60° knee flexion. 15 SL hops in place w/ good load acceptance. & landing in same spot. To Move Onto Phase 6:. ATHLETES: Run 1mi w/o limping. GENERAL POP: Jog 5min w/o limping. Sprint w/o compensation. Land symmetrical <10% difference w/ 5 squat jumps on Force Plates. Decel efficiently in the sagittal plane",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps.",
+    "criteria_patient": "Before you start jogging:\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nYour thigh strength is within 30 percent of your other side on your therapist's strength test.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nAthletes: you can run 1 mile without limping.\nEveryone else: you can jog 5 minutes without limping.\nYou can sprint with good form.\nYou land evenly on both legs when you jump on the force plates.\nYou can slow down and stop from a run with good control."
   },
   {
     "id": "advanced-meniscal-repair-phase-6",
@@ -2366,7 +2384,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 6: Deceleration)",
     "phase": "5-7 Months",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -2505,7 +2523,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward. Lunges. 8 reps at 80% of Intermediate DB RDLs. <20% quad strength deficit for average force with isometric testing at 60° knee flexion. To Move Onto Phase 7:. SL hop test >80% LSI with average of 3 trials. <20% deficit for Deceleration RFD and Peak. Force with landing w/ SL Countermovement. Jump on Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nYour thigh strength is within 20 percent of your other side on your therapist's strength test.\nBefore the next phase:\nYour single-leg hop distance is at least 80 percent of your other side.\nYour landing force is within 20 percent of your other side on the force plate jump test."
   },
   {
     "id": "advanced-meniscal-repair-phase-7",
@@ -2513,12 +2532,12 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 7: Return to Sport)",
     "phase": "Return to Sport",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -2526,7 +2545,8 @@
       }
     },
     "criteria": "SL hop test >95% LSI with average of 3 trials. Triple hop test >95% LSI with average of 3 trials. <10% quad strength deficit for average force with isometric testing at 60° knee flexion. Girth measurements of the quad within 1 cm of non-surgical limb. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Your single-leg hop and triple hop distances are at least 95 percent of your other side.\nYour thigh strength is within 10 percent of your other side.\nYour thigh muscle size is within 1 centimeter of your other side.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "hip-labral-repair-phase-1",
@@ -2638,7 +2658,8 @@
       }
     },
     "criteria": "Patient’s average VAS score < 4/10. Ambulation with no antalgic gait. Normalize gait pattern with crutches",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Pain stays below 4 out of 10 on average.\nYou walk without limping.\nYou walk smoothly with your crutches."
   },
   {
     "id": "hip-labral-repair-phase-2",
@@ -2657,10 +2678,10 @@
       "quadruped-rock-backs",
       "standing-hip-rotations-on-stool",
       "pallof-press",
-      "standing-knee-flexion",
+      "standing-hamstring-curl",
       "cable-column-rotation",
       "gentle-hip-circles",
-      "aarom-with-physioball",
+      "physioball-knee-flexion",
       "standing-hip-extension",
       "hip-101",
       "prone-resisted-internal-rotation-external-rotation",
@@ -2709,7 +2730,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "standing-knee-flexion": {
+      "standing-hamstring-curl": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -2727,7 +2748,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "aarom-with-physioball": {
+      "physioball-knee-flexion": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -2771,7 +2792,8 @@
       }
     },
     "criteria": "90% Hip ROM compared to contralateral side. SLS x 30sec without LOB with good hip control. 20 consecutive 4-way SLR with good ROM and hip control. Core Series:. SL Bridge Hold x10sec. Modified Side Plank Hold x10sec. Deadbug Hold x10sec",
-    "precautions": "Avoid aggressive stretching (especially hip ext/ER). Avoid pain and pinching in the hip with stretching and exercises at all times (RPE 5/10; VAS 2/10). No grade 3-4 joint mobilizations for 6 weeks. Avoid long axis hip distraction of the hip for first 8 weeks for labral repair and 12 weeks for labral reconstruction"
+    "precautions": "Avoid aggressive stretching (especially hip ext/ER). Avoid pain and pinching in the hip with stretching and exercises at all times (RPE 5/10; VAS 2/10). No grade 3-4 joint mobilizations for 6 weeks. Avoid long axis hip distraction of the hip for first 8 weeks for labral repair and 12 weeks for labral reconstruction",
+    "criteria_patient": "Your hip moves at least 90 percent as well as your other hip.\nYou can stand on your surgery leg for 30 seconds with good hip control.\nYou can do 20 leg raises in a row in each of 4 directions with good control.\nYou can hold a single-leg bridge, a side plank from your knees, and a dead bug for 10 seconds each."
   },
   {
     "id": "hip-labral-repair-phase-3",
@@ -2960,7 +2982,8 @@
       }
     },
     "criteria": "Walk 1 mile w/o compensation or AD. Ascending/Descending stairs in reciprocal pattern. 5 steps ups (10\" step). 5 lateral step downs (8\" step). Squat symmetrically to 90°. Y balance reach 95% of uninvolved side without hip strategy. Hip outcome score: ADL category 90% or greater score",
-    "precautions": "Avoid aggressive stretching (especially hip ext/ER). Avoid pain and pinching in the hip with stretching and exercises at all times (RPE 5/10; VAS 2/10). Avoid long axis hip distraction of the hip for first 8 weeks for labral repair and 12 weeks for labral reconstruction"
+    "precautions": "Avoid aggressive stretching (especially hip ext/ER). Avoid pain and pinching in the hip with stretching and exercises at all times (RPE 5/10; VAS 2/10). Avoid long axis hip distraction of the hip for first 8 weeks for labral repair and 12 weeks for labral reconstruction",
+    "criteria_patient": "You can walk 1 mile without limping or a walking aid.\nYou can walk up and down stairs one foot per step.\nYou can do 5 step-ups onto a 10-inch step.\nYou can do 5 slow side step-downs from an 8-inch step.\nYou can squat evenly to chair height.\nYour reach-balance test is at least 95 percent of your other side.\nYou score at least 90 percent on a hip questionnaire about daily activities."
   },
   {
     "id": "hip-labral-repair-phase-4",
@@ -2973,7 +2996,7 @@
       "knee-squat-01",
       "knee-forward-step-up-01",
       "sl-romanian-deadlift-reaches",
-      "4-corner-balance-reach",
+      "star-drill",
       "kb-pass-through",
       "knee-106",
       "1-2-kneeling-halos",
@@ -3008,7 +3031,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "4-corner-balance-reach": {
+      "star-drill": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -3142,7 +3165,8 @@
       }
     },
     "criteria": "30 lateral step downs (8\" step, back flat against wall) with no hip compensation. 15 forward step downs (8\" step). 25 SL bridges on bench (knee bent at 20°). 25 SL calf raises (10° incline to 60bpm metronome). 25 SL squats to box (20\") with minimal trunk flexion",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running"
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running",
+    "criteria_patient": "You can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg bridges with your foot on a bench.\nYou can do 25 single-leg calf raises in time with a slow beat.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up."
   },
   {
     "id": "hip-labral-repair-phase-5",
@@ -3154,7 +3178,7 @@
     "exercise_ids": [
       "knee-106",
       "leg-press-machine",
-      "mini-jumps",
+      "mini-hops",
       "knee-lunge-matrix-01",
       "knee-forward-step-up-01",
       "knee-squat-01",
@@ -3172,7 +3196,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "mini-jumps": {
+      "mini-hops": {
         "sets": 2,
         "reps": 3,
         "hold_sec": 2,
@@ -3240,7 +3264,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). 12 reps at 70% of Novice Goblet Squats. 12 reps at 70% of Novice Forward Lunges. 12 reps at 70% of Novice DB RDLs. 15 SL hops in place w/ good load acceptance. & landing in same spot. To Move Onto Phase 6:. ATHLETES: Run ½ mile w/o limping. GENERAL POP: Jog 5min w/o limping. Sprint w/o compensation. Land symmetrical <10% difference w/ 5 squat jumps on Force Plates. Decel efficiently in the sagittal plane",
-    "precautions": "Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps."
+    "precautions": "Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps.",
+    "criteria_patient": "Before you start jogging:\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nAthletes: you can run half a mile without limping.\nEveryone else: you can jog 5 minutes without limping.\nYou can sprint with good form.\nYou land evenly on both legs when you jump on the force plates.\nYou can slow down and stop from a run with good control."
   },
   {
     "id": "hip-labral-repair-phase-6",
@@ -3387,7 +3412,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward. Lunges. 8 reps at 80% of Intermediate DB RDLs. To Move Onto Phase 7:. SL hop test >80% LSI with average of 3 trials. <20% deficit for Deceleration RFD and Peak. Force with landing w/ 3 SL Countermovement. Jump on Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nBefore the next phase:\nYour single-leg hop distance is at least 80 percent of your other side.\nYour landing force is within 20 percent of your other side on the force plate jump test."
   },
   {
     "id": "hip-labral-repair-phase-7",
@@ -3397,10 +3423,10 @@
     "phase": "6-8 Months",
     "region": "Hip",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -3408,7 +3434,8 @@
       }
     },
     "criteria": "SL hop test >95% LSI with average of 3 trials. Triple hop test >95% LSI with average of 3 trials. Hip outcome score: Sport category 90% or greater score",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Your single-leg hop and triple hop distances are at least 95 percent of your other side.\nYou score at least 90 percent on a hip questionnaire about sports.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "meniscectomy-phase-1",
@@ -3416,7 +3443,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 1: Functional Restoration)",
     "phase": "0-4 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-101",
       "knee-104",
@@ -3424,9 +3451,9 @@
       "knee-prone-knee-extension-hang-01",
       "sl-shuttle-press",
       "seated-knee-bend-off-table",
-      "knee-circles",
+      "tibial-rotation",
       "balance-101",
-      "sl-balance-reaches"
+      "3-way-balance-reaches"
     ],
     "exercise_doses": {
       "knee-101": {
@@ -3453,7 +3480,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -3465,7 +3492,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -3485,7 +3512,8 @@
       }
     },
     "criteria": "0°-120° of knee AROM. SLS x 30sec without LOB. 30 consecutive SLR without lag. Normal gait pattern without AD and with full terminal knee extension. Ascend/descend stairs reciprocal pattern without pain. 5 steps ups (10\"). 5 lateral step downs (8\"). Y balance reach 95% of uninvolved side w/o hip strategy",
-    "precautions": "WBAT. Avoid standing/walking for a prolonged period. Avoid repetitive squatting movements past 90° Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "WBAT. Avoid standing/walking for a prolonged period. Avoid repetitive squatting movements past 90° Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee straightens fully and bends to 120 degrees.\nYou can stand on your surgery leg for 30 seconds without losing your balance.\nYou can do 30 straight leg raises in a row without your knee bending.\nYou walk normally without a limp, crutches, or a cane, and your knee straightens fully.\nYou can walk up and down stairs one foot per step without pain or the handrail.\nYou can do 5 step-ups onto a 10-inch step.\nYou can do 5 slow side step-downs from an 8-inch step.\nYour reach-balance test is at least 95 percent of your other side."
   },
   {
     "id": "meniscectomy-phase-2",
@@ -3493,7 +3521,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 2: Progressive Overload)",
     "phase": "3-8 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "hip-104",
       "prone-quad-stretch",
@@ -3590,7 +3618,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 95% of the uninvolved knee. Squat symmetrically to 90°. 30 lateral step downs (8\", back flat against wall) with no hip compensation. 15 forward step downs (8\"). 25 SL bridges on bench (knee bent at 20°). 25 SL calf raises (10° incline to 60bpm metronome). 25 SL squats to box (20\") with minimal trunk flexion",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 8-12 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 8-12 reps.",
+    "criteria_patient": "Your knee moves at least 95 percent as well as your other knee.\nYou can squat evenly to chair height.\nYou can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg bridges with your foot on a bench.\nYou can do 25 single-leg calf raises in time with a slow beat.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up."
   },
   {
     "id": "meniscectomy-phase-3",
@@ -3598,7 +3627,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 3: Intro to Impact)",
     "phase": "4-10 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "split-squat-isometric-holds",
       "agility-ladder",
@@ -3674,7 +3703,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). 12 reps at 70% of Novice Goblet Squats. 12 reps at 70% of Novice Forward Lunges. 12 reps at 70% of Novice DB RDLs. <30% quad strength deficit for average force with Isometric testing at 60° knee flexion. 15 SL hops in place w/ good load acceptance. & landing in same spot. To move onto phase 4:. Jog 5 min w/o limping. Sprint w/o compensation. Land symmetrical <10% w/ 5 squat jumps on Force Plates. Decel efficiently in the sagittal plane",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps.",
+    "criteria_patient": "Before you start jogging:\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nYour thigh strength is within 30 percent of your other side on your therapist's strength test.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nYou can jog 5 minutes without limping.\nYou can sprint with good form.\nYou land evenly on both legs when you jump on the force plates.\nYou can slow down and stop from a run with good control."
   },
   {
     "id": "meniscectomy-phase-4",
@@ -3682,7 +3712,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 4: Deceleration)",
     "phase": "6-12 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -3821,7 +3851,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward Lunges. 8 reps at 80% of Intermediate DB RDLs. <20% quad strength deficit for average force with isometric testing at 60° knee flexion. To Move Onto Phase 5:. SL hop test >80% LSI with average of 3 trials. <20% deficit for Deceleration RFD and Peak. Force with landing w/ 3 SL Countermovement. Jump on Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nYour thigh strength is within 20 percent of your other side on your therapist's strength test.\nBefore the next phase:\nYour single-leg hop distance is at least 80 percent of your other side.\nYour landing force is within 20 percent of your other side on the force plate jump test."
   },
   {
     "id": "meniscectomy-phase-5",
@@ -3829,12 +3860,12 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 5: Return to Sport)",
     "phase": "8-16 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -3842,7 +3873,8 @@
       }
     },
     "criteria": "SL hop test >95% LSI with average of 3 trials. Triple hop test >95% LSI with average of 3 trials. <10% quad strength deficit for average force with isometric testing at 60° knee flexion. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Your single-leg hop and triple hop distances are at least 95 percent of your other side.\nYour thigh strength is within 10 percent of your other side.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "mpfl-reconstruction-phase-1",
@@ -3850,7 +3882,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 1: Maximum Protection)",
     "phase": "0-6 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "seated-knee-bend-off-table",
       "physioball-knee-flexion",
@@ -3926,7 +3958,8 @@
       }
     },
     "criteria": "0°-90° of knee AROM. 30 consecutive SLR without lag",
-    "precautions": "NWB w/ crutches for 6 weeks. Protect fixation (medial aspect). Increase knee flexion ROM gradually by 10°-15° each week. Patellar mobilization (superior, inferior, medial ONLY). NO lateral mobilization. No closed chained exercises for 6 weeks Passive extension overpressure."
+    "precautions": "NWB w/ crutches for 6 weeks. Protect fixation (medial aspect). Increase knee flexion ROM gradually by 10°-15° each week. Patellar mobilization (superior, inferior, medial ONLY). NO lateral mobilization. No closed chained exercises for 6 weeks Passive extension overpressure.",
+    "criteria_patient": "Your knee straightens fully and bends to 90 degrees.\nYou can do 30 straight leg raises in a row without your knee bending."
   },
   {
     "id": "mpfl-reconstruction-phase-2",
@@ -3934,7 +3967,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 2: Protection)",
     "phase": "6-9 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "nu-step",
       "knee-102",
@@ -3942,9 +3975,9 @@
       "leg-press-into-physioball",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -3986,7 +4019,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -3998,7 +4031,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4024,7 +4057,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 80% of the uninvolved knee. SLS x 30sec without LOB. Normal gait pattern without AD and with full terminal knee extension",
-    "precautions": "WBAT to full WB with no AD by 8 weeks. Continue patella mobs as needed but cautious with lateral glide. Avoid loading open chain knee extension through full ROM prior to. 12 weeks Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "WBAT to full WB with no AD by 8 weeks. Continue patella mobs as needed but cautious with lateral glide. Avoid loading open chain knee extension through full ROM prior to. 12 weeks Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 80 percent as well as your other knee.\nYou can stand on your surgery leg for 30 seconds without losing your balance.\nYou walk normally without a limp, crutches, or a cane, and your knee straightens fully."
   },
   {
     "id": "mpfl-reconstruction-phase-3",
@@ -4032,14 +4066,14 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 3: Functional Restoration)",
     "phase": "7-11 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
@@ -4065,7 +4099,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4077,7 +4111,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4157,7 +4191,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 90% of the uninvolved knee in supine. Ascend/descend stairs reciprocal pattern without pain or UE assist. 5 steps ups (10\" step). 5 lateral step downs (8\" step). Squat symmetrically to 90°. Y balance reach 80% of uninvolved side without hip strategy",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running. Still avoid aggressive PROM into knee flexion. Avoid loading open chain knee extension through full ROM prior to 12 weeks Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running. Still avoid aggressive PROM into knee flexion. Avoid loading open chain knee extension through full ROM prior to 12 weeks Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 90 percent as well as your other knee.\nYou can walk up and down stairs one foot per step without pain or the handrail.\nYou can do 5 step-ups onto a 10-inch step.\nYou can do 5 slow side step-downs from an 8-inch step.\nYou can squat evenly to chair height.\nYour reach-balance test is at least 80 percent of your other side."
   },
   {
     "id": "mpfl-reconstruction-phase-4",
@@ -4165,7 +4200,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 4: Progressive Overload)",
     "phase": "10-16 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "tibial-rotation",
       "hip-104",
@@ -4262,7 +4297,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 95% of the uninvolved knee. Y balance reach 95% of uninvolved side without hip strategy in supine. 30 lateral step downs (8\" step, back flat against wall) with no hip compensation. 15 forward step downs (8\" step). 25 SL bridges on bench (knee bent at 20 degrees). 25 SL calf raises (10% incline to 60bpm metronome). 25 SL squats to box (20\") with minimal trunk flexion",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps.",
+    "criteria_patient": "Your knee moves at least 95 percent as well as your other knee.\nYour reach-balance test is at least 95 percent of your other side.\nYou can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg bridges with your foot on a bench.\nYou can do 25 single-leg calf raises in time with a slow beat.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up."
   },
   {
     "id": "mpfl-reconstruction-phase-5",
@@ -4270,7 +4306,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 5: Intro to Impact)",
     "phase": "14-20 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "dip-bar-assisted-slantboard-squat",
       "agility-ladder",
@@ -4360,7 +4396,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). 12 reps at 70% of Novice Goblet Squats. 12 reps at 70% of Novice Forward Lunges. 12 reps at 70% of Novice DB RDLs. <30% quad strength deficit for average force with Isometric testing at 60° knee flexion. 15 SL hops in place w/ good load acceptance. & landing in same spot. To Move Onto Phase 6:. ATHLETES: Run 1mi w/o limping. GENERAL POP: Jog 5min w/o limping. Sprint w/o compensation. Land symmetrical <10% difference w/ 5 squat jumps on Force Plates. Decel efficiently in the sagittal plane",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps.",
+    "criteria_patient": "Before you start jogging:\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nYour thigh strength is within 30 percent of your other side on your therapist's strength test.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nAthletes: you can run 1 mile without limping.\nEveryone else: you can jog 5 minutes without limping.\nYou can sprint with good form.\nYou land evenly on both legs when you jump on the force plates.\nYou can slow down and stop from a run with good control."
   },
   {
     "id": "mpfl-reconstruction-phase-6",
@@ -4368,7 +4405,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 6: Deceleration)",
     "phase": "5-6 Months",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -4507,7 +4544,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward. Lunges. 8 reps at 80% of Intermediate DB RDLs. <20% quad strength deficit for average force with isometric testing at 60° knee flexion. To Move Onto Phase 7:. SL hop test >80% LSI with average of 3 trials. <20% deficit for Deceleration RFD and Peak. Force with landing w/ SL Countermovement. Jump on Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nYour thigh strength is within 20 percent of your other side on your therapist's strength test.\nBefore the next phase:\nYour single-leg hop distance is at least 80 percent of your other side.\nYour landing force is within 20 percent of your other side on the force plate jump test."
   },
   {
     "id": "mpfl-reconstruction-phase-7",
@@ -4515,12 +4553,12 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 7: Return to Sport)",
     "phase": "Return to Sport",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -4528,7 +4566,8 @@
       }
     },
     "criteria": "SL hop test >95% LSI with average of 3 trials. Triple hop test >95% LSI with average of 3 trials. <10% quad strength deficit for average force with isometric testing at 60° knee flexion. Girth measurements of the quad within 1 cm of non-surgical limb. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Your single-leg hop and triple hop distances are at least 95 percent of your other side.\nYour thigh strength is within 10 percent of your other side.\nYour thigh muscle size is within 1 centimeter of your other side.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "patella-quad-tendon-repair-phase-1",
@@ -4612,7 +4651,8 @@
       }
     },
     "criteria": "0°-90° of knee AROM. 30 consecutive SLR without lag",
-    "precautions": "WBAT w/ crutches. Knee brace locked in full extension (worn at all times). 0-2 weeks 0°-60° of PROM & AAROM. After 2 weeks 0°-90° of PROM & AAROM. No active knee extension. No loaded closed kinetic chain quad strengthening"
+    "precautions": "WBAT w/ crutches. Knee brace locked in full extension (worn at all times). 0-2 weeks 0°-60° of PROM & AAROM. After 2 weeks 0°-90° of PROM & AAROM. No active knee extension. No loaded closed kinetic chain quad strengthening",
+    "criteria_patient": "Your knee straightens fully and bends to 90 degrees.\nYou can do 30 straight leg raises in a row without your knee bending."
   },
   {
     "id": "patella-quad-tendon-repair-phase-2",
@@ -4630,9 +4670,9 @@
       "kicking-into-physio-ball-isometric-holds",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -4686,7 +4726,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4698,7 +4738,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4724,7 +4764,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 80% of the uninvolved knee. SLS x 30sec without LOB. Normal gait pattern without AD and with full terminal knee extension",
-    "precautions": "WBAT to full WB with no AD by 8 weeks. Closed Kinetic chain exercises limited to 90° of knee flexion. Avoid aggressive quad stretching Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "WBAT to full WB with no AD by 8 weeks. Closed Kinetic chain exercises limited to 90° of knee flexion. Avoid aggressive quad stretching Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 80 percent as well as your other knee.\nYou can stand on your surgery leg for 30 seconds without losing your balance.\nYou walk normally without a limp, crutches, or a cane, and your knee straightens fully."
   },
   {
     "id": "patella-quad-tendon-repair-phase-3",
@@ -4737,9 +4778,9 @@
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "knee-106",
@@ -4766,7 +4807,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4778,7 +4819,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4864,7 +4905,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 90% of the uninvolved knee. Ascend/descend stairs reciprocal pattern without pain or UE assist. 5 steps ups (10\" step). 5 lateral step downs (8\" step). Squat symmetrically to 90°. Y balance reach 80% of uninvolved side without hip strategy",
-    "precautions": "Open Kinetic Chain exercises are introduced gradual and slow. Still avoid aggressive PROM into knee flexion Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "Open Kinetic Chain exercises are introduced gradual and slow. Still avoid aggressive PROM into knee flexion Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 90 percent as well as your other knee.\nYou can walk up and down stairs one foot per step without pain or the handrail.\nYou can do 5 step-ups onto a 10-inch step.\nYou can do 5 slow side step-downs from an 8-inch step.\nYou can squat evenly to chair height.\nYour reach-balance test is at least 80 percent of your other side."
   },
   {
     "id": "patella-quad-tendon-repair-phase-4",
@@ -4874,7 +4916,7 @@
     "phase": "12-20 Weeks",
     "region": "Knee",
     "exercise_ids": [
-      "tibial-rotations-w-slider",
+      "tibial-rotation",
       "hip-102",
       "hip-104",
       "ankle-104",
@@ -4887,7 +4929,7 @@
       "core-102"
     ],
     "exercise_doses": {
-      "tibial-rotations-w-slider": {
+      "tibial-rotation": {
         "sets": 3,
         "reps": 6,
         "hold_sec": 2,
@@ -4955,7 +4997,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 95% of the uninvolved knee. Y balance reach 95% of uninvolved side without hip strategy. 30 LSD (8\" step), back flat against wall) with no hip compensation. 15 forward step downs (8\"). 25 SL bridges on bench (knee bent at 20°). 25 SL calf raises (10° incline to 60bpm metronome). 25 SL squats to box (20\") with minimal trunk flexion",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps.",
+    "criteria_patient": "Your knee moves at least 95 percent as well as your other knee.\nYour reach-balance test is at least 95 percent of your other side.\nYou can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg bridges with your foot on a bench.\nYou can do 25 single-leg calf raises in time with a slow beat.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up."
   },
   {
     "id": "patella-quad-tendon-repair-phase-5",
@@ -5067,7 +5110,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). 12 reps at 70% of Novice Goblet Squats. 12 reps at 70% of Novice Forward Lunges. 12 reps at 70% of Novice DB RDLs. <30% quad strength deficit for average force with Isometric testing at 90° knee flexion. 15 SL hops in place w/ good load acceptance. & landing in same spot. To Move Onto Phase 6:. ATHLETES: Run 1mi w/o limping. GENERAL POP: Jog 5min w/o limping. Sprint w/o compensation. Land symmetrical <10% difference w/ 5 squat jumps on Force Plates. Decel efficiently in the sagittal plane",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps.",
+    "criteria_patient": "Before you start jogging:\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nYour thigh strength is within 30 percent of your other side on your therapist's strength test.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nAthletes: you can run 1 mile without limping.\nEveryone else: you can jog 5 minutes without limping.\nYou can sprint with good form.\nYou land evenly on both legs when you jump on the force plates.\nYou can slow down and stop from a run with good control."
   },
   {
     "id": "patella-quad-tendon-repair-phase-6",
@@ -5221,7 +5265,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward. Lunges. 8 reps at 80% of Intermediate DB RDLs. <20% quad strength deficit for average force with isometric testing at 90° knee flexion. To Move Onto Phase 7:. SL hop test >80% LSI with average of 3 trials. <20% deficit for Deceleration RFD and Peak. Force with landing w/ SL Counter Movement. Jump on Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nYour thigh strength is within 20 percent of your other side on your therapist's strength test.\nBefore the next phase:\nYour single-leg hop distance is at least 80 percent of your other side.\nYour landing force is within 20 percent of your other side on the force plate jump test."
   },
   {
     "id": "patella-quad-tendon-repair-phase-7",
@@ -5231,10 +5276,10 @@
     "phase": "Return to Sport",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5242,7 +5287,8 @@
       }
     },
     "criteria": "(whichever comes. 7.5 Months +. SL hop test >95% LSI with average of 3 trials. Triple hop test >95% LSI with average of 3 trials. <10% quad strength deficit for average force with isometric testing at 90° knee flexion last). Girth measurements of the quad within 1 cm of non-surgical limb. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": "Patient should remain non-contact until at least 9 months post op or until they get through the"
+    "precautions": "Patient should remain non-contact until at least 9 months post op or until they get through the",
+    "criteria_patient": "Enough time has passed since surgery, usually at least 7 and a half months.\nYour single-leg hop and triple hop distances are at least 95 percent of your other side.\nYour thigh strength is within 10 percent of your other side.\nYour thigh muscle size is within 1 centimeter of your other side.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "rotator-cuff-repair-phase-1",
@@ -5284,7 +5330,8 @@
       }
     },
     "criteria": "0°-90° of shoulder elevation/flexion PROM. 0°-20° of shoulder PROM ER in scapular plane. Pain is controlled and incision is healing properly",
-    "precautions": "Supraspinatus Precautions:. No passive IR, extension or horizontal adduction. Subscap Repair Precautions:. No ER past neutral. No horizontal adduction. Biceps Tenodesis Precautions:. No extension or horizontal abduction. No resisted elbow flex, shoulder flex, or supination"
+    "precautions": "Supraspinatus Precautions:. No passive IR, extension or horizontal adduction. Subscap Repair Precautions:. No ER past neutral. No horizontal adduction. Biceps Tenodesis Precautions:. No extension or horizontal abduction. No resisted elbow flex, shoulder flex, or supination",
+    "criteria_patient": "With your therapist moving it for you, your arm lifts to shoulder height.\nWith your therapist moving it for you, your arm turns out to 20 degrees.\nYour pain is under control and your incision is healing well."
   },
   {
     "id": "rotator-cuff-repair-phase-2",
@@ -5341,7 +5388,8 @@
       }
     },
     "criteria": "0°-110° of shoulder elevation/flexion PROM. 0°-30° of shoulder PROM ER in scapular plane. 0° shoulder PROM IR in scapular plane. <4/10 pain",
-    "precautions": "Subscap Repair Precautions:. No ER > 10°. No horizontal adduction. No AROM IR. Biceps Tenodesis Precautions:. No extension or horizontal abduction. No resisted elbow flex, shoulder flex, or supination horizontal adduction"
+    "precautions": "Subscap Repair Precautions:. No ER > 10°. No horizontal adduction. No AROM IR. Biceps Tenodesis Precautions:. No extension or horizontal abduction. No resisted elbow flex, shoulder flex, or supination horizontal adduction",
+    "criteria_patient": "With your therapist moving it for you, your arm lifts to 110 degrees.\nWith your therapist moving it for you, your arm turns out to 30 degrees.\nPain stays below 4 out of 10."
   },
   {
     "id": "rotator-cuff-repair-phase-3",
@@ -5398,7 +5446,8 @@
       }
     },
     "criteria": "90% AROM of available PROM. Able to perform ADLs w/o pain or compensation. Functional ER to C-T junction w/o compensation. Symmetrical tall plank hold on 18\" bench x10sec. 15 repetitions of flexion and scaption above shoulder height against gravity at wall. 15 repetitions of sidelying ER to 30° against gravity at wall",
-    "precautions": "Subscap Repair Precautions:. No ER > 30°. No horizontal adduction. No active IR"
+    "precautions": "Subscap Repair Precautions:. No ER > 30°. No horizontal adduction. No active IR",
+    "criteria_patient": "You can lift your arm on your own almost as far as your therapist can move it.\nYou can do daily tasks without pain or shrugging your shoulder.\nYou can reach behind your head to the base of your neck.\nYou can hold a high plank with your hands on a bench for 10 seconds with your shoulders even.\nYou can raise your arm above shoulder height 15 times, both straight forward and out at an angle.\nYou can turn your arm out 15 times while lying on your side."
   },
   {
     "id": "rotator-cuff-repair-phase-4",
@@ -5409,7 +5458,7 @@
     "region": "Shoulder",
     "exercise_ids": [
       "shld-405",
-      "rotator-cuff-series",
+      "shld-402",
       "supine-passive-external-rotation",
       "trx-rows",
       "behind-the-back-stretch-rope",
@@ -5422,7 +5471,7 @@
       "farmer-walks"
     ],
     "exercise_doses": {
-      "rotator-cuff-series": {
+      "shld-402": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5496,7 +5545,8 @@
       }
     },
     "criteria": "AROM = PROM (for all movements). Functional ER to T4 w/o compensation. Functional IR to L1 w/o compensation. <40% strength deficit for average force with Isometric testing for ER (elbow against trunk) using dynamometer. <20% strength deficit for average force with Isometric testing for IR (elbow against trunk) using dynamometer. <30% strength deficit for average force with Isometric testing for Flexion & Abduction at 90° using dynamometer. Farmer walk with 25% of BW in each hand (50% total) for. 250ft or 90 sec whichever comes later",
-    "precautions": "No rapid movements with weight"
+    "precautions": "No rapid movements with weight",
+    "criteria_patient": "You can lift your arm on your own as far as your therapist can move it, in every direction.\nYou can reach behind your head to the top of your shoulder blades.\nYou can reach behind your back with your thumb up to the bottom of your rib cage.\nYour shoulder strength is close to your other side on your therapist's strength tests.\nYou can carry a weight in each hand equal to a quarter of your body weight for 250 feet or 90 seconds."
   },
   {
     "id": "rotator-cuff-repair-phase-5",
@@ -5511,6 +5561,8 @@
       "lat-pulldown",
       "trx-ys",
       "flexion-abduction-scapation",
+      "shoulder-flexion-dumbbell",
+      "standing-scaption-full-can",
       "chest-press",
       "farmer-walks",
       "suitcase-carry"
@@ -5563,10 +5615,23 @@
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
+      },
+      "shoulder-flexion-dumbbell": {
+        "sets": 2,
+        "reps": 10,
+        "hold_sec": 2,
+        "frequency": "Daily (7x/wk)"
+      },
+      "standing-scaption-full-can": {
+        "sets": 2,
+        "reps": 10,
+        "hold_sec": 2,
+        "frequency": "Daily (7x/wk)"
       }
     },
     "criteria": "<30% strength deficit for average force with. Isometric testing for ER (elbow against trunk) using dynamometer. <10% strength deficit for average force with. Isometric testing for IR (elbow against trunk) using dynamometer. <20% strength deficit for average force with. Isometric testing for Flexion & Abduction at 90° using dynamometer. (Use Strengthlevel.com for norms). 12 reps at 70% Beginner Single Arm DB Arnold. Press. 12 reps at 70% Beginner Single Arm DB Bent. Over Row on Bench. Push Up Test: average norms for age & gender",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Your shoulder strength is close to your other side on your therapist's strength tests.\nYou can do 12 single-arm dumbbell Arnold presses and 12 single-arm rows at your target weight.\nYou can do an average number of push-ups for your age."
   },
   {
     "id": "rotator-cuff-repair-phase-6",
@@ -5594,7 +5659,8 @@
       }
     },
     "criteria": "(Use Strengthlevel.com for norms). 8 reps at 80% at Novice Single Arm DB Arnold Press. 8 reps at 80% at Novice Single Arm DB Bent Over. Row. Push Up Test: above average norms for age and gender. Pull Up Test: novice norms for age and gender. CKCUEST - 23 reps for female on knees, 21 reps for male. Shoulder ASH Test <10% deficit with force plates. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "You can do 8 single-arm dumbbell Arnold presses and 8 single-arm rows at your higher target weight.\nYou can do an above-average number of push-ups for your age.\nYou can do the number of pull-ups your therapist sets as your goal.\nYou pass your therapist's fast hand-tap test in a push-up position.\nYour shoulder strength is within 10 percent of your other side on the force plate test.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "shoulder-labrum-phase-1",
@@ -5686,7 +5752,8 @@
       }
     },
     "criteria": "PROM Elevation to 90°. PROM ER to 30°. PROM IR to 60°. PROM Abduction to 80°. Pain is controlled and incision is healing properly",
-    "precautions": "Refer to Page 1. This Phase is only applicable for Type 2, Type 4, and Complex. Labral Repairs"
+    "precautions": "Refer to Page 1. This Phase is only applicable for Type 2, Type 4, and Complex. Labral Repairs",
+    "criteria_patient": "With your therapist moving it for you, your arm lifts to shoulder height.\nWith your therapist moving it for you, your arm turns out to 30 degrees and in to 60 degrees.\nWith your therapist moving it for you, your arm lifts out to the side to 80 degrees.\nYour pain is under control and your incision is healing well."
   },
   {
     "id": "shoulder-labrum-phase-2",
@@ -5750,7 +5817,8 @@
       }
     },
     "criteria": "Full PROM = to uninvolved UE. 90% AROM of available PROM. <4/10 pain",
-    "precautions": "Refer to Page 1. Type 1 & 3 begin in this phase"
+    "precautions": "Refer to Page 1. Type 1 & 3 begin in this phase",
+    "criteria_patient": "Your therapist can move your arm as far as your other arm moves.\nYou can lift your arm on your own almost as far as your therapist can move it.\nPain stays below 4 out of 10."
   },
   {
     "id": "shoulder-labrum-phase-3",
@@ -5761,7 +5829,6 @@
     "region": "Shoulder",
     "exercise_ids": [
       "shld-402",
-      "rotator-cuff-series",
       "i-y-ts-w-slider-on-the-wall",
       "ube-light-resistance-with-b-ue",
       "band-resisted-ext",
@@ -5769,7 +5836,7 @@
       "prone-row"
     ],
     "exercise_doses": {
-      "rotator-cuff-series": {
+      "shld-402": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5804,17 +5871,11 @@
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
-      },
-      "shld-402": {
-        "sets": 2,
-        "reps": 10,
-        "hold_sec": 2,
-        "frequency": "Daily (7x/wk)",
-        "instruction": "< 20"
       }
     },
     "criteria": "AROM = PROM (for all movements). Able to perform ADLs w/o pain or compensation. Functional ER to C-T junction w/o compensation. Symmetrical tall plank hold on 18\" bench x10sec. 15 repetitions of flexion and scaption above shoulder height against gravity at wall. 15 repetitions of sidelying ER to 30 degrees against gravity",
-    "precautions": "Refer to Page 1"
+    "precautions": "Refer to Page 1",
+    "criteria_patient": "You can lift your arm on your own as far as your therapist can move it, in every direction.\nYou can do daily tasks without pain or shrugging your shoulder.\nYou can reach behind your head to the base of your neck.\nYou can hold a high plank with your hands on a bench for 10 seconds with your shoulders even.\nYou can raise your arm above shoulder height 15 times, both straight forward and out at an angle.\nYou can turn your arm out 15 times while lying on your side."
   },
   {
     "id": "shoulder-labrum-phase-4",
@@ -5825,7 +5886,7 @@
     "region": "Shoulder",
     "exercise_ids": [
       "shld-405",
-      "rotator-cuff-series",
+      "shld-402",
       "supine-passive-external-rotation",
       "trx-rows",
       "behind-the-back-stretch-rope",
@@ -5839,7 +5900,7 @@
       "farmer-walks"
     ],
     "exercise_doses": {
-      "rotator-cuff-series": {
+      "shld-402": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5919,7 +5980,8 @@
       }
     },
     "criteria": "Functional ER to T4 w/o compensation. Functional IR to L1 w/o compensation. <40% strength deficit for average force with Isometric testing for ER (elbow against trunk) using dynamometer. <20% strength deficit for average force with Isometric testing for IR (elbow against trunk) using dynamometer. <30% strength deficit for average force with Isometric testing for Flexion & Abduction @ 90 degrees using dynamometer. Farmer walk with 25% of BW in each hand (50% total) for. 250ft or 90 sec whichever comes later",
-    "precautions": "Refer to Page 1"
+    "precautions": "Refer to Page 1",
+    "criteria_patient": "You can reach behind your head to the top of your shoulder blades.\nYou can reach behind your back with your thumb up to the bottom of your rib cage.\nYour shoulder strength is close to your other side on your therapist's strength tests.\nYou can carry a weight in each hand equal to a quarter of your body weight for 250 feet or 90 seconds."
   },
   {
     "id": "shoulder-labrum-phase-5",
@@ -5934,6 +5996,8 @@
       "lat-pulldown",
       "trx-ys",
       "flexion-abduction-scapation",
+      "shoulder-flexion-dumbbell",
+      "standing-scaption-full-can",
       "chest-press",
       "farmer-walks",
       "suitcase-carry"
@@ -5986,10 +6050,23 @@
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
+      },
+      "shoulder-flexion-dumbbell": {
+        "sets": 2,
+        "reps": 10,
+        "hold_sec": 2,
+        "frequency": "Daily (7x/wk)"
+      },
+      "standing-scaption-full-can": {
+        "sets": 2,
+        "reps": 10,
+        "hold_sec": 2,
+        "frequency": "Daily (7x/wk)"
       }
     },
     "criteria": "<30% strength deficit for average force with. Isometric testing for ER (elbow against trunk) using dynamometer. <10% strength deficit for average force with. Isometric testing for IR (elbow against trunk) using dynamometer. <20% strength deficit for average force with. Isometric testing for Flexion & Abduction @90 degrees using dynamometer. (Use Strengthlevel.com for norms). 12 reps at 70% Beginner Single Arm DB Arnold. Press. 12 reps at 70% Beginner Single Arm DB Bent. Over Row on Bench. Push Up Test: average norms for age & gender",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Your shoulder strength is close to your other side on your therapist's strength tests.\nYou can do 12 single-arm dumbbell Arnold presses and 12 single-arm rows at your target weight.\nYou can do an average number of push-ups for your age."
   },
   {
     "id": "shoulder-labrum-phase-6",
@@ -6024,7 +6101,8 @@
       }
     },
     "criteria": "(Use Strengthlevel.com for norms). 8 reps at 80% at Novice Single Arm DB Arnold Press. 8 reps at 80% at Novice Single Arm DB Bent Over. Row. Push Up Test: above average norms for age and gender. Pull Up Test: novice norms for age and gender. CKCUEST - 23 reps for female on knees, 21 reps for male. Shoulder ASH Test <10% deficit with force plates. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "You can do 8 single-arm dumbbell Arnold presses and 8 single-arm rows at your higher target weight.\nYou can do an above-average number of push-ups for your age.\nYou can do the number of pull-ups your therapist sets as your goal.\nYou pass your therapist's fast hand-tap test in a push-up position.\nYour shoulder strength is within 10 percent of your other side on the force plate test.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "simple-meniscal-repair-phase-1",
@@ -6032,7 +6110,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 1: Maximum Protection)",
     "phase": "0-2 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-prone-knee-extension-hang-01",
       "knee-101",
@@ -6073,7 +6151,8 @@
       }
     },
     "criteria": "0°-90° of knee AROM. Able to perform 1 SLR without lag",
-    "precautions": "TDWB in brace for extension with crutches. Brace for sleeping in extension. A/PROM 0°-90°. Avoid standing/walking for a prolonged period"
+    "precautions": "TDWB in brace for extension with crutches. Brace for sleeping in extension. A/PROM 0°-90°. Avoid standing/walking for a prolonged period",
+    "criteria_patient": "Your knee straightens fully and bends to 90 degrees.\nYou can lift your leg straight up without your knee bending."
   },
   {
     "id": "simple-meniscal-repair-phase-2",
@@ -6081,7 +6160,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 2: Protection)",
     "phase": "2-6 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "nu-step",
       "knee-102",
@@ -6090,9 +6169,9 @@
       "knee-106",
       "double-leg-shuttle-press",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -6140,7 +6219,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6152,7 +6231,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6178,7 +6257,8 @@
       }
     },
     "criteria": "0°-110° of knee AROM. SLS x 30sec without LOB. 30 consecutive SLR without lag. Normal gait pattern without AD and with full terminal knee extension",
-    "precautions": "WBAT with slow DC of crutches (~4 weeks). May unlock brace once able to perform SLR without lag. DC brace when able to perform 30 consecutive SLR w/o lag. No closed chain exercises with knee flexion > 90° Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "WBAT with slow DC of crutches (~4 weeks). May unlock brace once able to perform SLR without lag. DC brace when able to perform 30 consecutive SLR w/o lag. No closed chain exercises with knee flexion > 90° Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee straightens fully and bends to 110 degrees.\nYou can stand on your surgery leg for 30 seconds without losing your balance.\nYou can do 30 straight leg raises in a row without your knee bending.\nYou walk normally without a limp, crutches, or a cane, and your knee straightens fully."
   },
   {
     "id": "simple-meniscal-repair-phase-3",
@@ -6186,14 +6266,14 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 3: Functional Restoration)",
     "phase": "4-8 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
@@ -6219,7 +6299,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6231,7 +6311,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6311,7 +6391,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 95% of the uninvolved knee in supine. Ascend/descend stairs reciprocal pattern without pain or UE assist. 5 steps ups (10\" step). 5 lateral step downs (8\" step). Squat symmetrically to 90°. Y balance reach 80% of uninvolved side without hip strategy",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running. Still avoid aggressive PROM into knee flexion Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running. Still avoid aggressive PROM into knee flexion Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 95 percent as well as your other knee.\nYou can walk up and down stairs one foot per step without pain or the handrail.\nYou can do 5 step-ups onto a 10-inch step.\nYou can do 5 slow side step-downs from an 8-inch step.\nYou can squat evenly to chair height.\nYour reach-balance test is at least 80 percent of your other side."
   },
   {
     "id": "simple-meniscal-repair-phase-4",
@@ -6319,7 +6400,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 4: Progressive Overload)",
     "phase": "6-12 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "dip-bar-assisted-slantboard-squat",
       "hip-102",
@@ -6423,7 +6504,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 95% of the uninvolved knee. Y balance reach 95% of uninvolved side without hip strategy in supine. 30 lateral step downs (8\" step, back flat against wall) with no hip compensation. 15 forward step downs (8\" step). 25 SL bridges on bench (knee bent at 20°). 25 SL calf raises (10° incline to 60bpm metronome). 25 SL squats to box (20\") with minimal trunk flexion",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps.",
+    "criteria_patient": "Your knee moves at least 95 percent as well as your other knee.\nYour reach-balance test is at least 95 percent of your other side.\nYou can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg bridges with your foot on a bench.\nYou can do 25 single-leg calf raises in time with a slow beat.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up."
   },
   {
     "id": "simple-meniscal-repair-phase-5",
@@ -6431,7 +6513,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 5: Intro to Impact)",
     "phase": "10-16 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "split-squat-isometric-holds",
       "agility-ladder",
@@ -6514,7 +6596,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). 12 reps at 70% of Novice Goblet Squats. 12 reps at 70% of Novice Forward Lunges. 12 reps at 70% of Novice DB RDLs. <30% quad strength deficit for average force with Isometric testing at 60° knee flexion. 15 SL hops in place w/ good load acceptance. & landing in same spot. To Move Onto Phase 6:. ATHLETES: Run 1mi w/o limping. GENERAL POP: Jog 5min w/o limping. Sprint w/o compensation. Land symmetrical <10% difference w/ 5 squat jumps on Force Plates. Decel efficiently in the sagittal plane",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps.",
+    "criteria_patient": "Before you start jogging:\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nYour thigh strength is within 30 percent of your other side on your therapist's strength test.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nAthletes: you can run 1 mile without limping.\nEveryone else: you can jog 5 minutes without limping.\nYou can sprint with good form.\nYou land evenly on both legs when you jump on the force plates.\nYou can slow down and stop from a run with good control."
   },
   {
     "id": "simple-meniscal-repair-phase-6",
@@ -6522,7 +6605,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 6: Deceleration)",
     "phase": "4-6 Months",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -6661,7 +6744,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward. Lunges. 8 reps at 80% of Intermediate DB RDLs. <20% quad strength deficit for average force with isometric testing at 60° knee flexion. To Move Onto Phase 7:. SL hop test >80% LSI with average of 3 trials. <20% deficit for Deceleration RFD and Peak. Force with landing w/ SL Countermovement. Jump on Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nYour thigh strength is within 20 percent of your other side on your therapist's strength test.\nBefore the next phase:\nYour single-leg hop distance is at least 80 percent of your other side.\nYour landing force is within 20 percent of your other side on the force plate jump test."
   },
   {
     "id": "simple-meniscal-repair-phase-7",
@@ -6669,12 +6753,12 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 7: Return to Sport)",
     "phase": "Return to Sport",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -6682,7 +6766,8 @@
       }
     },
     "criteria": "SL hop test >95% LSI with average of 3 trials. Triple hop test >95% LSI with average of 3 trials. <10% quad strength deficit for average force with isometric testing at 60° knee flexion. Girth measurements of the quad within 1 cm of non-surgical limb. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Your single-leg hop and triple hop distances are at least 95 percent of your other side.\nYour thigh strength is within 10 percent of your other side.\nYour thigh muscle size is within 1 centimeter of your other side.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "tibial-plateau-fracture-phase-1",
@@ -6690,7 +6775,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 1: Maximum Protection)",
     "phase": "0-6 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "seated-knee-bend-off-table",
       "physioball-knee-flexion",
@@ -6766,7 +6851,8 @@
       }
     },
     "criteria": "0°-90° of knee AROM. 30 consecutive SLR without lag",
-    "precautions": "NWB w/ crutches for 6 weeks. If patient had meniscus repair limit ROM to 60°. Protect fixation. Increase knee flexion ROM gradually by 10°-15° each week Passive extension overpressure."
+    "precautions": "NWB w/ crutches for 6 weeks. If patient had meniscus repair limit ROM to 60°. Protect fixation. Increase knee flexion ROM gradually by 10°-15° each week Passive extension overpressure.",
+    "criteria_patient": "Your knee straightens fully and bends to 90 degrees.\nYou can do 30 straight leg raises in a row without your knee bending."
   },
   {
     "id": "tibial-plateau-fracture-phase-2",
@@ -6774,7 +6860,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 2: Protection)",
     "phase": "6-12 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "nu-step",
       "knee-102",
@@ -6782,9 +6868,9 @@
       "leg-press-into-physioball",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -6826,7 +6912,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6838,7 +6924,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6864,7 +6950,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 80% of the uninvolved knee. SLS x 30sec without LOB. Normal gait pattern without AD and with full terminal knee extension",
-    "precautions": "WBAT to full WB with no AD by 10-12 weeks. Increase amount of weightbearing by ~ 25% each week until full weight bearing Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "WBAT to full WB with no AD by 10-12 weeks. Increase amount of weightbearing by ~ 25% each week until full weight bearing Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 80 percent as well as your other knee.\nYou can stand on your surgery leg for 30 seconds without losing your balance.\nYou walk normally without a limp, crutches, or a cane, and your knee straightens fully."
   },
   {
     "id": "tibial-plateau-fracture-phase-3",
@@ -6872,14 +6959,14 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 3: Functional Restoration)",
     "phase": "8-14 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
@@ -6905,7 +6992,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6917,7 +7004,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6997,7 +7084,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 90% of the uninvolved knee in supine. Ascend/descend stairs reciprocal pattern without pain or UE assist. 5 steps ups (10\" step). 5 lateral step downs (8\" step). Squat symmetrically to 90°. Y balance reach 80% of uninvolved side without hip strategy",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running. Still avoid aggressive PROM into knee flexion Dosing: 2-3 sets of 12-15 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running. Still avoid aggressive PROM into knee flexion Dosing: 2-3 sets of 12-15 reps.",
+    "criteria_patient": "Your knee moves at least 90 percent as well as your other knee.\nYou can walk up and down stairs one foot per step without pain or the handrail.\nYou can do 5 step-ups onto a 10-inch step.\nYou can do 5 slow side step-downs from an 8-inch step.\nYou can squat evenly to chair height.\nYour reach-balance test is at least 80 percent of your other side."
   },
   {
     "id": "tibial-plateau-fracture-phase-4",
@@ -7005,7 +7093,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 4: Progressive Overload)",
     "phase": "12-18 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "tibial-rotation",
       "hip-104",
@@ -7109,7 +7197,8 @@
       }
     },
     "criteria": "Knee ROM is restored to 95% of the uninvolved knee. Y balance reach 95% of uninvolved side without hip strategy in supine. 30 lateral step downs (8\" step, back flat against wall) with no hip compensation. 15 forward step downs (8\" step). 25 SL bridges on bench (knee bent at 20°). 25 SL calf raises (10° incline to 60bpm metronome). 25 SL squats to box (20\") with minimal trunk flexion",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running Dosing: 3 sets of 6-12 reps.",
+    "criteria_patient": "Your knee moves at least 95 percent as well as your other knee.\nYour reach-balance test is at least 95 percent of your other side.\nYou can do 30 slow side step-downs from an 8-inch step with your hips level.\nYou can do 15 slow forward step-downs from an 8-inch step.\nYou can do 25 single-leg bridges with your foot on a bench.\nYou can do 25 single-leg calf raises in time with a slow beat.\nYou can do 25 single-leg squats to a 20-inch box while keeping your chest up."
   },
   {
     "id": "tibial-plateau-fracture-phase-5",
@@ -7117,7 +7206,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 5: Intro to Impact)",
     "phase": "14-20 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "dip-bar-assisted-slantboard-squat",
       "agility-ladder",
@@ -7207,7 +7296,8 @@
       }
     },
     "criteria": "To Begin Jogging: (Use Strengthlevel.com). 12 reps at 70% of Novice Goblet Squats. 12 reps at 70% of Novice Forward Lunges. 12 reps at 70% of Novice DB RDLs. <30% quad strength deficit for average force with Isometric testing at 90° knee flexion. 15 SL hops in place w/ good load acceptance. & landing in same spot. To Move Onto Phase 6:. ATHLETES: Run 1mi w/o limping. GENERAL POP: Jog 5min w/o limping. Sprint w/o compensation. Land symmetrical <10% difference w/ 5 squat jumps on Force Plates. Decel efficiently in the sagittal plane",
-    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps."
+    "precautions": "Avoid exercises that are painful and cause swelling. Don’t initiate running until patient has passed the criteria below for return to jogging Dosing: 2-3 sets of 3-5 reps.",
+    "criteria_patient": "Before you start jogging:\nYou can do 12 goblet squats, 12 forward lunges, and 12 dumbbell Romanian deadlifts at your target weight.\nYour thigh strength is within 30 percent of your other side on your therapist's strength test.\nYou can do 15 single-leg hops in place, landing softly in the same spot.\nBefore the next phase:\nAthletes: you can run 1 mile without limping.\nEveryone else: you can jog 5 minutes without limping.\nYou can sprint with good form.\nYou land evenly on both legs when you jump on the force plates.\nYou can slow down and stop from a run with good control."
   },
   {
     "id": "tibial-plateau-fracture-phase-6",
@@ -7215,7 +7305,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 6: Deceleration)",
     "phase": "5-7 Months",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -7354,7 +7444,8 @@
       }
     },
     "criteria": "To Begin Cutting: (Use Strengthlevel.com). 8 reps at 80% of Intermediate Goblet Squats. 8 reps at 80% of Intermediate Forward. Lunges. 8 reps at 80% of Intermediate DB RDLs. <20% quad strength deficit for average force with isometric testing at 90° knee flexion. To Move Onto Phase 7:. SL hop test >80% LSI with average of 3 trials. <20% deficit for Deceleration RFD and Peak. Force with landing w/ SL Countermovement. Jump on Force Plates",
-    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps."
+    "precautions": "Don’t initiate cutting until patient has passed the criteria below for return to cutting Dosing: 3-4 sets of 3-5 reps.",
+    "criteria_patient": "Before you start cutting and quick changes of direction:\nYou can do 8 goblet squats, 8 forward lunges, and 8 dumbbell Romanian deadlifts at your higher target weight.\nYour thigh strength is within 20 percent of your other side on your therapist's strength test.\nBefore the next phase:\nYour single-leg hop distance is at least 80 percent of your other side.\nYour landing force is within 20 percent of your other side on the force plate jump test."
   },
   {
     "id": "tibial-plateau-fracture-phase-7",
@@ -7362,12 +7453,12 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 7: Return to Sport)",
     "phase": "Return to Sport",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7375,7 +7466,8 @@
       }
     },
     "criteria": "SL hop test >95% LSI with average of 3 trials. Triple hop test >95% LSI with average of 3 trials. <10% quad strength deficit for average force with isometric testing at 90° knee flexion. Girth measurements of the quad within 1 cm of non-surgical limb. Score of 48 or > on the Injury-Psychological. Readiness to Return to Sport (I-PRRS). Questionnaire",
-    "precautions": ""
+    "precautions": "",
+    "criteria_patient": "Your single-leg hop and triple hop distances are at least 95 percent of your other side.\nYour thigh strength is within 10 percent of your other side.\nYour thigh muscle size is within 1 centimeter of your other side.\nYou score well on a short questionnaire about feeling ready to return to sport.\nYour therapist and surgeon clear you to return to your sport."
   },
   {
     "id": "tka-phase-1",
@@ -7459,7 +7551,8 @@
       }
     },
     "criteria": "0°-90° of knee AROM. Independent transfers and gait with appropriate AD",
-    "precautions": "WBAT w/ AD. Monitor wound healing. Monitor for signs of DVT (Pt should be taking at least 81mg aspirin. 2x/day per surgeon prescription). Do not sleep or rest with a pillow or towel roll under the knee; keep the knee straight at rest to promote extension. A towel roll under the knee during quad sets is fine. Passive extension overpressure."
+    "precautions": "WBAT w/ AD. Monitor wound healing. Monitor for signs of DVT (Pt should be taking at least 81mg aspirin. 2x/day per surgeon prescription). Do not sleep or rest with a pillow or towel roll under the knee; keep the knee straight at rest to promote extension. A towel roll under the knee during quad sets is fine. Passive extension overpressure.",
+    "criteria_patient": "Your knee straightens fully and bends to 90 degrees.\nYou can get in and out of bed and a chair and walk on your own with your walker or cane."
   },
   {
     "id": "tka-phase-2",
@@ -7475,12 +7568,11 @@
       "knee-forward-step-up-01",
       "feet-together-on-foam",
       "nu-step",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "marching-on-foam",
       "knee-101",
       "knee-104",
       "knee-106",
-      "double-leg-shuttle-press",
       "gait-training-w-ad",
       "sled-pushes",
       "retro-walking",
@@ -7523,7 +7615,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7548,12 +7640,6 @@
         "frequency": "Daily (7x/wk)"
       },
       "knee-106": {
-        "sets": 2,
-        "reps": 10,
-        "hold_sec": 2,
-        "frequency": "Daily (7x/wk)"
-      },
-      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7585,7 +7671,8 @@
       }
     },
     "criteria": "Knee AROM 0°- 120°. Ambulate >500ft without AD, deviations, or antalgia. SLR 2x10 without extension lag. Sit to stand without UE from 20” surface. Modified Step Up Test: 5 reps, 8\" step, UE for balance. Modified LSD Test: 5 reps, 6” step, toe tap strategy, UE for balance. TUG <13sec with appropriate AD",
-    "precautions": "Monitor wound healing (avoid scar tissue mobilization until wound closed). Monitor for signs of DVT. Do not sleep or rest with a pillow or towel roll under the knee; keep the knee straight at rest to promote extension. A towel roll under the knee during quad sets is fine."
+    "precautions": "Monitor wound healing (avoid scar tissue mobilization until wound closed). Monitor for signs of DVT. Do not sleep or rest with a pillow or towel roll under the knee; keep the knee straight at rest to promote extension. A towel roll under the knee during quad sets is fine.",
+    "criteria_patient": "Your knee straightens fully and bends to 120 degrees.\nYou can walk 500 feet without a walker or cane and without limping.\nYou can do 2 sets of 10 straight leg raises without your knee bending.\nYou can stand up from a 20-inch chair without using your hands.\nYou can do 5 step-ups onto an 8-inch step, using a hand for balance if needed.\nYou can do 5 side step-downs from a 6-inch step, tapping your toe down, using a hand for balance if needed.\nYou can stand up, walk 10 feet, turn, walk back, and sit down in under 13 seconds."
   },
   {
     "id": "tka-phase-3",
@@ -7598,22 +7685,22 @@
       "hamstring-curls",
       "hip-102",
       "prone-quad-stretch",
-      "farmer-carries",
+      "farmer-walks",
       "knee-lateral-lunge-with-slider-01",
-      "knee-circles",
-      "shuttle-press",
+      "tibial-rotation",
+      "double-leg-shuttle-press",
       "knee-squat-01",
       "balance-102",
       "balance-101",
       "standing-hamstring-activation",
       "high-hurdle",
-      "3-way-balance-reach",
+      "3-way-balance-reaches",
       "star-drill",
       "hip-side-stepping-with-resistance-at-ankles-01",
       "knee-106",
-      "toe-heel-walking",
+      "heel-walks-toe-walks",
       "knee-104",
-      "sled-push-pull",
+      "sled-pulls-sled-pushes",
       "sl-shuttle-press",
       "incline-treadmill-walking",
       "knee-forward-step-up-01"
@@ -7637,19 +7724,19 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "farmer-carries": {
+      "farmer-walks": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7673,7 +7760,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "3-way-balance-reach": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7685,7 +7772,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "toe-heel-walking": {
+      "heel-walks-toe-walks": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7697,7 +7784,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sled-push-pull": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7753,7 +7840,8 @@
       }
     },
     "criteria": "Pain free and 90% ROM of uninvolved knee. Symmetrical squat to 20\" Box. Reciprocal gait pattern on steps without handrail. 6MWT match norms for age. Get up from floor w/ UE assist if needed. 30sec STS test 17” height: Complete 10 reps. SLS match norms for age:. 30sec <70 y/o, 15sec 70-79 y/o, 10sec >80 y/o",
-    "precautions": "Avoid sleeping with pillow under knee to promote extension. Avoid standing or walking for long periods to decrease swelling"
+    "precautions": "Avoid sleeping with pillow under knee to promote extension. Avoid standing or walking for long periods to decrease swelling",
+    "criteria_patient": "Your knee moves at least 90 percent as well as your other knee without pain.\nYou can squat evenly to a 20-inch box.\nYou can walk up and down stairs one foot per step without the handrail.\nYour 6-minute walk distance is normal for your age.\nYou can get up from the floor, using your hands if needed.\nYou can stand up from a 17-inch chair 10 times in 30 seconds.\nYou can stand on one leg as long as is normal for your age (30 seconds under 70, 15 seconds from 70 to 79, 10 seconds at 80 and over)."
   },
   {
     "id": "tka-phase-4",
@@ -7772,7 +7860,7 @@
       "sl-shuttle-press",
       "eccentric-shuttle-press",
       "sidelying-shuttle-press",
-      "hip-hikes",
+      "hip-hike-reps",
       "knee-squat-01",
       "hip-side-stepping-with-resistance-at-ankles-01",
       "lateral-step-downs",
@@ -7818,7 +7906,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "hip-hikes": {
+      "hip-hike-reps": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7886,6 +7974,7 @@
       }
     },
     "criteria": "Use Strengthlevel.com norms:. Functional Squat test: 10 reps w/ 15lb (f),. 20lb (m) med ball to 18\" bench. Functional RDL Test: 10 reps w/ 20lb (f). 25lb (m) med ball from 8\" step. Complete 3 minute step test (8\") w/o UE support. 30sec STS test 17” height: Complete 15 reps",
-    "precautions": "Avoid excessive and repetitive impact exercises"
+    "precautions": "Avoid excessive and repetitive impact exercises",
+    "criteria_patient": "You can squat to an 18-inch bench 10 times holding a 15 to 20 pound ball.\nYou can do 10 hip hinges holding a 20 to 25 pound ball, starting from an 8-inch step.\nYou can step up and down on an 8-inch step for 3 minutes without holding on.\nYou can stand up from a 17-inch chair 15 times in 30 seconds."
   }
 ]

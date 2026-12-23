@@ -53,6 +53,12 @@ const OVERRIDES = {
   "cross-symmetry-walk-outs": { joints: ["shoulder"], weightBearing: false }
 };
 
+// Dec 2026 catalog review: profiles for the 68 new exercises, and the old profile
+// kept where a clearer exercise name would otherwise change a safety field.
+Object.entries(require("./catalog_overrides_2026_12.json")).forEach(([id, o]) => {
+  OVERRIDES[id] = { ...(OVERRIDES[id] || {}), ...o };
+});
+
 // Near-duplicates: removed id -> kept id.
 const MERGED = {
   "lat-pull-down": "lat-pulldown",

@@ -61,6 +61,9 @@
   <script src="./clinics.js"></script>
   <script src="./assets/drawing-fit.js"></script>
   <script src="./scripts/figure-fit.js"></script>
+  <script src="./scripts/phases.js"></script>
+  <script src="./scripts/progression.js"></script>
+  <script src="./scripts/cloud-sync.js"></script>
   <script src="./scripts/program-suggest.js"></script>
   <script src="./scripts/i18n.js"></script>
   <link rel="stylesheet" href="./styles/brand.css">
@@ -125,6 +128,11 @@
       .print-callout { padding: 0.05in 0.1in; border: 2px solid #111827; border-radius: 8px; }
       .print-callout-title { font-size: 9pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #111827; }
       .print-callout-item { font-size: 11pt; font-weight: 600; color: #000; }
+      .print-goal-list { margin: 0.03in 0 0 0; padding-left: 0.2in; list-style: none; }
+      .print-goal-list li { position: relative; font-size: 10.5pt; color: #000; line-height: 1.35; }
+      .print-goal-list li::before { content: ""; position: absolute; left: -0.16in; top: 0.05in; width: 0.09in; height: 0.09in; border: 1.5px solid #111827; border-radius: 2px; }
+      .print-goal-list li.is-heading { font-weight: 700; margin-top: 0.04in; }
+      .print-goal-list li.is-heading::before { display: none; }
       .print-shadow-none, .alpine-panel, .btn-alpine, #catalogList > div { box-shadow: none !important; background: #fff !important; background-image: none !important; }
       .speed-lines { display: none !important; }
     }
@@ -374,14 +382,16 @@
       <div class="flex items-center gap-2 sm:gap-3 ml-auto">
         <div class="header-tool flex items-center gap-1 p-1">
           <label for="lookupCodeInput" class="text-[11px] font-semibold pl-2 pr-1 uppercase tracking-wider">Open</label>
-          <input type="text" id="lookupCodeInput" placeholder="PW-XXXX" autocomplete="off" spellcheck="false"
+          <input type="text" id="lookupCodeInput" placeholder="PW-XXXXXX" autocomplete="off" spellcheck="false"
                  class="w-[5.75rem] px-2 py-1.5 text-xs font-mono font-semibold uppercase bg-white border border-[#CFD5E3] rounded-md text-pw-ink focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700 text-center">
           <button onclick="loadProgramByCode()" class="btn-metal px-3 py-1.5 text-xs transition">Load</button>
         </div>
         <div class="hidden md:flex items-center gap-2 pl-1">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-pw-muted">Active</span>
           <span id="headerCodeBadge" class="px-2 py-1 rounded-md text-xs font-mono font-bold text-blue-700 bg-blue-50 border border-blue-100">PW-NEW</span>
+          <span id="cloudStatus" class="hidden cloud-status" role="status"></span>
         </div>
+        <button type="button" onclick="openReviewList()" class="btn-alpine text-xs px-3.5 py-2 transition inline-flex items-center gap-1.5" title="Exercises flagged for review">Review list <span id="reviewCountBadge" class="review-count hidden"></span></button>
         <button type="button" id="clinicianLockBtn" onclick="lockClinicianGate()" class="btn-alpine text-xs px-3.5 py-2 transition" title="Lock the builder on this computer">Lock</button>
         <button onclick="resetProgram()" class="btn-alpine text-xs px-3.5 py-2 transition">New Program</button>
       </div>
@@ -420,31 +430,32 @@
     <div id="reasoningEngineMount" class="min-w-0 min-[900px]:col-span-2"></div>
 
     <section class="alpine-panel flex flex-col gap-3 p-4 sm:p-5 min-w-0 min-[900px]:sticky min-[900px]:top-[84px] min-[900px]:self-start min-[900px]:h-[calc(100vh-104px)]">
-      <div class="flex items-baseline justify-between gap-3">
-        <h2 class="pw-title">Exercise Library</h2>
+      <div class="flex items-center justify-between gap-3">
+        <div class="lib-tabs" role="tablist" aria-label="Library">
+          <button type="button" role="tab" id="libTabExercises" aria-selected="true" aria-controls="exercisesPane" onclick="setLibraryTab('exercises')" class="lib-tab active">Exercises</button>
+          <button type="button" role="tab" id="libTabProtocols" aria-selected="false" aria-controls="protocolsPane" onclick="setLibraryTab('protocols')" class="lib-tab">Protocols</button>
+        </div>
         <span id="catalogCount" class="pw-eyebrow tabular" aria-live="polite"></span>
       </div>
+      <div id="exercisesPane" role="tabpanel" aria-labelledby="libTabExercises" class="flex flex-col gap-3 flex-1 min-h-0">
+      <p id="hiddenBlockedNote" class="hidden -mt-1 text-[12px] text-pw-muted"></p>
       <div class="space-y-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="relative basis-full">
-            <input type="search" id="searchInput" oninput="filterCatalog()" aria-label="Search the exercise library" placeholder="Search exercises, body areas, or shorthand like SLR, TKE, cuff" 
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <input type="search" id="searchInput" oninput="filterCatalog()" aria-label="Search the exercise library" placeholder="Search by exercise, body area, diagnosis, or tag (e.g. SLR, low back pain, vestibular)"
                    class="w-full pl-9 pr-4 py-2.5 bg-white border border-[#CFD5E3] rounded-lg text-sm text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 transition">
             <svg class="w-4 h-4 absolute left-3 top-3 text-slate-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
           </div>
-          <button type="button" id="openPlanBtn" onclick="openDictatePasteModal()" title="Dictate or paste an eval plan, review it, then add it to the program"
-                  class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[13px] rounded-lg transition">
+          <button type="button" id="openPlanBtn" onclick="openDictatePasteModal()" title="Dictate or paste a plan" aria-label="Dictate or paste a plan"
+                  class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-700 hover:bg-blue-800 text-white transition" style="width:42px;height:42px">
             <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
-            <span>Dictate or Paste Plan</span>
           </button>
-          <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
-            Custom Exercise
-          </button>
-          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5H5.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V7l-4.5-4.5Z"/><path d="M11.5 2.5V7H16M7 11h6M7 14h4"/></svg>
-            <span>Ingest MD Protocol</span>
+          <button type="button" onclick="openCustomExerciseModal()" title="Add a custom exercise" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
+            Custom
           </button>
         </div>
-        <div class="flex items-center gap-1.5 w-full">
+        <div id="clinicalToolsRow" class="flex flex-wrap items-center gap-2 w-full">
+          <div class="flex items-center gap-1.5 flex-1 min-w-[260px]">
           <label for="mdPrecautionsInput" class="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-pw-muted">Precautions</label>
           <input type="text" id="mdPrecautionsInput" enterkeyhint="done" autocomplete="off" spellcheck="true"
                  placeholder="Precautions (e.g., 'no lifting > loaf of bread')"
@@ -456,23 +467,66 @@
             <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
           </button>
         </div>
-
-
+          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5H5.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V7l-4.5-4.5Z"/><path d="M11.5 2.5V7H16M7 11h6M7 14h4"/></svg>
+            <span>Ingest MD Protocol</span>
+          </button>
+        </div>
         <!-- Filter Chips: Full Clinic Body Map -->
-        <div class="flex flex-wrap gap-1.5" id="filterPillsContainer">
-          <button onclick="setFilter('all')" class="filter-pill active px-3.5 py-1.5 text-[13px] transition">All</button>
-          <button onclick="setFilter('starter')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Starter 50</button>
-          <button onclick="setFilter('knee')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Knee</button>
-          <button onclick="setFilter('hip')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Hip</button>
-          <button onclick="setFilter('shoulder')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Shoulder</button>
-          <button onclick="setFilter('lumbar')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Spine</button>
-          <button onclick="setFilter('cervical')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Cervical</button>
-          <button onclick="setFilter('thoracic')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Thoracic</button>
-          <button onclick="setFilter('core')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Core</button>
-          <button onclick="setFilter('ankle')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Ankle</button>
-          <button onclick="setFilter('balance')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Balance</button>
-          <button onclick="setFilter('elbow_wrist')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Elbow/Wrist</button>
-          <button onclick="setFilter('hand')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Hand</button>
+        <div class="flex flex-wrap items-center gap-1.5" id="filterPillsContainer">
+          <span class="pw-eyebrow shrink-0 mr-0.5">Area</span>
+          <button onclick="setFilter('all')" class="filter-pill active px-3 py-1 text-[12.5px] transition">All</button>
+          <button onclick="setFilter('starter')" class="filter-pill px-3 py-1 text-[12.5px] transition">Starter 50</button>
+          <button onclick="setFilter('knee')" class="filter-pill px-3 py-1 text-[12.5px] transition">Knee</button>
+          <button onclick="setFilter('hip')" class="filter-pill px-3 py-1 text-[12.5px] transition">Hip</button>
+          <button onclick="setFilter('shoulder')" class="filter-pill px-3 py-1 text-[12.5px] transition">Shoulder</button>
+          <button onclick="setFilter('lumbar')" class="filter-pill px-3 py-1 text-[12.5px] transition">Spine</button>
+          <button onclick="setFilter('cervical')" class="filter-pill px-3 py-1 text-[12.5px] transition">Cervical</button>
+          <button onclick="setFilter('thoracic')" class="filter-pill px-3 py-1 text-[12.5px] transition">Thoracic</button>
+          <button onclick="setFilter('core')" class="filter-pill px-3 py-1 text-[12.5px] transition">Core</button>
+          <button onclick="setFilter('ankle')" class="filter-pill px-3 py-1 text-[12.5px] transition">Ankle</button>
+          <button onclick="setFilter('balance')" class="filter-pill px-3 py-1 text-[12.5px] transition">Balance</button>
+          <button onclick="setFilter('elbow_wrist')" class="filter-pill px-3 py-1 text-[12.5px] transition">Elbow/Wrist</button>
+          <button onclick="setFilter('hand')" class="filter-pill px-3 py-1 text-[12.5px] transition">Hand</button>
+          <button onclick="setFilter('vestibular')" class="filter-pill px-3 py-1 text-[12.5px] transition">Vestibular</button>
+        </div>
+        <!-- COMEBACK phase filter: every exercise carries one phase (1-7), color coded -->
+        <div class="flex flex-wrap items-center gap-1.5" id="phaseFilterContainer" role="group" aria-label="Filter by COMEBACK phase">
+          <span class="pw-eyebrow mr-1">Phase</span>
+        </div>
+        <!-- Filters fold away behind one button; active ones show as removable chips -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="filtersToggle" onclick="toggleLibraryFilters()" aria-expanded="false" aria-controls="libraryFiltersPanel" class="filters-toggle">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>
+            <span>More filters</span><span id="filtersCount" class="filters-count hidden"></span>
+            <svg class="filters-caret w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+          </button>
+          <div id="activeFilterChips" class="contents"></div>
+        </div>
+        <div id="libraryFiltersPanel" class="hidden space-y-3 rounded-lg border border-[#E4E8F1] bg-[#FAFBFE] p-3">
+        <!-- Quick searches by condition (tags) -->
+        <div class="flex flex-wrap items-center gap-1.5" id="quickSearchChips" role="group" aria-label="Common searches">
+          <span class="pw-eyebrow shrink-0 mr-0.5">Common</span>
+          <button type="button" onclick="quickSearch('low back pain')" data-quick="low back pain" class="quick-chip shrink-0">Low back pain</button>
+          <button type="button" onclick="quickSearch('neck pain')" data-quick="neck pain" class="quick-chip shrink-0">Neck pain</button>
+          <button type="button" onclick="quickSearch('knee osteoarthritis')" data-quick="knee osteoarthritis" class="quick-chip shrink-0">Knee OA</button>
+          <button type="button" onclick="quickSearch('TKA')" data-quick="TKA" class="quick-chip shrink-0">TKA</button>
+          <button type="button" onclick="quickSearch('ACL')" data-quick="ACL" class="quick-chip shrink-0">ACL</button>
+          <button type="button" onclick="quickSearch('rotator cuff')" data-quick="rotator cuff" class="quick-chip shrink-0">Rotator cuff</button>
+          <button type="button" onclick="quickSearch('shoulder impingement')" data-quick="shoulder impingement" class="quick-chip shrink-0">Impingement</button>
+          <button type="button" onclick="quickSearch('tennis elbow')" data-quick="tennis elbow" class="quick-chip shrink-0">Tennis elbow</button>
+          <button type="button" onclick="quickSearch('ankle sprain')" data-quick="ankle sprain" class="quick-chip shrink-0">Ankle sprain</button>
+          <button type="button" onclick="quickSearch('plantar fasciitis')" data-quick="plantar fasciitis" class="quick-chip shrink-0">Plantar fasciitis</button>
+          <button type="button" onclick="quickSearch('SI joint')" data-quick="SI joint" class="quick-chip shrink-0">SI joint</button>
+          <button type="button" onclick="quickSearch('sciatica')" data-quick="sciatica" class="quick-chip shrink-0">Sciatica</button>
+          <button type="button" onclick="quickSearch('vertigo')" data-quick="vertigo" class="quick-chip shrink-0">Vertigo</button>
+          <button type="button" onclick="quickSearch('fall prevention')" data-quick="fall prevention" class="quick-chip shrink-0">Fall prevention</button>
+          <button type="button" onclick="quickSearch('return to sport')" data-quick="return to sport" class="quick-chip shrink-0">Return to sport</button>
+        </div>
+        <!-- Exercise type and focus filters -->
+        <div class="flex flex-wrap items-center gap-1.5" id="typeFilterContainer" role="group" aria-label="Filter by exercise type"></div>
+        <div class="flex flex-wrap items-center gap-1.5" id="focusFilterContainer" role="group" aria-label="More filters"></div>
+
         </div>
       </div>
 
@@ -485,6 +539,8 @@
           <div class="pw-skeleton-card" aria-hidden="true"><span class="pw-skel w-16 h-12"></span><span class="pw-skel w-16 h-12"></span><span class="flex-1 space-y-2"><span class="pw-skel block h-3.5 w-2/5"></span><span class="pw-skel block h-3 w-3/5"></span></span></div>
           <span class="sr-only">Loading exercise library</span>
       </div>
+      </div>
+      <div id="protocolsPane" role="tabpanel" aria-labelledby="libTabProtocols" class="hidden flex-1 min-h-0 overflow-y-auto -mr-2 pr-2 space-y-2"></div>
     </section>
 
     <section class="alpine-panel flex flex-col min-w-0 min-[900px]:self-start">
@@ -502,51 +558,69 @@
           <label class="block space-y-1">
             <span class="panel-label">Program Title</span>
             <input type="text" id="programTitleInput" placeholder="e.g. Knee Rehabilitation, Phase 1"
-                   class="pw-field w-full px-3 py-2.5 text-[15px] font-semibold">
+                   class="pw-field w-full px-3 py-2 text-[14px] font-semibold">
           </label>
-          <p class="phi-warning" id="phiWarningProgram" title="Share links remove names, dates, phone numbers, emails, MRNs, and addresses.">No patient names or DOBs in the title, notes, or custom exercise names. Share links strip identifiers automatically.</p>
+          <p class="phi-warning text-[11px]" id="phiWarningProgram" title="Share links remove names, dates, phone numbers, emails, MRNs, and addresses.">No patient names or DOBs in the title, notes, or custom exercise names.</p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-3">
-            <label class="block space-y-1">
-              <span class="panel-label">Protocol</span>
-              <select id="protocolPresetSelect" onchange="applyProtocolPreset()" aria-label="Load protocol preset" class="w-full px-3 py-2 focus:outline-none">
-                <option value="">Load protocol preset…</option>
-              </select>
-            </label>
-            <label class="block space-y-1">
-              <span class="panel-label">Clinic</span>
-              <select id="clinicSelect" aria-label="Clinic location" class="w-full px-3 py-2 focus:outline-none">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="setup-inline"><span>Clinic</span>
+              <select id="clinicSelect" aria-label="Clinic location" class="setup-select">
                 <option value="Silverdale">Silverdale Clinic</option>
                 <option value="Kent">Kent Clinic</option>
               </select>
             </label>
-            <label class="block space-y-1">
-              <span class="panel-label">Patient Language</span>
-              <select id="patientLangSelect" aria-label="Patient language for the handout and patient page" onchange="onPatientLanguageChange()" class="pw-field w-full px-3 py-2 text-[13px] font-semibold">
+            <label class="setup-inline"><span>Language</span>
+              <select id="patientLangSelect" aria-label="Patient language for the handout and patient page" onchange="onPatientLanguageChange()" class="setup-select">
                 <option value="en">English</option>
                 <option value="es">Español</option>
                 <option value="ru">Русский</option>
                 <option value="uk">Українська</option>
               </select>
             </label>
+            <span class="hidden"><select id="protocolPresetSelect" onchange="applyProtocolPreset()" aria-label="Load protocol preset" class="w-full px-3 py-2 focus:outline-none">
+                <option value="">Load protocol preset…</option>
+              </select></span>
           </div>
 
-          <div class="space-y-1.5">
-            <p class="panel-label">Clinical Directives &amp; Precautions</p>
-            <div id="directiveChipList" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div id="clinicianProtocolMeta" class="hidden rounded-lg border border-[#E4E8F1] bg-[#F7F9FC] px-3 py-2 text-[12.5px] leading-relaxed text-pw-ink-2 space-y-1">
-            <p class="panel-label">Clinician notes — not on the handout</p>
+          <!-- Program setup: each section folds down and shows a one-line summary -->
+          <div class="setup-sections">
+            <details class="setup-section" id="setupDirectives">
+              <summary><span class="setup-label">Precautions &amp; directives</span><span class="setup-summary" id="setupDirectivesSummary"></span></summary>
+              <div class="setup-body"><div id="directiveChipList" class="flex flex-wrap gap-1.5"></div></div>
+            </details>
+            <details class="setup-section" id="setupInstructions">
+              <summary><span class="setup-label">Instructions for the patient</span><span class="setup-summary" id="setupInstructionsSummary"></span></summary>
+              <div class="setup-body space-y-2">
+                <textarea id="patientNotesInput" rows="2" aria-label="Instructions for the patient" placeholder="e.g. Perform daily within comfortable tolerance."
+                          class="w-full px-3 py-2 text-[13px] focus:outline-none focus:ring-4 focus:ring-blue-700/10"></textarea>
+                <div id="clinicianProtocolMeta" class="hidden rounded-lg border border-[#E4E8F1] bg-[#F7F9FC] px-3 py-2 text-[12.5px] leading-relaxed text-pw-ink-2 space-y-1">
+            <p class="panel-label">Clinician notes (not on the handout)</p>
             <p id="clinicianPhaseText"></p>
             <p id="clinicianCriteriaText"></p>
           </div>
-          <label class="block space-y-1">
-            <span class="panel-label">Instructions for the Patient</span>
-            <textarea id="patientNotesInput" rows="2" placeholder="e.g. Perform daily within comfortable tolerance."
-                      class="w-full px-3 py-2 text-[13px] focus:outline-none focus:ring-4 focus:ring-blue-700/10"></textarea>
-          </label>
-          <div id="safetyPanel" class="hidden rounded-lg border px-3 py-2 text-[11px] space-y-1" aria-live="polite"></div>
+              </div>
+            </details>
+            <details class="setup-section" id="setupProgress">
+              <summary><span class="setup-label">Phase &amp; goals</span><span class="setup-summary" id="setupProgressSummary"></span></summary>
+              <div class="setup-body">
+                <div id="progressionBox" class="space-y-2.5">
+            <label class="inline-flex items-center gap-1.5 text-[12px] text-pw-ink-2 font-medium"><input type="checkbox" id="progressShowPatient" class="pw-check" checked onchange="onProgressChange()"> Show on handout and patient page</label>
+            <div id="programPhasePicker" class="flex flex-wrap gap-1" role="group" aria-label="Program phase"></div>
+            <p id="programPhaseHint" class="text-[11.5px] text-pw-muted"></p>
+            <label class="block space-y-1">
+              <span id="progressNextLabel" class="text-[12px] font-semibold text-pw-ink">To move to the next phase</span>
+              <textarea id="progressCriteriaInput" rows="5" oninput="onProgressEdit()" class="pw-field w-full px-3 py-2 text-[13px] leading-relaxed"></textarea>
+            </label>
+            <p id="progressSourceHint" class="text-[11.5px] text-pw-muted"></p>
+            <p id="progressStaleWarn" class="hidden rounded-md bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-[12px] text-amber-900"></p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="resetProgressBtn" onclick="resetProgressCriteria()" class="btn-alpine px-3 py-1.5 text-[12px]">Use default wording</button>
+            </div>
+          </div>
+              </div>
+            </details>
+          </div>
+          <div id="safetyPanel" class="hidden" aria-live="polite"></div>
         </div>
 
         <!-- Selected Exercises List -->
@@ -554,18 +628,18 @@
           <div id="emptyProgramState" class="h-full min-h-[280px] flex flex-col items-center justify-center text-center p-8">
             <img src="assets/brand/physioworks-mark.png" alt="" aria-hidden="true" class="w-12 h-12 opacity-90 mb-4">
             <p class="text-sm font-semibold text-pw-ink">No exercises added yet</p>
-            <p class="text-xs text-pw-muted mt-1.5 max-w-[280px] leading-relaxed">Add movements from the library, dictate a plan, or load a protocol preset. Then use Round Out Program to fill in the joint above and below.</p>
+            <p class="text-xs text-pw-muted mt-1.5 max-w-[280px] leading-relaxed">Add movements from the library, dictate a plan, or load a protocol from the Protocols tab. Then use Round Out Program to fill in the joint above and below.</p>
           </div>
         </div>
 
         <!-- Builder Actions Footer -->
         <div class="pw-action-bar bg-[#F7F9FC] p-4 border-t border-[#E4E8F1] rounded-b-[14px] space-y-2">
-          <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" onclick="openSaveTemplateModal()" class="btn-alpine w-full py-2.5 px-2 text-[13px] transition">Save &amp; Export Program</button>
-            <button type="button" onclick="exportClinicTemplates()" class="btn-alpine w-full py-2.5 px-2 text-[13px] transition">Export Templates JSON</button>
+          <div id="moreActionsRow" class="hidden grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="openSaveTemplateModal()" class="btn-alpine w-full py-2 px-2 text-[12.5px] transition">Save as Template</button>
+            <button type="button" onclick="exportClinicTemplates()" class="btn-alpine w-full py-2 px-2 text-[12.5px] transition">Export Templates JSON</button>
           </div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button onclick="copyEmrSnippet()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-[13px] transition">
+          <div class="grid grid-cols-[1fr_1fr_1fr_auto] gap-1.5">
+            <button onclick="copyEmrSnippet()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-[13px] transition" title="Copies the EMR note. The program auto-saves to its access code.">
               <span id="copyEmrBtnText">Copy EMR Note</span>
             </button>
             <button onclick="triggerPrintHandout()" class="btn-metal w-full flex items-center justify-center py-2.5 px-2 text-[13px] transition">
@@ -574,8 +648,10 @@
             <button onclick="previewPatientView()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-[13px] transition">
               Patient View
             </button>
+            <button type="button" id="moreActionsBtn" onclick="toggleMoreActions()" aria-expanded="false" aria-controls="moreActionsRow" title="Templates" class="btn-alpine flex items-center justify-center py-2.5 px-3 text-[13px] transition">
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg><span class="sr-only">More actions</span>
+            </button>
           </div>
-          <p class="text-[11px] text-center text-pw-muted">Auto-saves to the access code and generates the EMR note.</p>
         </div>
     </section>
 
@@ -767,8 +843,8 @@
             <select id="roundOutFocus" onchange="renderRoundOut()" class="pw-field px-3 py-2 text-[13px] font-semibold min-w-[180px]"></select>
           </label>
           <div class="space-y-1">
-            <span class="panel-label block">Level</span>
-            <div id="roundOutLevel" class="inline-flex rounded-lg border border-[#CFD5E3] p-0.5 bg-[#F5F7FB]" role="group" aria-label="Exercise level"></div>
+            <span class="panel-label block">COMEBACK phase</span>
+            <div id="roundOutLevel" class="flex flex-wrap gap-1" role="group" aria-label="COMEBACK phase"></div>
           </div>
           <p id="roundOutDetected" class="hidden sm:block text-[12.5px] text-pw-muted pb-2"></p>
         </div>
@@ -842,7 +918,9 @@
   <script src="scripts/reasoning-ui.js"></script>
   <script>
     // --- 1. Exercise Catalog State & Loader ---
-    let catalogData = [];
+    let catalogData = [];      // active exercises: library, search, dictation, Round Out
+    let allExerciseData = [];  // every record, including retired ones, for lookups by id
+    let retiredToActive = {};  // retired id -> the exercise that replaced it (December 2026 audit)
 
     let protocolRegistry = [];
     let clinicTemplates = [];
@@ -852,6 +930,31 @@
 
     // --- 2. Reactive State ---
     let currentFilter = 'all';
+    let currentPhaseFilter = 0; // 0 = every phase
+    let phaseOnly = false;      // true: only exercises that start in the chosen phase
+    let currentTypeFilter = ""; // "" = every type
+    const currentFocusFilters = new Set(); // all selected must match
+    let focusFiltersOpen = false;
+    let showBlockedInLibrary = false;
+
+    function toggleBlockedInLibrary() {
+      showBlockedInLibrary = !showBlockedInLibrary;
+      renderCatalog();
+    }
+
+    // An exercise fits every phase from "phase" to "phase_max".
+    function exerciseFitsPhase(item, n) {
+      const lo = Number(item.phase) || 0;
+      const hi = Math.max(lo, Number(item.phase_max) || lo);
+      return lo <= n && n <= hi;
+    }
+
+    function phaseRangeText(item) {
+      const lo = Number(item.phase) || 0;
+      const hi = Math.max(lo, Number(item.phase_max) || lo);
+      if (!lo) return "";
+      return lo === hi ? `Phase ${lo}` : `Phases ${lo} to ${hi}`;
+    }
     let currentSearchTerm = '';
     let currentProgram = [];
     const currentProgramState = { directives: [] };
@@ -971,7 +1074,218 @@
       refreshSafety();
     }
 
+    // One-line summaries on the folded Program setup sections.
+    // --- Flag for review: clinicians note problems while using the app; the clinic director fixes them in batches.
+    // Stored in Supabase (docs/supabase_review_flags.sql). Notes are about exercises, never patients.
+    let reviewFlags = [];        // open flags
+    let reviewFlagsReady = false;
+    let reviewShowDone = false;
+
+    function flagsFor(id) {
+      return id ? reviewFlags.filter(f => f.exercise_id === id && f.status !== "done") : [];
+    }
+
+    function shortDate(iso) {
+      const d = new Date(iso);
+      return isNaN(d) ? "" : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function updateReviewBadge() {
+      const b = document.getElementById("reviewCountBadge");
+      if (!b) return;
+      const n = reviewFlags.filter(f => f.status !== "done").length;
+      b.textContent = String(n);
+      b.classList.toggle("hidden", !n);
+    }
+
+    function loadReviewFlags(includeDone) {
+      if (!window.PWCloud || !PWCloud.enabled()) return Promise.resolve(null);
+      return PWCloud.listFlags(!!includeDone).then(rows => {
+        reviewFlagsReady = true;
+        const open = rows.filter(r => r.status !== "done");
+        reviewFlags = open;
+        updateReviewBadge();
+        if (typeof renderCatalog === "function" && catalogData.length) renderCatalog();
+        return rows;
+      }).catch(err => { console.warn("Review flags unavailable", err); return null; });
+    }
+
+    function openFlagDialog(exerciseId) {
+      const ex = exerciseId ? (catalogData.find(e => e.id === exerciseId) || allExerciseData.find(e => e.id === exerciseId)) : null;
+      let dlg = document.getElementById("flagDialog");
+      if (!dlg) {
+        dlg = document.createElement("div");
+        dlg.id = "flagDialog";
+        dlg.className = "no-print fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/40";
+        dlg.setAttribute("role", "dialog");
+        dlg.setAttribute("aria-modal", "true");
+        dlg.addEventListener("click", e => { if (e.target === dlg) closeFlagDialog(); });
+        document.body.appendChild(dlg);
+      }
+      let reporter = "";
+      try { reporter = localStorage.getItem("PW_REVIEW_NAME") || ""; } catch (e) { /* private mode */ }
+      dlg.innerHTML = `
+        <form onsubmit="submitFlag(event)" class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-xl p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-bold text-pw-ink">Flag for review</h2>
+            <p class="text-[12.5px] text-pw-muted mt-0.5">${ex ? escapeHtml(ex.name) : "General note about the app or library"}</p>
+          </div>
+          <input type="hidden" id="flagExerciseId" value="${ex ? escapeHtml(ex.id) : ""}">
+          <label class="block space-y-1">
+            <span class="panel-label">What needs review?</span>
+            <textarea id="flagNote" rows="4" required minlength="3" maxlength="2000" class="pw-field w-full px-3 py-2 text-[13.5px]" placeholder="e.g. Cue 2 should say to keep the knee behind the toes. Should start in phase 3."></textarea>
+          </label>
+          <label class="block space-y-1">
+            <span class="panel-label">Your name or initials (optional)</span>
+            <input id="flagReporter" maxlength="60" class="pw-field w-full px-3 py-2 text-[13.5px]" value="${escapeHtml(reporter)}">
+          </label>
+          <p class="phi-warning text-[11px]">About the exercise only. No patient names, dates, or details.</p>
+          <p id="flagStatus" class="hidden text-[12.5px]"></p>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeFlagDialog()" class="btn-alpine px-4 py-2 text-[13px]">Cancel</button>
+            <button type="submit" id="flagSubmitBtn" class="btn-add px-4 py-2 text-[13px]">Save flag</button>
+          </div>
+        </form>`;
+      dlg.classList.remove("hidden");
+      setTimeout(() => document.getElementById("flagNote").focus(), 30);
+    }
+
+    function closeFlagDialog() {
+      const dlg = document.getElementById("flagDialog");
+      if (dlg) dlg.classList.add("hidden");
+    }
+
+    function submitFlag(event) {
+      event.preventDefault();
+      const id = document.getElementById("flagExerciseId").value;
+      const ex = id ? (catalogData.find(e => e.id === id) || allExerciseData.find(e => e.id === id)) : null;
+      const scrubbed = HEPSafety.scrubPHI(document.getElementById("flagNote").value.trim());
+      const reporter = document.getElementById("flagReporter").value.trim();
+      const status = document.getElementById("flagStatus");
+      const show = (text, ok) => { status.textContent = text; status.className = "text-[12.5px] " + (ok ? "text-teal-800" : "text-amber-800"); };
+      if (scrubbed.text.trim().length < 3) { show("Type what needs review.", false); return; }
+      try { localStorage.setItem("PW_REVIEW_NAME", reporter); } catch (e) { /* private mode */ }
+      if (!window.PWCloud || !PWCloud.enabled()) { show("The review list needs the online database, which is not available here.", false); return; }
+      const btn = document.getElementById("flagSubmitBtn");
+      btn.disabled = true;
+      PWCloud.addFlag({ exerciseId: id, exerciseName: ex ? ex.name : "", note: scrubbed.text, reporter }).then(() => {
+        show(scrubbed.removed ? `Saved. ${scrubbed.removed} possible patient detail${scrubbed.removed === 1 ? " was" : "s were"} removed first.` : "Saved to the review list.", true);
+        loadReviewFlags(false);
+        setTimeout(closeFlagDialog, scrubbed.removed ? 1800 : 700);
+      }).catch(err => {
+        btn.disabled = false;
+        show(/review_flags|function|404|PGRST/.test(String(err)) ? "The review list is not set up yet. Run docs/supabase_review_flags.sql in Supabase." : "Could not save. Check the connection and try again.", false);
+      });
+    }
+
+    function openReviewList() {
+      let m = document.getElementById("reviewListModal");
+      if (!m) {
+        m = document.createElement("div");
+        m.id = "reviewListModal";
+        m.className = "no-print fixed inset-0 z-50 flex items-start justify-center p-4 sm:pt-16 bg-slate-900/40";
+        m.setAttribute("role", "dialog");
+        m.setAttribute("aria-modal", "true");
+        m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); });
+        document.body.appendChild(m);
+      }
+      m.classList.remove("hidden");
+      m.innerHTML = `<div class="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-xl p-5"><p class="text-sm text-pw-muted">Loading the review list...</p></div>`;
+      if (!window.PWCloud || !PWCloud.enabled()) { renderReviewList(null); return; }
+      PWCloud.listFlags(reviewShowDone).then(rows => {
+        reviewFlags = rows.filter(r => r.status !== "done");
+        reviewFlagsReady = true;
+        updateReviewBadge();
+        renderCatalog();
+        renderReviewList(rows);
+      }).catch(err => renderReviewList(null, err));
+    }
+
+    function renderReviewList(rows, err) {
+      const m = document.getElementById("reviewListModal");
+      if (!m) return;
+      const notReady = err && /review_flags|function|404|PGRST/.test(String(err));
+      const body = !rows
+        ? `<p class="text-[13px] text-amber-800">${notReady ? "The review list is not set up yet. Run docs/supabase_review_flags.sql in the Supabase SQL Editor." : "The review list needs the online database, which could not be reached."}</p>`
+        : !rows.length
+          ? `<p class="text-[13px] text-pw-muted">Nothing flagged${reviewShowDone ? "" : " right now"}. Use "Flag for review" in any exercise's detail view.</p>`
+          : `<ul class="divide-y divide-[#EEF1F6] border border-[#E4E8F1] rounded-xl max-h-[60vh] overflow-y-auto">${rows.map(f => `
+              <li class="p-3 flex items-start gap-3 ${f.status === "done" ? "opacity-60" : ""}">
+                <div class="min-w-0 flex-1">
+                  <p class="text-[13.5px] font-semibold text-pw-ink">${f.exercise_id ? `<button type="button" class="pw-link text-left" onclick="document.getElementById('reviewListModal').classList.add('hidden'); openExerciseDetail('${escapeHtml(f.exercise_id)}')">${escapeHtml(f.exercise_name || f.exercise_id)}</button>` : "General note"}</p>
+                  <p class="text-[13px] text-pw-ink-2 leading-relaxed mt-0.5">${escapeHtml(f.note)}</p>
+                  <p class="text-[11.5px] text-pw-muted mt-1">${escapeHtml(f.reporter || "No name")} · ${escapeHtml(shortDate(f.created_at))}${f.status === "done" ? " · Done " + escapeHtml(shortDate(f.resolved_at)) : ""}</p>
+                </div>
+                <button type="button" class="btn-alpine px-3 py-1.5 text-[12px] shrink-0" onclick="setFlagDone(${Number(f.id)}, ${f.status === "done" ? "false" : "true"})">${f.status === "done" ? "Reopen" : "Mark done"}</button>
+              </li>`).join("")}</ul>`;
+      const open = rows ? rows.filter(f => f.status !== "done").length : 0;
+      m.innerHTML = `
+        <div class="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-pw-ink">Review list</h2>
+              <p class="text-[12.5px] text-pw-muted">${rows ? `${open} open` : ""}</p>
+            </div>
+            <button type="button" onclick="document.getElementById('reviewListModal').classList.add('hidden')" class="pw-icon-btn" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openFlagDialog('')" class="btn-alpine px-3 py-1.5 text-[12px]">Add a general note</button>
+            ${rows && rows.length ? `<button type="button" onclick="downloadReviewCsv()" class="btn-alpine px-3 py-1.5 text-[12px]">Download CSV</button>` : ""}
+            <label class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-pw-ink-2 ml-auto"><input type="checkbox" class="pw-check" ${reviewShowDone ? "checked" : ""} onchange="reviewShowDone = this.checked; openReviewList()"> Show done</label>
+          </div>
+          ${body}
+        </div>`;
+      m._rows = rows || [];
+    }
+
+    function setFlagDone(id, done) {
+      PWCloud.setFlagStatus(id, done ? "done" : "open").then(() => openReviewList()).catch(() => alert("Could not update the flag. Check the connection."));
+    }
+
+    function downloadReviewCsv() {
+      const rows = (document.getElementById("reviewListModal") || {})._rows || [];
+      const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+      const csv = ["id,exercise_id,exercise,note,reporter,status,created,resolved"].concat(rows.map(f =>
+        [f.id, f.exercise_id, f.exercise_name, f.note, f.reporter, f.status, f.created_at, f.resolved_at].map(q).join(","))).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "review-list.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function toggleMoreActions() {
+      const row = document.getElementById("moreActionsRow");
+      const open = row.classList.contains("hidden");
+      row.classList.toggle("hidden", !open);
+      document.getElementById("moreActionsBtn").setAttribute("aria-expanded", String(open));
+    }
+
+    function renderSetupSummaries() {
+      const set = (id, text, empty) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text || "None";
+        el.classList.toggle("is-empty", !!empty);
+      };
+      const dirs = currentProgramState.directives || [];
+      const dirNames = dirs.map(text => {
+        const preset = clinicalDirectivePresets.find(p => directiveString(p) === text);
+        return preset ? preset.label : displayDirective(text);
+      });
+      set("setupDirectivesSummary", dirNames.length ? dirNames.join(", ") : "None", !dirNames.length);
+      const notes = (document.getElementById("patientNotesInput") || {}).value || "";
+      set("setupInstructionsSummary", notes.trim() ? notes.trim().replace(/\s+/g, " ") : "None", !notes.trim());
+      if (typeof programPhase === "function" && window.PWPhases) {
+        const ph = programPhase();
+        const shown = currentProgramState.progressShow !== false;
+        const goals = window.PWProgression ? PWProgression.goalLines((document.getElementById("progressCriteriaInput") || {}).value || "").filter(g => !g.heading).length : 0;
+        set("setupProgressSummary", `Phase ${ph} · ${PWPhases.get(ph).short}` + (shown ? (goals ? ` · ${goals} goal${goals === 1 ? "" : "s"}` : "") : " · hidden from patient"), false);
+      }
+    }
+
     function renderDirectiveChips() {
+      setTimeout(renderSetupSummaries, 0);
       const container = document.getElementById("directiveChipList");
       if (!container) return;
       container.innerHTML = "";
@@ -1066,12 +1380,17 @@
       });
       loadClinicTemplates();
       renderProtocolPresets();
+      renderPhaseFilter();
+      renderTypeFilters();
+      try { if (localStorage.getItem("PW_FILTERS_OPEN") === "1") toggleLibraryFilters(true); } catch (e) { /* private mode */ }
       await loadExercisesData();
+      loadReviewFlags(false);
       await loadProtocolRegistry();
       renderProtocolPresets();
       renderDirectiveChips();
       let safetyTimer = null;
       document.getElementById("patientNotesInput").addEventListener("input", () => {
+        renderSetupSummaries();
         clearTimeout(safetyTimer);
         safetyTimer = setTimeout(() => refreshSafety(), 250);
       });
@@ -1159,6 +1478,8 @@
       elbow_wrist: ["elbow", "wrist", "forearm", "upper extremity"],
       hand: ["hand", "finger", "upper extremity"],
       core: ["core", "trunk", "abdominal", "core/balance"],
+      vestibular: ["vestibular", "dizziness", "vertigo", "bppv", "concussion", "gaze"],
+      "whole body": ["whole body", "full body", "total body"],
       balance: ["balance", "proprioception", "core/balance"]
     };
 
@@ -1185,6 +1506,20 @@
       if (name.includes(query) || category.includes(query)) return true;
       const aliases = (categorySearchTerms[item.category] || []).concat(movementSearchTerms(item));
       if (aliases.some(alias => aliasMatchesQuery(alias, query))) return true;
+      // Other names (including the clinic's exercise list names), tags, and extra body areas.
+      const otherNames = (item.aliases || []).map(a => String(a).toLowerCase());
+      if (otherNames.some(a => a.includes(query))) return true;
+      const tags = (item.tags || []).map(t => String(t).toLowerCase());
+      if (tags.some(t => t === query || (query.length >= 4 && t.includes(query)) || aliasMatchesQuery(t, query))) return true;
+      const regions = (item.regions || []).filter(r => r !== item.category);
+      const regionTerms = regions.flatMap(r => categorySearchTerms[r] || [String(r).replace(/_/g, " ")]);
+      if (regionTerms.some(term => aliasMatchesQuery(term, query))) return true;
+      // Several words: every word has to appear somewhere (name, other names, tags, body areas).
+      const words = query.split(" ").filter(w => w.length > 1);
+      if (words.length > 1) {
+        const hay = [name, category, otherNames.join(" | "), tags.join(" | "), regionTerms.join(" | "), aliases.join(" | ")].join(" | ");
+        if (words.every(w => hay.includes(w))) return true;
+      }
       return !regionSearchTerms.has(query) && cues.includes(query);
     }
 
@@ -1342,7 +1677,11 @@
       try {
         const response = await fetch('./exercises.json', { cache: 'no-store' });
         if (!response.ok) throw new Error("Network response was not ok");
-        catalogData = await response.json();
+        allExerciseData = await response.json();
+        // Retired duplicates stay in the file so old links, saved programs, and templates still open.
+        retiredToActive = {};
+        allExerciseData.forEach(e => { if (e.retired && e.replaced_by) retiredToActive[e.id] = e.replaced_by; });
+        catalogData = allExerciseData.filter(e => !e.retired);
       } catch (err) {
         console.warn("Using bundled fallback catalog.");
         catalogData = [
@@ -1434,7 +1773,8 @@
     function generateCodeString() {
       const chars = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
       let code = "PW-";
-      for (let i = 0; i < 4; i++) {
+      // 6 characters: about 887 million codes, so they cannot be guessed by trying them in order.
+      for (let i = 0; i < 6; i++) {
         code += chars.charAt(Math.floor(Math.random() * chars.length));
       }
       return code;
@@ -1443,6 +1783,84 @@
     function generateFreshCode() {
       currentAccessCode = generateCodeString();
       document.getElementById("headerCodeBadge").textContent = currentAccessCode;
+      setCloudStatus("");
+    }
+
+    // --- 3b. Shared access codes (scripts/cloud-sync.js, Cloudflare KV via /api/hep) ---
+    // Saved online when the clinician prints or opens the patient view (after the safety checks),
+    // so a patient can type the code on any phone. Only the scrubbed share payload is stored.
+    let cloudSaved = { code: "", payload: "" };
+
+    function cloudPayload() {
+      return HEPSafety.encodeCompactProgram(scrubbedShareProgram().program);
+    }
+
+    function setCloudStatus(state) {
+      const el = document.getElementById("cloudStatus");
+      if (!el) return;
+      const map = {
+        saving: ["Saving online", "is-busy", "Saving this program so the code opens on any phone."],
+        saved: ["Saved online", "is-ok", "Patients can type this code on any phone to open the program."],
+        stale: ["Changed: print or view to update", "is-warn", "You changed the program after it was saved online. Print it or open Patient view to update the online copy."],
+        taken: ["Code in use elsewhere", "is-warn", "This code was saved from another computer. Tap Generate New Code, then print or share again."],
+        error: ["Not saved online", "is-warn", "Could not reach the online database. The QR code and link still work. Try again when online."]
+      };
+      const m = map[state];
+      el.classList.toggle("hidden", !m);
+      if (!m) { el.textContent = ""; return; }
+      el.className = "cloud-status " + m[1];
+      el.textContent = m[0];
+      el.title = m[2];
+    }
+
+    function syncProgramOnline() {
+      if (!window.PWCloud || !PWCloud.codesEnabled() || !currentProgram.length) return Promise.resolve("off");
+      const code = currentAccessCode;
+      const payload = cloudPayload();
+      if (cloudSaved.code === code && cloudSaved.payload === payload) { setCloudStatus("saved"); return Promise.resolve("saved"); }
+      setCloudStatus("saving");
+      return PWCloud.save(code, payload).then(result => {
+        if (result === "saved") cloudSaved = { code, payload };
+        if (code === currentAccessCode) setCloudStatus(result === "off" ? "" : result);
+        return result;
+      }).catch(err => {
+        console.warn("Online save failed", err);
+        if (code === currentAccessCode) setCloudStatus("error");
+        return "error";
+      });
+    }
+
+    function markCloudStaleIfChanged() {
+      if (!cloudSaved.code || cloudSaved.code !== currentAccessCode) return;
+      try { if (cloudPayload() !== cloudSaved.payload) setCloudStatus("stale"); else setCloudStatus("saved"); } catch (e) { /* keep status */ }
+    }
+
+    // Builder Open box: a code made on another computer. Rebuild the program from the online copy.
+    function importCloudProgram(code, compact) {
+      const p = HEPSafety.decodeCompactProgram(compact);
+      const presets = clinicalDirectivePresets || [];
+      const directives = (p.directiveIds || []).map(id => presets.find(x => x.id === id)).filter(Boolean).map(x => directiveString(x)).concat(p.customDirectives || []);
+      const byId = new Map((allExerciseData.length ? allExerciseData : catalogData).map(e => [e.id, e]));
+      const exercises = (p.exercises || []).map((item, i) => {
+        const t = byId.get(item.id) || {};
+        return {
+          uniqueInstanceId: "item_" + Date.now() + "_" + i,
+          baseId: t.id ? t.id : "custom",
+          name: t.name || item.name || "Exercise",
+          type: t.type || "strength",
+          side: item.side || "Bilateral",
+          sets: item.sets, reps: item.reps, hold: item.hold, freq: item.freq || "",
+          dosePreset: t.type === "stretch" ? "standard_stretch" : "standard_strength",
+          cues: Array.isArray(item.cues) && item.cues.length ? item.cues : [...(t.cues || [])],
+          photos: [...(t.photos || [])],
+          status: "active", note: ""
+        };
+      });
+      return {
+        code, clinic: p.clinic || "Silverdale", title: p.title || "", notes: p.notes || "", directives,
+        phase: Number(p.phase) || 0, progressEdited: !!p.nextStep, progressText: p.nextStep || "", progressShow: true,
+        lang: "en", safetyContext: { protocolText: "", extraText: "" }, exercises, savedAt: new Date().toISOString(), fromCloud: true
+      };
     }
 
     function saveCurrentProgramLocally() {
@@ -1453,6 +1871,12 @@
         title: document.getElementById("programTitleInput").value,
         notes: document.getElementById("patientNotesInput").value,
         directives: [...currentProgramState.directives],
+        phase: currentProgramState.phase || 0,
+        progressEdited: !!currentProgramState.progressEdited,
+        progressEditedPhase: currentProgramState.progressEditedPhase || 0,
+        protocolFamily: protocolFamily || "",
+        progressShow: currentProgramState.progressShow !== false,
+        progressText: document.getElementById("progressCriteriaInput") ? document.getElementById("progressCriteriaInput").value : "",
         lang: patientLanguage(),
         safetyContext: { ...safetyContext },
         exercises: currentProgram.map(item => {
@@ -1465,45 +1889,9 @@
       try {
         localStorage.setItem("PW_HEP_" + currentAccessCode, JSON.stringify(payload));
       } catch (e) { /* private mode or full storage */ }
-      if (window.HEPSafety && typeof HEPSafety.scrubPHI === "function") {
-        const scrub = value => HEPSafety.scrubPHI(value || "").text;
-        const kvPayload = {
-          ...payload,
-          title: scrub(payload.title),
-          notes: scrub(payload.notes),
-          directives: payload.directives.map(text =>
-            clinicalDirectivePresets.some(preset => directiveString(preset) === text) ? text : scrub(text)
-          ),
-          safetyContext: {
-            protocolText: scrub(payload.safetyContext.protocolText),
-            extraText: scrub(payload.safetyContext.extraText)
-          },
-          exercises: payload.exercises.map(item => {
-            const copy = { ...item };
-            const isCustom = !copy.baseId || copy.baseId === "custom";
-            const catalogEntry = !isCustom && Array.isArray(catalogData) ? catalogData.find(e => e.id === copy.baseId) : null;
-            const catalogCues = catalogEntry && Array.isArray(catalogEntry.cues) ? catalogEntry.cues : [];
-            if (isCustom) {
-              copy.name = scrub(copy.name);
-              if (Array.isArray(copy.cues)) copy.cues = copy.cues.map(scrub);
-            } else if (Array.isArray(copy.cues)) {
-              copy.cues = copy.cues.map(c => catalogCues.includes(c) ? c : scrub(c));
-            }
-            if (copy.note) copy.note = scrub(copy.note);
-            if (Array.isArray(copy.dictationCues)) copy.dictationCues = copy.dictationCues.map(scrub);
-            if (copy.override && copy.override.note) copy.override = { ...copy.override, note: scrub(copy.override.note) };
-            if (copy.matchOptions && copy.matchOptions.dictatedName) {
-              copy.matchOptions = { ...copy.matchOptions, dictatedName: scrub(copy.matchOptions.dictatedName) };
-            }
-            return copy;
-          })
-        };
-        fetch("/api/hep", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code: currentAccessCode, payload: kvPayload })
-        }).catch(() => {});
-      }
+      // Access codes go online only when the clinician prints or opens Patient view, after the
+      // safety check (syncProgramOnline). Autosave stays in this browser.
+      markCloudStaleIfChanged();
     }
 
     async function loadProgramByCode() {
@@ -1521,25 +1909,29 @@
         if (stored) data = JSON.parse(stored);
       } catch (e) { /* private mode or invalid cache */ }
 
-      if (!data) {
+      // Not in this browser: look it up in Cloudflare KV (/api/hep, scripts/cloud-sync.js).
+      let lookupFailed = false;
+      if (!data && window.PWCloud && PWCloud.codesEnabled() && PWCloud.CODE_RE.test(formattedCode)) {
+        input.disabled = true;
         try {
-          const res = await fetch("/api/hep/" + encodeURIComponent(formattedCode));
-          if (res.ok) {
-            const fetched = await res.json();
-            if (fetched && typeof fetched === "object") {
-              data = fetched;
-              try { localStorage.setItem("PW_HEP_" + formattedCode, JSON.stringify(data)); } catch (e) { /* private mode */ }
-            }
-          }
-        } catch (e) { /* offline fallback */ }
+          const found = await PWCloud.load(formattedCode);
+          if (found && found.compact) data = importCloudProgram(formattedCode, found.compact);
+          else if (found && found.program) data = found.program;
+        } catch (e) { lookupFailed = true; }
+        input.disabled = false;
       }
 
       if (!data) {
-        alert(`No program found stored under code: ${formattedCode}`);
+        alert(lookupFailed ? `${formattedCode} is not saved in this browser, and the online lookup could not be reached. Try again when online.` : `No program found for ${formattedCode}, in this browser or online.`);
         return;
       }
 
-      currentAccessCode = data.code || formattedCode;
+      data.code = data.code || formattedCode;
+      applyLoadedProgram(data, input);
+    }
+
+    function applyLoadedProgram(data, input) {
+      currentAccessCode = data.code;
       document.getElementById("headerCodeBadge").textContent = currentAccessCode;
       document.getElementById("clinicSelect").value = data.clinic || "Silverdale";
       document.getElementById("patientLangSelect").value = PWI18N.normCode(data.lang || "en");
@@ -1548,6 +1940,13 @@
       document.getElementById("patientNotesInput").value = data.notes || "";
       hideClinicianProtocolMeta();
       currentProgramState.directives = Array.isArray(data.directives) ? [...data.directives] : [];
+      currentProgramState.phase = Number(data.phase) || 0;
+      currentProgramState.progressEdited = !!data.progressEdited;
+      currentProgramState.progressEditedPhase = Number(data.progressEditedPhase) || 0;
+      protocolFamily = String(data.protocolFamily || "");
+      currentProgramState.progressShow = data.progressShow !== false;
+      document.getElementById("progressShowPatient").checked = currentProgramState.progressShow;
+      if (currentProgramState.progressEdited) document.getElementById("progressCriteriaInput").value = data.progressText || "";
       safetyContext = data.safetyContext && typeof data.safetyContext === "object"
         ? { protocolText: data.safetyContext.protocolText || "", extraText: data.safetyContext.extraText || "" }
         : { protocolText: "", extraText: "" };
@@ -1560,7 +1959,9 @@
       renderDirectiveChips();
       refreshSafety(true);
       input.value = "";
-      alert(`Loaded program: ${data.title || currentAccessCode}`);
+      setCloudStatus("");
+      if (data.fromCloud) saveCurrentProgramLocally();
+      alert(`Loaded program: ${data.title || currentAccessCode}` + (data.fromCloud ? "\n\nOpened from the online copy. Precautions you typed on the other computer are not included; check them before sharing. To change and reshare it from this computer, tap Generate New Code first." : ""));
     }
 
     // --- 4. Catalog Rendering & Filtering ---
@@ -1575,11 +1976,286 @@
       renderCatalog();
     }
 
+    // Exercise type (one at a time) and focus filters (any number, all must match).
+    // Each exercise has one exerciseType; strengthening exercises also have a contraction.
+    // Both are set in exercises.json, so a clinician can change any exercise there.
+    const TYPE_FILTERS = [
+      { key: "prom", label: "Passive ROM", title: "Passive range of motion: the therapist, the other arm, or a device moves the joint", test: e => e.exerciseType === "Passive ROM" },
+      { key: "aarom", label: "Assisted ROM", title: "Active assisted range of motion", test: e => e.exerciseType === "Assisted ROM" },
+      { key: "arom", label: "Active ROM", title: "Active range of motion, no added resistance", test: e => e.exerciseType === "Active ROM" },
+      { key: "stretch", label: "Stretch", title: "Stretches and flexibility", test: e => e.exerciseType === "Stretch" },
+      { key: "resisted", label: "Resistance", title: "Strengthening: body weight, band, or weights", test: e => e.exerciseType === "Resistance" },
+      { key: "balance", label: "Balance", title: "Balance and postural control", test: e => e.exerciseType === "Balance" },
+      { key: "plyo", label: "Plyometric and agility", title: "Hops, jumps, throws, cutting, and sprint work", test: e => e.exerciseType === "Plyometric and agility" },
+      { key: "gait", label: "Gait and cardio", title: "Walking, assistive devices, bike, and treadmill", test: e => e.exerciseType === "Gait and cardio" },
+      { key: "vestibular", label: "Vestibular", title: "Gaze, eye movement, habituation, and repositioning", test: e => e.exerciseType === "Vestibular" },
+      { key: "functional", label: "Functional", title: "Task practice: lifting, carrying, stairs, transfers, dressing, work tasks", test: e => e.exerciseType === "Functional" },
+      { key: "isometric", label: "Isometric", group: "contraction", title: "Strengthening holds with no joint movement", test: e => e.contraction === "isometric" },
+      { key: "concentric", label: "Concentric", group: "contraction", title: "Strengthening where the muscle shortens to lift (standard lift and lower)", test: e => e.contraction === "concentric" },
+      { key: "eccentric", label: "Eccentric", group: "contraction", title: "Eccentric focus: slow lowering, step-downs, landing, and deceleration", test: e => e.contraction === "eccentric" }
+    ];
+    const FOCUS_FILTERS = [
+      { key: "pain", label: "Pain management", test: e => (e.tags || []).includes("pain management") },
+      { key: "noequip", label: "No equipment", test: e => (e.tags || []).includes("no equipment") },
+      { key: "band", label: "Band", test: e => (e.tags || []).some(t => t === "band" || t === "rubber band") },
+      { key: "weights", label: "Weights", test: e => (e.tags || []).some(t => ["weights", "dumbbell", "kettlebell", "ankle weight", "medicine ball", "machine", "sled"].includes(t)) },
+      { key: "nwb", label: "Non-weight-bearing", test: e => !e.weightBearing },
+      { key: "wb", label: "Weight-bearing", test: e => !!e.weightBearing },
+      { key: "openchain", label: "Open chain", test: e => e.chain === "open" },
+      { key: "closedchain", label: "Closed chain", test: e => e.chain === "closed" },
+      { key: "impact", label: "Impact", test: e => !!e.impact },
+      { key: "review", label: "Needs review", test: e => flagsFor(e.id).length > 0 }
+    ];
+
+    // "Resistance · Eccentric", "Active ROM", "Plyometric and agility · Eccentric"
+    function exerciseTypeLabel(ex) {
+      const t = ex.exerciseType || "";
+      const c = ex.contraction ? ex.contraction.charAt(0).toUpperCase() + ex.contraction.slice(1) : "";
+      return c ? `${t === "Plyometric and agility" ? "Plyometric" : t} · ${c}` : t;
+    }
+
+    // --- Library tabs (Exercises / Protocols) and the folding filter panel ---
+    let libraryTab = "exercises";
+
+    function setLibraryTab(tab) {
+      libraryTab = tab === "protocols" ? "protocols" : "exercises";
+      const ex = libraryTab === "exercises";
+      document.getElementById("exercisesPane").classList.toggle("hidden", !ex);
+      document.getElementById("protocolsPane").classList.toggle("hidden", ex);
+      [["libTabExercises", ex], ["libTabProtocols", !ex]].forEach(([id, on]) => {
+        const b = document.getElementById(id);
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      if (ex) renderCatalog(); else renderProtocolsPane();
+    }
+
+    function toggleLibraryFilters(force) {
+      const panel = document.getElementById("libraryFiltersPanel");
+      const open = typeof force === "boolean" ? force : panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      const btn = document.getElementById("filtersToggle");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.classList.toggle("is-open", open);
+      try { localStorage.setItem("PW_FILTERS_OPEN", open ? "1" : "0"); } catch (e) { /* private mode */ }
+    }
+
+    function clearRegionFilter() {
+      currentFilter = "all";
+      document.querySelectorAll(".filter-pill").forEach(btn => btn.classList.toggle("active", btn.getAttribute("onclick") === "setFilter('all')"));
+      renderCatalog();
+    }
+
+    // Removable chips for each active filter, so they stay visible with the panel folded.
+    function renderActiveFilterChips() {
+      const wrap = document.getElementById("activeFilterChips");
+      if (!wrap) return;
+      const chips = [];
+      if (currentTypeFilter) {
+        const t = TYPE_FILTERS.find(f => f.key === currentTypeFilter);
+        chips.push([t ? t.label : currentTypeFilter, `setTypeFilter('${currentTypeFilter}')`]);
+      }
+      currentFocusFilters.forEach(key => {
+        const f = FOCUS_FILTERS.find(x => x.key === key);
+        chips.push([f ? f.label : key, `toggleFocusFilter('${key}')`]);
+      });
+      wrap.innerHTML = chips.map(([label, fn]) => `<button type="button" class="active-filter-chip" onclick="${fn}" title="Remove this filter">${escapeHtml(label)}<span aria-hidden="true">×</span><span class="sr-only"> (remove)</span></button>`).join("")
+        + (chips.length > 1 || (chips.length && (currentFilter !== "all" || currentPhaseFilter)) ? `<button type="button" class="pw-link text-[12px]" onclick="clearAllLibraryFilters()">Clear all</button>` : "");
+      const count = document.getElementById("filtersCount");
+      count.textContent = String(chips.length);
+      count.classList.toggle("hidden", !chips.length);
+    }
+
+    function clearAllLibraryFilters() {
+      currentFilter = "all";
+      currentPhaseFilter = 0;
+      currentTypeFilter = "";
+      currentFocusFilters.clear();
+      document.querySelectorAll(".filter-pill").forEach(btn => btn.classList.toggle("active", btn.getAttribute("onclick") === "setFilter('all')"));
+      renderPhaseFilter();
+      renderTypeFilters();
+      renderCatalog();
+    }
+
+    // Protocols tab: grouped by body part, then by protocol, with each phase's COMEBACK color.
+    const BODY_PARTS = ["Knee", "Shoulder", "Hip", "Foot and ankle", "Back and pelvis", "Neck", "Other"];
+    let protocolBodyFilter = "";
+
+    function protocolBodyPart(entry) {
+      const text = [entry.protocol_title, entry.region, entry.category].join(" ");
+      if (/cervical|neck|upper quadrant/i.test(text)) return "Neck";
+      if (/spine|lumbar|back|SI joint|pelvi/i.test(text)) return "Back and pelvis";
+      if (/foot|ankle|achilles/i.test(text)) return "Foot and ankle";
+      if (/shoulder|rotator|labrum|scap/i.test(text)) return "Shoulder";
+      if (/\bhip\b/i.test(text)) return "Hip";
+      if (/knee|ACL|menisc|MPFL|patell|tibial|TKA/i.test(text)) return "Knee";
+      return "Other";
+    }
+
+    function setProtocolBodyFilter(part) {
+      protocolBodyFilter = protocolBodyFilter === part ? "" : part;
+      renderProtocolsPane();
+    }
+
+    function renderProtocolsPane() {
+      const pane = document.getElementById("protocolsPane");
+      if (!pane) return;
+      // body part -> family -> phases
+      const parts = new Map();
+      const add = (entry, key, source, label) => {
+        const part = protocolBodyPart(entry);
+        const family = protocolFamilyOf(entry.protocol_title || entry.title || "Protocol");
+        if (!parts.has(part)) parts.set(part, new Map());
+        const fams = parts.get(part);
+        if (!fams.has(family)) fams.set(family, { source, items: [] });
+        fams.get(family).items.push({ key, entry, label });
+      };
+      protocolRegistry.forEach(entry => add(entry, "registry:" + entry.id,
+        entry.type === "surgeon" ? String(entry.source || "Surgeon") : "Clinic standard",
+        entry.type === "surgeon" ? phaseOptionLabel(entry) : protocolOptionLabel(entry)));
+      clinicTemplates.forEach(entry => add(entry, "template:" + entry.id, "Your template", protocolOptionLabel(entry)));
+      const order = BODY_PARTS.filter(p => parts.has(p));
+      const familyCount = part => parts.get(part).size;
+      document.getElementById("catalogCount").textContent = `${order.reduce((n, p) => n + familyCount(p), 0)} protocols`;
+      const chip = (label, active, fn, count) => `<button type="button" onclick="${fn}" aria-pressed="${active}" class="quick-chip shrink-0${active ? " active" : ""}">${escapeHtml(label)}${count != null ? ` <span class="opacity-70">${count}</span>` : ""}</button>`;
+      const shown = protocolBodyFilter && parts.has(protocolBodyFilter) ? [protocolBodyFilter] : order;
+      const phaseRow = it => {
+        const lvl = window.PWSuggest ? PWSuggest.detectLevel(it.entry.protocol_title || "") : 0;
+        const n = (it.entry.exercise_ids || []).length;
+        return `<div class="proto-row">
+          ${lvl && window.PWPhases ? PWPhases.badge(lvl) : ""}
+          <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-pw-ink">${escapeHtml(it.label)}</span>${n ? `<span class="block text-[11.5px] text-pw-muted">${n} exercise${n === 1 ? "" : "s"}</span>` : ""}</span>
+          <button type="button" class="btn-add px-3 py-1.5 text-[12px] shrink-0" onclick="loadProtocolFromPane('${it.key}', this)">Load</button>
+        </div>`;
+      };
+      pane.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5 pb-1" role="group" aria-label="Body part">
+          <span class="pw-eyebrow shrink-0 mr-0.5">Body part</span>
+          ${chip("All", !protocolBodyFilter, "setProtocolBodyFilter('')")}
+          ${order.map(p => chip(p, protocolBodyFilter === p, `setProtocolBodyFilter('${p}')`, familyCount(p))).join("")}
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+          <p class="text-[12.5px] text-pw-muted">Load a protocol to fill the program with its exercises, precautions, and patient goals.</p>
+          <button type="button" onclick="openProtocolIngestModal()" class="btn-alpine px-3 py-1.5 text-[12px]">Ingest MD Protocol</button>
+        </div>` + shown.map(part => {
+        const fams = [...parts.get(part).entries()].sort((a, b) => (a[1].source === "Clinic standard") - (b[1].source === "Clinic standard") || a[0].localeCompare(b[0]));
+        return `<section class="space-y-2 pt-1">
+          <h3 class="proto-part">${escapeHtml(part)}</h3>
+          ${fams.map(([family, f]) => `<details class="proto-group"${protocolBodyFilter && fams.length <= 2 ? " open" : ""}>
+            <summary><span class="min-w-0"><span class="font-semibold text-pw-ink">${escapeHtml(family)}</span> <span class="proto-source">${escapeHtml(f.source)}</span></span><span class="text-[12px] text-pw-muted shrink-0">${f.items.length} ${f.items.length === 1 ? "phase" : "phases"}</span></summary>
+            <div class="proto-rows">${f.items.map(phaseRow).join("")}</div>
+          </details>`).join("")}
+        </section>`;
+      }).join("");
+    }
+
+    function loadProtocolFromPane(key, btn) {
+      const select = document.getElementById("protocolPresetSelect");
+      select.value = key;
+      if (select.value !== key) {
+        // Not in the menu (should not happen); load directly.
+        const id = key.split(":")[1];
+        const entry = key.startsWith("template:") ? clinicTemplates.find(e => e.id === id) : protocolRegistry.find(e => e.id === id);
+        if (entry) applyRegistryPreset(entry);
+      } else {
+        applyProtocolPreset();
+      }
+      if (btn) { btn.textContent = "Loaded"; setTimeout(() => { btn.textContent = "Load"; }, 1600); }
+    }
+
+    function exerciseMatchesTypeFilters(e) {
+      if (currentTypeFilter) {
+        const t = TYPE_FILTERS.find(f => f.key === currentTypeFilter);
+        if (t && !t.test(e)) return false;
+      }
+      for (const key of currentFocusFilters) {
+        const f = FOCUS_FILTERS.find(x => x.key === key);
+        if (f && !f.test(e)) return false;
+      }
+      return true;
+    }
+
+    function renderTypeFilters() {
+      const wrap = document.getElementById("typeFilterContainer");
+      if (!wrap) return;
+      const chip = (f, active, onclick) => `<button type="button" onclick="${onclick}" aria-pressed="${active}" title="${escapeHtml(f.title || f.label)}" class="quick-chip shrink-0${active ? " active" : ""}">${escapeHtml(f.label)}</button>`;
+      const n = currentFocusFilters.size;
+      wrap.innerHTML = `<span class="pw-eyebrow shrink-0 mr-0.5">Type</span>`
+        + chip({ label: "All types", title: "Show every type" }, !currentTypeFilter, "setTypeFilter('')")
+        + TYPE_FILTERS.map((f, i) => (f.group && !(TYPE_FILTERS[i - 1] || {}).group ? `<span class="pw-eyebrow shrink-0 ml-1 mr-0.5" title="Contraction type for strengthening exercises">Contraction</span>` : "")
+          + chip(f, currentTypeFilter === f.key, `setTypeFilter('${f.key}')`)).join("");
+      const focus = document.getElementById("focusFilterContainer");
+      focus.innerHTML = `<span class="pw-eyebrow shrink-0 mr-0.5">More</span>` + FOCUS_FILTERS.map(f => chip(f, currentFocusFilters.has(f.key), `toggleFocusFilter('${f.key}')`)).join("")
+        + (n ? `<button type="button" class="pw-link text-[12px] ml-1" onclick="clearFocusFilters()">Clear</button>` : "");
+    }
+
+    function setTypeFilter(key) {
+      currentTypeFilter = currentTypeFilter === key ? "" : key;
+      renderTypeFilters();
+      renderCatalog();
+    }
+
+    function toggleFocusFilters() {
+      focusFiltersOpen = !focusFiltersOpen;
+      renderTypeFilters();
+    }
+
+    function toggleFocusFilter(key) {
+      if (currentFocusFilters.has(key)) currentFocusFilters.delete(key);
+      else {
+        // Opposites cannot both be on.
+        const pairs = { nwb: "wb", wb: "nwb", openchain: "closedchain", closedchain: "openchain" };
+        if (pairs[key]) currentFocusFilters.delete(pairs[key]);
+        currentFocusFilters.add(key);
+      }
+      renderTypeFilters();
+      renderCatalog();
+    }
+
+    function clearFocusFilters() {
+      currentFocusFilters.clear();
+      renderTypeFilters();
+      renderCatalog();
+    }
+
+    // COMEBACK phase chips: All, then 1-7 in their phase colors.
+    function renderPhaseFilter() {
+      const wrap = document.getElementById("phaseFilterContainer");
+      if (!wrap || !window.PWPhases) return;
+      const chips = [`<button type="button" onclick="setPhaseFilter(0)" aria-pressed="${currentPhaseFilter === 0}" class="phase-filter phase-filter-all${currentPhaseFilter === 0 ? " active" : ""}">All phases</button>`]
+        .concat(PWPhases.PHASES.map(p => `<button type="button" onclick="setPhaseFilter(${p.n})" aria-pressed="${currentPhaseFilter === p.n}" title="${escapeHtml(PWPhases.title(p.n))}" style="--ph:${p.color}" class="phase-filter${currentPhaseFilter === p.n ? " active" : ""}"><span class="pw-phase-num" style="--ph:${p.color}">${p.n}</span>${escapeHtml(p.short)}</button>`));
+      wrap.innerHTML = `<span class="pw-eyebrow mr-1">Phase</span>` + chips.join("")
+        + (currentPhaseFilter ? `<label class="inline-flex items-center gap-1.5 ml-1 text-[12px] font-semibold text-pw-ink-2"><input type="checkbox" class="pw-check" ${phaseOnly ? "checked" : ""} onchange="setPhaseOnly(this.checked)"> Only this phase</label>` : "");
+    }
+
+    function setPhaseOnly(on) {
+      phaseOnly = !!on;
+      renderPhaseFilter();
+      renderCatalog();
+    }
+
+    function setPhaseFilter(n) {
+      currentPhaseFilter = Number(n) || 0;
+      renderPhaseFilter();
+      renderCatalog();
+    }
+
+    function catalogPhase(item) {
+      const id = item && (item.baseId || item.id);
+      const ex = id && typeof catalogData !== "undefined" ? catalogData.find(e => e.id === id) : null;
+      return Number((ex && ex.phase) || (item && item.phase)) || 0;
+    }
+
     function clearCatalogSearch() {
       const input = document.getElementById("searchInput");
       input.value = "";
       currentSearchTerm = "";
       currentFilter = "all";
+      currentPhaseFilter = 0;
+      currentTypeFilter = "";
+      currentFocusFilters.clear();
+      renderPhaseFilter();
+      renderTypeFilters();
       document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.toggle('active', btn.getAttribute('onclick') === "setFilter('all')"));
       renderCatalog();
       input.focus();
@@ -1587,6 +2263,7 @@
 
     function filterCatalog() {
       currentSearchTerm = document.getElementById("searchInput").value.toLowerCase();
+      document.querySelectorAll("#quickSearchChips .quick-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.quick.toLowerCase() === currentSearchTerm.trim()));
       renderCatalog();
     }
 
@@ -1756,8 +2433,13 @@
       return false;
     }
 
+    // The protocol safety banner was removed at the clinician's request. Blocking still works:
+    // blocked exercises are hidden from the library while browsing, marked Blocked when searched,
+    // and refused without an override note.
     function renderSafetyPanel() {
       const panel = document.getElementById("safetyPanel");
+      if (panel) { panel.classList.add("hidden"); panel.innerHTML = ""; }
+      return;
       if (!panel) return;
       const analysis = safetyState.analysis;
       const rules = safetyState.rules || [];
@@ -1809,9 +2491,12 @@
         notes: scrub(document.getElementById("patientNotesInput").value),
         directiveIds: presetIds,
         customDirectives,
+        phase: progressForPatient().phase || "",
+        nextStep: scrub(progressForPatient().nextStep),
         exercises: currentProgram.map(item => ({
           id: item.baseId && item.baseId !== "custom" ? item.baseId : "custom",
           name: item.baseId && item.baseId !== "custom" ? "" : scrub(item.name),
+          cues: cuesEdited(item) || item.baseId === "custom" ? (item.cues || []).map(c => scrub(c)) : null,
           side: item.side,
           sets: item.sets,
           reps: item.reps,
@@ -1826,6 +2511,9 @@
     function shareFragmentForQr(program) {
       const attempts = [
         {},
+        { includeCues: false },
+        { includeCues: false, includeProgress: false },
+        { includeCues: false, includeProgress: false, includeNotes: false },
         { includeNotes: false },
         { includeNotes: false, includeCustomDirectives: false },
         { includeNotes: false, includeCustomDirectives: false, includeTitle: false }
@@ -1838,24 +2526,51 @@
     }
 
     function renderCatalog() {
+      renderActiveFilterChips();
       const container = document.getElementById("catalogList");
       container.innerHTML = "";
       container.removeAttribute("aria-busy");
 
+      let hiddenBlocked = 0;
       const filtered = catalogData.filter(item => {
-        const matchesCategory = (currentFilter === 'all') || 
+        // An exercise is filed at its earliest phase and stays available after that:
+        // a phase shows that phase and everything easier, or only that phase when the box is ticked.
+        if (currentPhaseFilter && (phaseOnly ? Number(item.phase) !== currentPhaseFilter : !(Number(item.phase) <= currentPhaseFilter))) return false;
+        if (!exerciseMatchesTypeFilters(item)) return false;
+        const matchesCategory = (currentFilter === 'all') ||
                                 (currentFilter === 'starter' && item.starter) ||
-                                (item.category === currentFilter);
+                                (item.category === currentFilter) ||
+                                (Array.isArray(item.regions) && item.regions.includes(currentFilter));
         const matchesSearch = exerciseMatchesQuery(item, currentSearchTerm);
-        return matchesCategory && matchesSearch;
+        if (!(matchesCategory && matchesSearch)) return false;
+        // While browsing, exercises the precautions block are hidden. A search by name still shows them, marked Blocked.
+        if (!currentSearchTerm && !showBlockedInLibrary && evaluateSafety(item, "Bilateral").status === "block") { hiddenBlocked++; return false; }
+        return true;
       });
 
-      const countLabel = document.getElementById("catalogCount");
+      let startHere = 0;
+      if (currentPhaseFilter) {
+        filtered.sort((a, b) => {
+          const da = a.phase === currentPhaseFilter ? 0 : 1, db = b.phase === currentPhaseFilter ? 0 : 1;
+          return da - db || (b.phase || 0) - (a.phase || 0);
+        });
+        startHere = filtered.filter(e => e.phase === currentPhaseFilter).length;
+      }
+      const countLabel = libraryTab === "exercises" ? document.getElementById("catalogCount") : null;
       if (countLabel) {
-        const scoped = currentSearchTerm || currentFilter !== "all";
-        countLabel.textContent = scoped
-          ? `${filtered.length} of ${catalogData.length} exercises`
-          : `${catalogData.length} exercises`;
+        const scoped = currentSearchTerm || currentFilter !== "all" || currentPhaseFilter || currentTypeFilter || currentFocusFilters.size;
+        countLabel.textContent = currentPhaseFilter
+          ? (phaseOnly ? `${filtered.length} start in phase ${currentPhaseFilter}` : `${filtered.length} at phase ${currentPhaseFilter} or easier · ${startHere} start there`)
+          : scoped
+            ? `${filtered.length} of ${catalogData.length} exercises`
+            : `${catalogData.length - hiddenBlocked} exercises`;
+        const hiddenNote = document.getElementById("hiddenBlockedNote");
+        if (hiddenNote) {
+          hiddenNote.classList.toggle("hidden", !hiddenBlocked && !showBlockedInLibrary);
+          hiddenNote.innerHTML = showBlockedInLibrary
+            ? `Showing exercises your precautions block. <button type="button" class="pw-link" onclick="toggleBlockedInLibrary()">Hide them</button>`
+            : `${hiddenBlocked} hidden by your precautions. <button type="button" class="pw-link" onclick="toggleBlockedInLibrary()">Show</button>`;
+        }
       }
 
       if (filtered.length === 0) {
@@ -1891,43 +2606,339 @@
           : safety.status === "warn"
             ? `<p class="text-[11px] text-amber-800 mt-1">${escapeHtml(reasonText(warnReasons[0]))}</p>`
             : "";
-        const typeBadge = ex.type === "stretch"
-          ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STRETCH</span>`
-          : ex.type === "strength"
-            ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STRENGTH</span>`
-            : "";
+        // One plain type label per card (the old card showed both "STRENGTH" and "RESISTED").
+        const typeLabel = exerciseTypeLabel(ex);
+        const typeBadge = typeLabel ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">${escapeHtml(typeLabel.toUpperCase())}</span>` : "";
         const thumbs = exerciseFigureTags(ex, "w-[96px] h-[72px] sm:w-[128px] sm:h-[96px] flex-shrink-0");
         const card = document.createElement("div");
-        card.className = "bg-white p-3 sm:p-3.5 flex items-center justify-between gap-3 transition" + (safety.status === "block" ? " border-l-4 safety-block" : safety.status === "warn" ? " border-l-4 safety-warn" : "");
+        card.className = "pw-lib-card bg-white p-3 sm:p-3.5 flex items-center justify-between gap-3 transition cursor-pointer hover:bg-[#F7F9FC]" + (safety.status === "block" ? " border-l-4 safety-block" : safety.status === "warn" ? " border-l-4 safety-warn" : "");
+        card.dataset.exId = ex.id;
+        card.title = "Click to view this exercise";
         card.innerHTML = `
           <div class="flex items-center gap-4 min-w-0 flex-1">
-            <div class="pw-thumbs flex gap-1 flex-shrink-0">${thumbs}</div>
+            <button type="button" class="pw-thumbs flex gap-1 flex-shrink-0 rounded-md focus:outline-none focus:ring-4 focus:ring-blue-700/15" onclick="openExerciseDetail('${ex.id}')" aria-label="View ${escapeHtml(ex.name)}">${thumbs}</button>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
-                <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug">${escapeHtml(ex.name)}</h3>
+                ${window.PWPhases ? PWPhases.badge(ex.phase) : ""}
+                <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug"><button type="button" class="text-left hover:text-blue-700 hover:underline underline-offset-2" onclick="openExerciseDetail('${ex.id}')" title="View this exercise">${escapeHtml(ex.name)}</button></h3>
                 ${typeBadge}
+                ${ex.precautions ? `<span class="pw-tag pw-tag-warn text-[10px]" title="${escapeHtml(ex.precautions)}">Check precautions</span>` : ""}
+                ${flagsFor(ex.id).length ? `<span class="pw-tag pw-tag-review text-[10px]" title="${escapeHtml(flagsFor(ex.id).map(f => f.note).join(" | "))}">Needs review</span>` : ""}
                 ${ex.starter ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STARTER</span>` : ''}
-                <span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">${escapeHtml(ex.movementType || "")}</span>
                 ${safetyBadge}
               </div>
               <div class="dose-chips">
+                ${ex.phase ? `<span>${escapeHtml(phaseRangeText(ex))}</span>` : ""}
                 <span>Sets: ${dosing.sets}</span>
                 <span>Reps: ${dosing.reps}</span>
-                <span>Hold: ${dosing.hold}s</span>
+                ${String(dosing.hold) === "0" || dosing.hold === 0 ? "" : `<span>Hold: ${escapeHtml(formatHold(dosing.hold))}</span>`}
               </div>
               ${safetyLine}
             </div>
           </div>
-          <button onclick="requestAddToProgram('${ex.id}')" class="${safety.status === "block" ? "px-3.5 py-2 text-[13px] font-semibold rounded-lg border border-red-700 text-red-800 bg-white hover:bg-red-50" : "btn-add px-4 py-2 text-[13px]"} shrink-0 transition">
-            ${safety.status === "block" ? "Override…" : "Add"}
-          </button>
+          <div class="flex flex-col sm:flex-row items-stretch gap-1.5 shrink-0">
+            <button type="button" onclick="openExerciseDetail('${ex.id}')" class="btn-alpine px-3 py-2 text-[13px] transition">View</button>
+            <button type="button" data-add-btn onclick="requestAddToProgram('${ex.id}')" class="${safety.status === "block" ? "px-3.5 py-2 text-[13px] font-semibold rounded-lg border border-red-700 text-red-800 bg-white hover:bg-red-50" : "btn-add px-4 py-2 text-[13px]"} transition">
+              ${safety.status === "block" ? "Override…" : "Add"}
+            </button>
+          </div>
         `;
+        card.addEventListener("click", event => {
+          if (event.target.closest("button, a, input, select, textarea")) return;
+          openExerciseDetail(ex.id);
+        });
         container.appendChild(card);
       });
+      updateLibraryAddedState();
+    }
+
+    // Marks library cards whose exercise is already in the program.
+    function updateLibraryAddedState() {
+      const inProgram = new Set(currentProgram.map(item => item.baseId));
+      document.querySelectorAll("#catalogList .pw-lib-card").forEach(card => {
+        const added = inProgram.has(card.dataset.exId);
+        card.classList.toggle("is-added", added);
+        const btn = card.querySelector("[data-add-btn]");
+        if (btn && !btn.textContent.includes("Override")) btn.textContent = added ? "Add again" : "Add";
+        let tag = card.querySelector(".pw-added-tag");
+        if (added && !tag) {
+          tag = document.createElement("span");
+          tag.className = "pw-added-tag pw-tag pw-tag-info";
+          tag.style.margin = "0";
+          tag.textContent = "In program";
+          const row = card.querySelector("h3");
+          if (row && row.parentElement) row.parentElement.appendChild(tag);
+        } else if (!added && tag) tag.remove();
+      });
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById("searchInput");
+      input.value = input.value.trim().toLowerCase() === term.toLowerCase() ? "" : term;
+      filterCatalog();
+    }
+
+    // --- 4c. Exercise detail view ---
+    function openExerciseDetail(exerciseId) {
+      const ex = catalogData.find(e => e.id === exerciseId) || allExerciseData.find(e => e.id === exerciseId);
+      if (!ex) return;
+      let modal = document.getElementById("exerciseDetailModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "exerciseDetailModal";
+        modal.className = "no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.addEventListener("click", event => { if (event.target === modal) closeExerciseDetail(); });
+        document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.classList.contains("hidden")) closeExerciseDetail(); });
+        document.body.appendChild(modal);
+      }
+      const dosing = dosingFromExercise(ex);
+      const safety = evaluateSafety(ex, "Bilateral");
+      const reasons = uniqueReasons(safety, safety.status === "block" ? "block" : "warn");
+      const areas = (ex.regions || [ex.category]).map(r => regionLabel(r)).map(r => r.replace(/^./, c => c.toUpperCase()));
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+          <div class="flex items-start justify-between gap-3 px-5 pt-5">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">${window.PWPhases ? PWPhases.badge(ex.phase) : ""}<span class="text-[12px] text-pw-muted font-medium">${escapeHtml(phaseRangeText(ex))}</span></div>
+              <h2 class="text-lg font-semibold text-pw-ink leading-snug">${escapeHtml(ex.name)}</h2>
+              <p class="text-[12.5px] text-pw-muted">${escapeHtml(areas.join(", "))} · ${escapeHtml(exerciseTypeLabel(ex) || ex.movementType || "")}</p>
+            </div>
+            <button type="button" onclick="closeExerciseDetail()" class="pw-icon-btn -mr-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+          </div>
+          <div class="px-5 pt-4 grid ${ownedDrawingFrames(ex).length > 1 ? "grid-cols-2" : "grid-cols-1"} gap-2">${exerciseFigureTags(ex, "w-full max-h-[320px] rounded-lg border border-[#E4E8F1]", 4 / 3)}</div>
+          <div class="px-5 py-4 space-y-3">
+            ${safety.status !== "ok" ? `<p class="text-[12.5px] ${safety.status === "block" ? "text-red-800 font-semibold" : "text-amber-800"}">${safety.status === "block" ? "Blocked" : "Caution"}: ${escapeHtml(reasons.map(reasonText).join(" "))}</p>` : ""}
+            ${flagsFor(ex.id).length ? `<div class="rounded-lg border border-violet-200 bg-violet-50 px-3 py-2"><p class="panel-label mb-0.5" style="color:#5B21B6">Needs review</p>${flagsFor(ex.id).map(f => `<p class="text-[12.5px] text-violet-900 leading-relaxed">${escapeHtml(f.note)} <span class="text-violet-700/80">(${escapeHtml(f.reporter || "No name")}, ${escapeHtml(shortDate(f.created_at))})</span></p>`).join("")}</div>` : ""}
+            ${ex.precautions ? `<div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2"><p class="panel-label mb-0.5" style="color:#92400E">Precautions (clinician only, not on the handout)</p><p class="text-[12.5px] text-amber-900 leading-relaxed">${escapeHtml(ex.precautions)}</p></div>` : ""}
+            <div>
+              <p class="panel-label mb-1">Instructions</p>
+              <ul class="list-disc pl-5 space-y-1 text-[13.5px] text-pw-ink leading-relaxed">${(ex.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+            </div>
+            <p class="text-[12.5px] text-pw-ink-2"><span class="panel-label">Default dose</span> ${escapeHtml(formatSetsReps(dosing.sets, dosing.reps))}${String(dosing.hold) === "0" ? "" : ` · Hold ${escapeHtml(formatHold(dosing.hold))}`} · ${escapeHtml(dosing.freq)}</p>
+            ${(ex.tags || []).length ? `<div><p class="panel-label mb-1">Tags</p><div class="flex flex-wrap gap-1">${ex.tags.map(t => `<button type="button" class="frost-chip text-[11px] px-2 py-0.5 hover:text-blue-700" onclick="searchByTag(${escapeHtml(JSON.stringify(t))})">${escapeHtml(t)}</button>`).join("")}</div></div>` : ""}
+            ${(ex.aliases || []).length ? `<p class="text-[12px] text-pw-muted">Also called: ${escapeHtml(ex.aliases.join(", "))}</p>` : ""}
+          </div>
+          <div class="px-5 pb-5 flex justify-end gap-2">
+            <button type="button" onclick="openFlagDialog('${ex.id}')" class="btn-alpine px-4 py-2 text-[13px] mr-auto" title="Note something about this exercise for the clinic director to fix later">Flag for review</button>
+            <button type="button" onclick="closeExerciseDetail()" class="btn-alpine px-4 py-2 text-[13px]">Close</button>
+            ${safety.status === "block" ? "" : `<button type="button" onclick="addAndEditFromDetail('${ex.id}')" class="btn-alpine px-4 py-2 text-[13px]">Add and edit instructions</button>`}
+            <button type="button" onclick="closeExerciseDetail(); requestAddToProgram('${ex.id}')" class="btn-add px-4 py-2 text-[13px]">${safety.status === "block" ? "Override…" : "Add to program"}</button>
+          </div>
+        </div>`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function addAndEditFromDetail(exerciseId) {
+      closeExerciseDetail();
+      const before = currentProgram.length;
+      requestAddToProgram(exerciseId);
+      if (currentProgram.length > before) startEditCues(currentProgram[currentProgram.length - 1].uniqueInstanceId);
+    }
+
+    function closeExerciseDetail() {
+      const modal = document.getElementById("exerciseDetailModal");
+      if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
+    }
+
+    function searchByTag(tag) {
+      closeExerciseDetail();
+      const input = document.getElementById("searchInput");
+      input.value = tag;
+      filterCatalog();
+      input.focus();
+    }
+
+    // --- 4d. Instructions edited for one patient ---
+    function libraryCues(item) {
+      const ex = catalogData.find(e => e.id === item.baseId);
+      return ex ? [...(ex.cues || [])] : [...(item.cues || [])];
+    }
+
+    function cuesEdited(item) {
+      if (item.baseId === "custom") return false;
+      const base = libraryCues(item);
+      const mine = item.cues || [];
+      return base.length !== mine.length || base.some((c, i) => c !== mine[i]);
+    }
+
+    // Instructions are always visible on the program card. Edit opens a text box for this patient only.
+    const cueEditing = new Set();
+
+    function renderInstructionEditor(item) {
+      const edited = cuesEdited(item);
+      const id = item.uniqueInstanceId;
+      if (cueEditing.has(id)) {
+        return `
+          <div class="mt-3 rounded-lg border border-blue-200 bg-[#F7F9FF] px-3 py-2.5 space-y-2" data-cue-editor="${id}">
+            <p class="panel-label">Edit instructions for this patient</p>
+            <textarea id="cueEdit_${id}" rows="${Math.max(4, (item.cues || []).length + 1)}" aria-label="Instructions for ${escapeHtml(item.name)}, one per line"
+                      class="pw-field w-full px-2.5 py-2 text-[13px] leading-relaxed">${escapeHtml((item.cues || []).join("\n"))}</textarea>
+            <p class="text-[11.5px] text-pw-muted">One instruction per line. These changes apply to this program only; the library stays the same. No names or other identifiers.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="btn-metal px-3.5 py-1.5 text-[12.5px]" onclick="saveItemCues('${id}')">Save instructions</button>
+              <button type="button" class="btn-alpine px-3.5 py-1.5 text-[12.5px]" onclick="cancelEditCues('${id}')">Cancel</button>
+              ${item.baseId !== "custom" ? `<button type="button" class="pw-link text-[12.5px] ml-auto" onclick="resetItemCues('${id}')">Reset to library wording</button>` : ""}
+            </div>
+          </div>`;
+      }
+      return `
+          <div class="mt-3 rounded-lg border border-[#EEF1F6] bg-[#F9FAFC] px-3 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="panel-label flex items-center gap-1.5">Instructions${edited ? `<span class="pw-tag pw-tag-info" style="margin:0">Edited for this patient</span>` : ""}</p>
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#CFD5E3] bg-white text-[12px] font-semibold text-blue-700 hover:border-blue-700" onclick="startEditCues('${id}')" aria-label="Edit instructions for ${escapeHtml(item.name)}"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5Z"/></svg> Edit</button>
+            </div>
+            <ol class="mt-1.5 list-decimal pl-5 space-y-0.5 text-[12.5px] text-pw-ink-2 leading-relaxed">${(item.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join("") || `<li class="list-none -ml-5 text-pw-muted">No instructions yet. Tap Edit to add them.</li>`}</ol>
+          </div>`;
+    }
+
+    function startEditCues(instanceId) {
+      cueEditing.add(instanceId);
+      renderActiveProgram();
+      const box = document.getElementById("cueEdit_" + instanceId);
+      if (box) { box.focus(); box.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    }
+
+    function cancelEditCues(instanceId) {
+      cueEditing.delete(instanceId);
+      renderActiveProgram();
+    }
+
+    function saveItemCues(instanceId) {
+      const box = document.getElementById("cueEdit_" + instanceId);
+      cueEditing.delete(instanceId);
+      updateItemCues(instanceId, box ? box.value : "");
+      saveCurrentProgramLocally();
+    }
+
+    function updateItemCues(instanceId, value) {
+      const item = currentProgram.find(i => i.uniqueInstanceId === instanceId);
+      if (!item) return;
+      const lines = String(value || "").split(/\n+/).map(l => l.trim()).filter(Boolean);
+      item.cues = lines.length ? lines : libraryCues(item);
+      renderActiveProgram();
+    }
+
+    function resetItemCues(instanceId) {
+      const item = currentProgram.find(i => i.uniqueInstanceId === instanceId);
+      if (!item) return;
+      item.cues = libraryCues(item);
+      cueEditing.delete(instanceId);
+      renderActiveProgram();
+      saveCurrentProgramLocally();
+    }
+
+    // --- 4e. Phase and next step (progression) ---
+    // currentProgramState.phase: 0 = follow the notes and exercises; 1-7 = set by the clinician.
+    // Protocol family ("ACL Reconstruction") when a Dr. Carson protocol is loaded, so the
+    // patient goals can follow the phase picker.
+    let protocolFamily = "";
+
+    function protocolFamilyOf(title) {
+      return String(title || "").split("(")[0].trim();
+    }
+
+    // Plain-language goals from the loaded protocol for a COMEBACK phase, or "".
+    function protocolGoalsFor(phase) {
+      if (!protocolFamily || !Array.isArray(protocolRegistry) || !window.PWSuggest) return "";
+      const hit = protocolRegistry.find(e => protocolFamilyOf(e.protocol_title) === protocolFamily
+        && e.criteria_patient && PWSuggest.detectLevel(e.protocol_title) === phase);
+      return hit ? hit.criteria_patient : "";
+    }
+
+    function programFocusRegion() {
+      if (!window.PWSuggest) return "";
+      const byId = {};
+      catalogData.forEach(e => { byId[e.id] = e; });
+      const text = [document.getElementById("programTitleInput").value, document.getElementById("patientNotesInput").value].join("\n");
+      return PWSuggest.detectRegions(text, currentProgram, byId)[0] || "";
+    }
+
+    function autoProgramPhase() {
+      const text = [document.getElementById("programTitleInput").value, document.getElementById("patientNotesInput").value, safetyContext.protocolText || ""].join("\n");
+      const fromText = window.PWSuggest ? PWSuggest.detectLevel(text) : 0;
+      if (fromText) return { phase: fromText, why: "read from the title, notes, or protocol" };
+      const phases = currentProgram.map(item => catalogPhase(item)).filter(Boolean);
+      if (phases.length) return { phase: Math.max(1, Math.min(7, Math.round(phases.reduce((a, b) => a + b, 0) / phases.length))), why: "estimated from the exercises" };
+      return { phase: 1, why: "no phase found yet" };
+    }
+
+    function programPhase() {
+      return currentProgramState.phase || autoProgramPhase().phase;
+    }
+
+    function defaultProgressText() {
+      const fromProtocol = protocolGoalsFor(programPhase());
+      if (fromProtocol) return fromProtocol;
+      return window.PWProgression ? PWProgression.defaultCriteria(programPhase(), programFocusRegion()) : "";
+    }
+
+    function renderProgression() {
+      setTimeout(renderSetupSummaries, 0);
+      const picker = document.getElementById("programPhasePicker");
+      if (!picker || !window.PWPhases) return;
+      const phase = programPhase();
+      picker.innerHTML = PWPhases.PHASES.map(p => `<button type="button" onclick="setProgramPhase(${p.n})" aria-pressed="${p.n === phase}" title="${escapeHtml(PWPhases.title(p.n))}" style="--ph:${p.color}" class="phase-filter${p.n === phase ? " active" : ""}"><span class="pw-phase-num" style="--ph:${p.color}">${p.n}</span>${escapeHtml(p.short)}</button>`).join("");
+      const auto = autoProgramPhase();
+      document.getElementById("programPhaseHint").textContent = currentProgramState.phase
+        ? "Set by you. Tap the same phase again to follow the notes and exercises."
+        : `Phase ${auto.phase}, ${auto.why}. Tap a phase to set it.`;
+      const next = PWPhases.get(phase + 1);
+      document.getElementById("progressNextLabel").textContent = next ? `To move to Phase ${next.n} (${next.name})` : "To finish and keep it up";
+      const input = document.getElementById("progressCriteriaInput");
+      if (!currentProgramState.progressEdited) input.value = defaultProgressText();
+      const fromProtocol = !!protocolGoalsFor(phase);
+      document.getElementById("progressSourceHint").textContent = currentProgramState.progressEdited
+        ? "Edited by you. One goal per line; the patient sees them as a checklist."
+        : (fromProtocol
+          ? `From the ${protocolFamily} protocol, in plain words for the patient. One goal per line; edit freely.`
+          : "Default COMEBACK goals in plain words. One goal per line; edit freely.");
+      document.getElementById("resetProgressBtn").textContent = fromProtocol ? `Use the ${protocolFamily} goals for Phase ${phase}` : `Use default wording for Phase ${phase}`;
+      const stale = document.getElementById("progressStaleWarn");
+      const editedFor = currentProgramState.progressEditedPhase || 0;
+      const isStale = !!currentProgramState.progressEdited && editedFor && editedFor !== phase;
+      stale.classList.toggle("hidden", !isStale);
+      if (isStale) stale.textContent = `This text was written for Phase ${editedFor}, but the program is now Phase ${phase}. Update it, or tap the button below to replace it.`;
+    }
+
+    function setProgramPhase(n) {
+      currentProgramState.phase = currentProgramState.phase === n ? 0 : n;
+      renderProgression();
+      saveCurrentProgramLocally();
+    }
+
+    function onProgressEdit() {
+      const value = document.getElementById("progressCriteriaInput").value;
+      currentProgramState.progressEdited = value.trim() !== defaultProgressText().trim();
+      currentProgramState.progressEditedPhase = currentProgramState.progressEdited ? programPhase() : 0;
+      renderProgression();
+      saveCurrentProgramLocally();
+    }
+
+    function onProgressChange() {
+      currentProgramState.progressShow = document.getElementById("progressShowPatient").checked;
+      renderSetupSummaries();
+      saveCurrentProgramLocally();
+    }
+
+    function resetProgressCriteria() {
+      currentProgramState.progressEdited = false;
+      currentProgramState.progressEditedPhase = 0;
+      renderProgression();
+      saveCurrentProgramLocally();
+    }
+
+    function progressForPatient() {
+      if (currentProgramState.progressShow === false) return { phase: 0, nextStep: "" };
+      return { phase: programPhase(), nextStep: document.getElementById("progressCriteriaInput").value.trim() };
     }
 
     // --- 5. Active Program Management ---
     function addToProgram(exerciseId, sideOverride = "Bilateral", dosePresetId = null, renderNow = true, opts = {}) {
+      // An old template or link may name a retired duplicate: use the exercise that replaced it.
+      if (retiredToActive[exerciseId]) exerciseId = retiredToActive[exerciseId];
       const template = catalogData.find(e => e.id === exerciseId);
       if (!template) return null;
       // Safety gate: every add path (catalog, protocol, dictation, templates) passes through here.
@@ -2022,7 +3033,7 @@
 
     function surgeonGroupLabel(entry) {
       const source = String(entry.source || "Surgeon").trim();
-      return `${source} — ${procedureName(entry)}`;
+      return `${source}: ${procedureName(entry)}`;
     }
 
     function formatTimeline(phase) {
@@ -2121,6 +3132,7 @@
       const criteriaEl = document.getElementById("clinicianCriteriaText");
       if (phaseEl) phaseEl.textContent = "";
       if (criteriaEl) criteriaEl.textContent = "";
+      protocolFamily = "";
     }
 
     // Patient handout gets precautions only. Phase windows and progression criteria stay in the builder.
@@ -2136,6 +3148,10 @@
       const criteriaEl = document.getElementById("clinicianCriteriaText");
       if (phaseEl) phaseEl.textContent = phase ? "Phase: " + phase : "";
       if (criteriaEl) criteriaEl.textContent = criteria ? "Criteria to progress: " + criteria : "";
+      const family = protocolFamilyOf(entry && entry.protocol_title);
+      protocolFamily = family && Array.isArray(protocolRegistry) && protocolRegistry.some(e => e.criteria_patient && protocolFamilyOf(e.protocol_title) === family) ? family : "";
+      if (!onlyIfEmpty || !currentProgramState.progressEdited) { currentProgramState.progressEdited = false; currentProgramState.progressEditedPhase = 0; }
+      if (typeof renderProgression === "function") renderProgression();
       if (box) box.classList.toggle("hidden", !phase && !criteria);
     }
 
@@ -2170,7 +3186,7 @@
 
     function applySavedExercise(saved, skipped) {
       const side = saved.side || "Bilateral";
-      const inCatalog = saved.id && saved.id !== "custom" && catalogData.some(e => e.id === saved.id);
+      const inCatalog = saved.id && saved.id !== "custom" && (catalogData.some(e => e.id === saved.id) || !!retiredToActive[saved.id]);
       let item = inCatalog ? addToProgram(saved.id, side, null, false, { skipped, override: saved.override }) : null;
       if (inCatalog && !item) return null;
       if (!item) {
@@ -2294,6 +3310,11 @@
 
     // --- ADDED: Auto-Clear Engine Utility ---
     function clearProgram() {
+      currentProgramState.phase = 0;
+      currentProgramState.progressEdited = false;
+      currentProgramState.progressShow = true;
+      const showBox = document.getElementById("progressShowPatient");
+      if (showBox) showBox.checked = true;
       currentProgram = [];
       currentProgramState.directives = [];
       safetyContext = { protocolText: "", extraText: "" };
@@ -2451,6 +3472,8 @@
     }
 
     function renderActiveProgram() {
+      if (typeof renderProgression === "function") { try { renderProgression(); } catch (e) { /* builder still renders */ } }
+      setTimeout(() => { if (typeof updateLibraryAddedState === "function") updateLibraryAddedState(); }, 0);
       const container = document.getElementById("activeProgramList");
       // Keep a reference: the placeholder is detached while the program has items.
       renderActiveProgram.emptyState = renderActiveProgram.emptyState || document.getElementById("emptyProgramState");
@@ -2500,11 +3523,13 @@
           ` : ""}
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
-              ${item.baseId === "custom" ? "" : exerciseFigureTags(item, "w-[72px] h-[54px] flex-shrink-0")}
+              ${item.baseId === "custom" ? "" : `<button type="button" class="shrink-0 rounded-md focus:outline-none focus:ring-4 focus:ring-blue-700/15" onclick="openExerciseDetail('${item.baseId}')" aria-label="View ${escapeHtml(item.name)}">${exerciseFigureTags(item, "w-[72px] h-[54px] flex-shrink-0")}</button>`}
               <span class="text-xs font-semibold text-pw-muted font-mono tabular">${String(index + 1).padStart(2, "0")}</span>
+              ${window.PWPhases && catalogPhase(item) ? PWPhases.badge(catalogPhase(item), { compact: true }) : ""}
               <span class="text-[15px] font-semibold tracking-[-0.01em] text-pw-ink leading-snug min-w-0 sm:truncate">${escapeHtml(item.name)}</span>
             </div>
             <div class="flex items-center shrink-0">
+              <button type="button" onclick="startEditCues('${item.uniqueInstanceId}')" title="Edit instructions" aria-label="Edit instructions for ${escapeHtml(item.name)}" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5Z"/></svg></button>
               <button type="button" onclick="moveProgramItemUp(${index})" ${index === 0 ? "disabled" : ""} title="Move up" aria-label="Move up" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5 10 8l4.5 4.5"/></svg></button>
               <button type="button" onclick="moveProgramItemDown(${index})" ${index === currentProgram.length - 1 ? "disabled" : ""} title="Move down" aria-label="Move down" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg></button>
               <button type="button" onclick="removeFromProgram('${item.uniqueInstanceId}')" title="Remove" aria-label="Remove exercise" class="pw-icon-btn is-danger"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>
@@ -2514,7 +3539,7 @@
           ${item.note ? `<p class="text-[11px] text-slate-600">Spoken cues: ${escapeHtml(item.note)}</p>` : ""}
           ${safetyHtml}
 
-          <div class="grid grid-cols-1 sm:grid-cols-[auto,minmax(0,1fr)] gap-x-4 gap-y-3 items-end pt-3 border-t border-[#EEF1F6]">
+          <div class="pt-3 border-t border-[#EEF1F6]">
           <!-- Lateral Selector Chips -->
           <div>
             <span class="panel-label block mb-1">Side</span>
@@ -2529,15 +3554,6 @@
             </div>
           </div>
 
-          <!-- Dosing Preset -->
-          <div class="min-w-0">
-            <label class="panel-label block mb-1">Dose Preset</label>
-            <select data-dose-for="${item.uniqueInstanceId}" aria-label="Dose preset for ${escapeHtml(item.name)}" onchange="applyDosingPreset('${item.uniqueInstanceId}', this.value)" class="pw-field w-full px-2.5 py-2 text-[13px] font-medium">
-              ${dosingPresets.map(preset => `
-                <option value="${preset.id}" ${selectedDosePresetId(item) === preset.id ? "selected" : ""}>${preset.label}</option>
-              `).join("")}
-            </select>
-          </div>
           </div>
 
           <!-- Parameter Fields -->
@@ -2559,6 +3575,7 @@
               <input type="text" value="${escapeHtml(item.freq)}" aria-label="Frequency for ${escapeHtml(item.name)}" onchange="updateDosing('${item.uniqueInstanceId}', 'freq', this.value)" class="pw-field w-full px-1.5 py-1.5 text-center text-[13px] font-medium">
             </div>
           </div>
+          ${renderInstructionEditor(item)}
         `;
         container.appendChild(row);
       });
@@ -2594,6 +3611,14 @@
       if (clinicianPhase && clinicianPhase.textContent) snippet += `${clinicianPhase.textContent}\n`;
       if (clinicianCriteria && clinicianCriteria.textContent) snippet += `${clinicianCriteria.textContent}\n`;
       if (notes) snippet += `Therapist Notes: ${notes}\n`;
+      if (window.PWPhases) {
+        const ph = PWPhases.get(programPhase());
+        if (ph) snippet += `COMEBACK phase: ${ph.n} (${ph.name})\n`;
+        const nextStep = document.getElementById("progressCriteriaInput").value.trim();
+        if (nextStep) snippet += `Criteria to progress: ${nextStep.replace(/:\s*\n+\s*/g, ": ").replace(/\s*\n+\s*/g, "; ")}\n`;
+      }
+      const editedCues = currentProgram.filter(item => cuesEdited(item));
+      if (editedCues.length) snippet += `Instructions edited for this patient: ${editedCues.map(item => item.name).join(", ")}\n`;
       const overridden = currentProgram.filter(item => item.override);
       if (overridden.length > 0) {
         snippet += `CLINICIAN OVERRIDES OF SAFETY BLOCKS:\n`;
@@ -2667,8 +3692,8 @@
       if (!rendered) {
         qrContainer.innerHTML = `<div class="text-[11px] font-bold text-center leading-tight">Program too large for a QR code.<br>Open the app and enter code<br><span class="font-mono text-base">${escapeHtml(code)}</span></div>`;
         notes.push("Visit " + patientPageBase() + " and enter code " + code + ".");
-      } else if (link.dropped.includes("includeNotes")) {
-        notes.push("QR shows exercises and doses; full notes are on this sheet.");
+      } else if (link.dropped.includes("includeNotes") || link.dropped.includes("includeCues") || link.dropped.includes("includeProgress")) {
+        notes.push("QR shows exercises and doses; edited instructions and notes are on this sheet.");
       }
       if (link.removed > 0) notes.push(link.removed + " possible identifier(s) removed from the share link.");
       if (notes.length) {
@@ -2704,6 +3729,7 @@
       if (!confirmSafeToShare("Printing")) return;
 
       saveCurrentProgramLocally();
+      syncProgramOnline();
       const T = {
         ui: (key, vars) => PWI18N.ui(lang, key, vars),
         text: value => window.PWI18N ? PWI18N.text(lang, value) : value,
@@ -2741,6 +3767,20 @@
           </ul>
         `;
         printSheet.appendChild(callout);
+      }
+
+      const printProgress = progressForPatient();
+      if (printProgress.phase && window.PWPhases) {
+        const ph = PWPhases.get(printProgress.phase);
+        const nextPh = PWPhases.get(printProgress.phase + 1);
+        const box = document.createElement("div");
+        box.className = "page-break-avoid print-callout";
+        box.innerHTML = `
+          <p class="print-callout-title">${escapeHtml(T.ui("yourPhase"))}: ${escapeHtml(T.ui("phaseN", { n: ph.n }))} · ${escapeHtml(T.ui("phaseName" + ph.n))}</p>
+          ${printProgress.nextStep ? `<p class="print-callout-item mt-1"><strong>${escapeHtml(nextPh ? T.ui("goalsTitle", { n: nextPh.n }) : T.ui("finalGoalsTitle"))}</strong></p>
+          <ul class="print-goal-list">${PWProgression.goalLines(printProgress.nextStep, t => T.text(t)).map(g => g.heading ? `<li class="is-heading">${escapeHtml(g.text)}</li>` : `<li>${escapeHtml(g.text)}</li>`).join("")}</ul>` : ""}
+        `;
+        printSheet.appendChild(box);
       }
 
       currentProgram.forEach((item, index) => {
@@ -3345,14 +4385,16 @@
         core: "Core",
         balance: "Balance",
         elbow_wrist: "Elbow / Wrist",
-        hand: "Hand"
+        hand: "Hand",
+        vestibular: "Vestibular",
+        "whole body": "Whole body"
       }[region] || "General";
     }
 
     function exerciseRegionKey(ex) {
       const source = ex || {};
       const aliases = { spine: "lumbar" };
-      const known = new Set(["knee", "hip", "shoulder", "lumbar", "cervical", "thoracic", "core", "ankle", "balance", "elbow_wrist", "hand", "general"]);
+      const known = new Set(["knee", "hip", "shoulder", "lumbar", "cervical", "thoracic", "core", "ankle", "balance", "elbow_wrist", "hand", "vestibular", "general"]);
       const category = aliases[String(source.category || "").toLowerCase().trim()] || String(source.category || "").toLowerCase().trim();
       if (known.has(category)) return category;
       const region = aliases[String(source.region || "").toLowerCase().trim()] || String(source.region || "").toLowerCase().trim();
@@ -4517,19 +5559,19 @@
         ordered.map(r => `<option value="${r}" ${r === result.focus ? "selected" : ""}>${escapeHtml(PWSuggest.regionLabel(r).replace(/^./, c => c.toUpperCase()))}</option>`).join("");
 
       const levelWrap = document.getElementById("roundOutLevel");
-      levelWrap.innerHTML = [1, 2, 3].map(l => `<button type="button" onclick="setRoundOutLevel(${l})" aria-pressed="${l === result.level}" class="px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition ${l === result.level ? "bg-white text-blue-700 shadow-sm" : "text-pw-muted hover:text-pw-ink"}">${PWSuggest.LEVEL_NAMES[l]}</button>`).join("");
+      levelWrap.innerHTML = PWPhases.PHASES.map(p => `<button type="button" onclick="setRoundOutLevel(${p.n})" aria-pressed="${p.n === result.level}" title="${escapeHtml(PWPhases.title(p.n))}" style="--ph:${p.color}" class="phase-filter${p.n === result.level ? " active" : ""}"><span class="pw-phase-num" style="--ph:${p.color}">${p.n}</span>${escapeHtml(p.short)}</button>`).join("");
 
       const detected = document.getElementById("roundOutDetected");
       const autoLevel = PWSuggest.detectLevel(text);
       detected.textContent = result.focus
-        ? (autoLevel ? `Level set from the phase in your notes or protocol.` : `No phase found in your notes, so the level is estimated.`)
+        ? (autoLevel ? `Phase ${result.level} (${result.levelName}) was read from your notes or protocol. Suggestions are phase ${result.level} or earlier.` : `No phase found in your notes, so phase ${result.level} (${result.levelName}) is estimated from the program. Suggestions are phase ${result.level} or earlier.`)
         : "";
 
       const list = document.getElementById("roundOutList");
       if (!result.focus) {
         list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">Pick a focus area to see suggestions</p><p class="mt-1 text-xs text-pw-muted">Add an exercise, load a protocol, or mention the body area in your notes and it is chosen for you.</p></div>`;
       } else if (!result.suggestions.length) {
-        list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">No new suggestions at this level</p><p class="mt-1 text-xs text-pw-muted">Everything that fits is already in the program or blocked by the protocol. Try another level.</p></div>`;
+        list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">No new suggestions for this phase</p><p class="mt-1 text-xs text-pw-muted">Everything that fits is already in the program or blocked by the protocol. Try another phase.</p></div>`;
       } else {
         list.innerHTML = ROUND_OUT_GROUPS.map(([key, label]) => {
           const items = result.suggestions.filter(item => item.group === key);
@@ -4553,7 +5595,7 @@
                         <span class="block text-[12.5px] text-pw-muted mt-0.5">${escapeHtml(item.why)}</span>
                       </span>
                       ${item.caution ? `<span class="pw-tag pw-tag-warn" title="${escapeHtml(uniqueReasons(item.verdict, "warn").map(reasonText).join(" "))}">Caution</span>` : ""}
-                      <span class="pw-tag pw-tag-info shrink-0" style="margin:0">${PWSuggest.LEVEL_NAMES[item.level]}</span>
+                      <span class="shrink-0">${PWPhases.badge(item.level)}</span>
                     </label>`;
                 }).join("")}
               </div>
@@ -4800,7 +5842,7 @@
       if ((side === "Left" || side === "Right") && surgery) titleParts.push(side);
       if (surgery) titleParts.push(surgery.name);
       let title = titleParts.join(" ");
-      if (phase) title = title ? title + " — " + phase.label : phase.label;
+      if (phase) title = title ? title + ": " + phase.label : phase.label;
 
       return {
         surgery,
@@ -5223,6 +6265,7 @@
       }
       if (!confirmSafeToShare("Patient view")) return;
       saveCurrentProgramLocally();
+      syncProgramOnline();
       window.open(patientPageUrl(currentAccessCode), "_blank");
     }
 </script>

@@ -4,6 +4,8 @@ Google Antigravity (lead repo execution agent), Gemini, Cursor Composer, and Cla
 
 > **Ecosystem-Wide Grok / xAI Lockout:** Grok and xAI models (and legacy `grok/*` branches) are permanently locked out of all PhysioWorks repositories, including `physioworks-hep`. Do not use Grok/xAI tools, grant Grok access, or create `grok/*` branches on this repo.
 
+> **Illustration exception (Karl, Dec 23 2026; agreed by Michael Kovach, PT):** Grok image generation may be used to make zero-PHI exercise line drawings from the prompts in `docs/asset_batches/` and `docs/drawing-brief.md`. Prompts and outputs must contain no patient data, no real person's likeness, and no photos of patients. Grok still gets no repo access, writes no code, and authors no branches or PRs: a person or an approved agent reviews each drawing and commits it on an approved branch. Everything else in the lockout stands.
+
 ## About this repo
 
 PhysioWorks HEP Engine: an in-house, zero-PHI Home Exercise Program (HEP) builder and mobile patient viewer (per `README.md`), deployed via GitHub Pages from `main` to the custom domain `https://hep.physioworks.clinic/` (configured in `CNAME`).
@@ -38,7 +40,7 @@ Every agent that works in `physioworks-hep` (Google Antigravity, Gemini, Cursor 
 - **Gemini — Lead Architect & Clinical Safety Reviewer.** Owns architecture decisions, clinical safety review (`gemini-3.5-flash` where configured), and task queue guidance.
 - **Cursor Composer — Local Builder.** Implements scoped features and UI/catalog updates on feature branches (`cursor/*`, `feat/*`, `fix/*`) from the current plan.
 - **Claude — Clinical UI & Content Collaborator.** Assists with UI polish, documentation, and scoped branch contributions under the same zero-PHI and PR review rules.
-- **Grok / xAI — LOCKED OUT.** Permanently prohibited from accessing, editing, or authoring branches/PRs on PhysioWorks repositories.
+- **Grok / xAI — LOCKED OUT.** Permanently prohibited from accessing, editing, or authoring branches/PRs on PhysioWorks repositories. Only exception: generating zero-PHI exercise drawings, as described at the top of this file.
 
 ## Hybrid Auto-Merge (Karl, Oct 31 2026 — Updated for `antigravity/*`)
 
@@ -65,7 +67,7 @@ Every agent that works in `physioworks-hep` (Google Antigravity, Gemini, Cursor 
 
 ## Pre-Production PHI Lockout Gate (Final-Stage Security Gate)
 
-- **Ecosystem-Wide Grok Lockout:** Grok/xAI models are permanently barred from all PhysioWorks repositories, regardless of phase.
+- **Ecosystem-Wide Grok Lockout:** Grok/xAI models are permanently barred from all PhysioWorks repositories, regardless of phase. The illustration exception at the top of this file covers image generation only, never PHI, and never once the PHI lockout gate applies.
 - **HALT condition.** Before any clinical or local Gemma project moves from synthetic test data to live clinical or PHI integration, or connects to any `@physioworks.clinic` BAA endpoint, all non-BAA agents must **stop work** and have Karl verify access revocations and Fine-Grained Token boundaries excluding that repo. No agent continues on that repo until Karl confirms the access change.
 - **Zero-PHI, always.** No protected health information and no patient-identifiable data in the repo, commits, branches, issues, pull requests, logs, test fixtures, screenshots, or handoff notes. That includes names, dates of birth, contact details, record or claim numbers, referral documents, and diagnoses tied to a person. Use synthetic or placeholder data only.
 - If PHI is found: stop immediately. Do not copy it anywhere. Record only its location (file path or URL) in `AI_HANDOFF.md` and tell Karl.
@@ -76,6 +78,11 @@ Every agent that works in `physioworks-hep` (Google Antigravity, Gemini, Cursor 
 - Secrets live in environment variables or a secret store, never in the repo or in `AI_HANDOFF.md`.
 - Keep `.env` in `.gitignore`. This site is pure static HTML/JS with no runtime secrets in the client repo; do not create spurious `.env` files unless a local tool requires one (and never commit it).
 - If a secret is found, report the file path only and recommend rotating it. Never paste the value.
+
+## Review list (clinic director, Dec 23 2026)
+
+- Anything that needs a clinician decision about an exercise goes in the app's review list: "Flag for review" in the exercise detail view, or "Add a general note" in Review list. Notes are stored in Supabase (`docs/supabase_review_flags.sql`). Do not open GitHub issues for these; the clinic director works through the list in batches.
+- Notes are about exercises, never patients. The app strips identifiers before saving.
 
 ## PhysioWorks HEP Engine Guardrails
 

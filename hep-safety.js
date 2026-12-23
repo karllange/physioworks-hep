@@ -367,6 +367,10 @@
       if (!re.test(t)) return;
       if (word === "rotation") { keys.push(joint + "_er", joint + "_ir", joint + "_rotation"); return; }
       keys.push(joint + "_" + word);
+      // The December 2026 audit tags pull-aparts, T raises, and push-ups with horizontal
+      // abduction or adduction. A plain abduction or adduction restriction still covers them
+      // (conservative: this can only block more, never less).
+      if (word === "abduction" || word === "adduction") keys.push(joint + "_horizontal_" + word);
     });
     return keys;
   }
@@ -584,7 +588,14 @@
           if (overlap === null || !rule.joint) { add("warn", rule, "Motion restriction with an unstated joint; confirm."); break; }
           if (!overlap) break;
           if (rule.kind === "no_resisted_motion" && type !== "Resisted") break;
-          if (motionHit && (rule.motions || []).length) add(rule.severity, rule, (rule.motions || []).join("/").replace(/_/g, " ") + " is restricted.");
+          if (motionHit && (rule.motions || []).length) {
+            // A multi-direction isometric (for example doorway isometrics) can still be done in the
+            // directions the restriction does not name: caution, and say which direction to skip.
+            const named = rule.motions.filter(m => profile.motions.includes(m));
+            const others = profile.motions.filter(m => m.startsWith(rule.joint + "_") && !rule.motions.includes(m));
+            if (profile.isometric && others.length) add("warn", rule, "Isometric in several directions: skip " + named.join("/").replace(/_/g, " ") + ".");
+            else add(rule.severity, rule, (rule.motions || []).join("/").replace(/_/g, " ") + " is restricted.");
+          }
           else if (motionUnknown) add("warn", rule, "Motion for this exercise is unclear; confirm it avoids the restricted motion.");
           break;
         }
@@ -599,7 +610,12 @@
           if (overlap && (motionHit || motionUnknown)) add("warn", rule, "ROM limit applies" + (rule.limit != null ? " (" + rule.limit + "°)" : "") + "; keep within the limit.");
           break;
         case "nwb":
-          if (profile.weightBearing && (overlap || rule.joint === "lower")) add("block", rule, "Weight-bearing exercise while non-weight bearing.");
+          if (profile.weightBearing && (overlap || rule.joint === "lower")) {
+            // Open chain + weight-bearing (standing hip and hamstring work): the working leg swings free
+            // and the other leg holds the weight, so it can be done standing on the non-surgical leg.
+            if (profile.chain === "open") add("warn", rule, "Standing exercise with the working leg free: only if the patient stands on the other leg, with support.");
+            else add("block", rule, "Weight-bearing exercise while non-weight bearing.");
+          }
           break;
         case "limited_wb":
           if (profile.weightBearing && (overlap || rule.joint === "lower")) add("warn", rule, "Weight-bearing exercise under a limited weight-bearing order.");
@@ -724,6 +740,11 @@
       const freq = freqToCode[item.freq];
       if (freq) fields.push(freq);
       else if (item.freq) fields.push("x" + encField(item.freq));
+      // Instructions edited for this patient travel as field 6 ("c" + lines joined by newlines).
+      if (options.includeCues !== false && Array.isArray(item.cues) && item.cues.length) {
+        while (fields.length < 5) fields.push("");
+        fields.push("c" + encField(item.cues.join("\n")));
+      }
       const head = item.id && item.id !== "custom" ? item.id : "!" + encField(item.name || "Exercise");
       return [head].concat(fields).join(":");
     }).join(";");
@@ -735,7 +756,10 @@
       items,
       options.includeTitle === false ? "" : encField(program.title || ""),
       options.includeNotes === false ? "" : encField(program.notes || ""),
-      options.includeCustomDirectives === false ? "" : (program.customDirectives || []).map(encField).join(",")
+      options.includeCustomDirectives === false ? "" : (program.customDirectives || []).map(encField).join(","),
+      // Program phase (1-7) and the "next step" text, when the clinician shows them to the patient.
+      options.includeProgress === false ? "" : encField(program.phase || ""),
+      options.includeProgress === false ? "" : encField(program.nextStep || "")
     ];
     while (parts.length && parts[parts.length - 1] === "") parts.pop();
     return parts.join("~");
@@ -748,6 +772,7 @@
       const f = chunk.split(":");
       const head = f[0];
       const freqField = f[5] || "";
+      const cueField = f[6] || "";
       return {
         id: head.startsWith("!") ? "custom" : head,
         name: head.startsWith("!") ? decField(head.slice(1)) : "",
@@ -755,7 +780,8 @@
         reps: decField(f[2]),
         hold: decField(f[3]),
         side: SIDE_CODES[f[4]] || "Bilateral",
-        freq: FREQ_CODES[freqField] || (freqField.startsWith("x") ? decField(freqField.slice(1)) : "")
+        freq: FREQ_CODES[freqField] || (freqField.startsWith("x") ? decField(freqField.slice(1)) : ""),
+        cues: cueField.startsWith("c") ? decField(cueField.slice(1)).split("\n").filter(Boolean) : null
       };
     });
     return {
@@ -765,7 +791,9 @@
       exercises,
       title: decField(parts[5]),
       notes: decField(parts[6]),
-      customDirectives: (parts[7] || "").split(",").filter(Boolean).map(decField)
+      customDirectives: (parts[7] || "").split(",").filter(Boolean).map(decField),
+      phase: Number(decField(parts[8])) || 0,
+      nextStep: decField(parts[9])
     };
   }
 

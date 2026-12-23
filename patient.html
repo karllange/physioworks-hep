@@ -162,6 +162,53 @@
       transition: width 220ms ease, background-color 220ms ease;
     }
     .progress-fill.is-complete { background: #0F766E; }
+    /* COMEBACK tracker and explainer */
+    .cb-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+    .cb-step { display: grid; justify-items: center; gap: 6px; }
+    .cb-bar { width: 100%; height: 6px; border-radius: 999px; background: #E4E8F1; }
+    .cb-step.is-past .cb-bar, .cb-step.is-now .cb-bar { background: var(--ph); }
+    .cb-step.is-past .cb-bar { opacity: 0.45; }
+    .cb-letter { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: #8A94AD; border: 2px solid #E4E8F1; background: #FFFFFF; }
+    .cb-step.is-past .cb-letter { color: var(--ph); border-color: var(--ph-tint); background: var(--ph-tint); }
+    .cb-step.is-now .cb-letter { width: 32px; height: 32px; font-size: 14px; color: #FFFFFF; background: var(--ph); border-color: var(--ph); box-shadow: 0 0 0 3px var(--ph-tint); }
+    .cb-learn { border-top: 1px solid #EEF1F6; padding-top: 10px; }
+    .cb-learn > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--pw-blue); }
+    .cb-learn > summary::-webkit-details-marker { display: none; }
+    .cb-learn > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -3px 0 0 2px; transition: transform 150ms ease; }
+    .cb-learn[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+    .cb-learn-body { padding-top: 10px; display: grid; gap: 12px; }
+    .cb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .cb-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px solid #EEF1F6; }
+    .cb-item.is-now { border-color: var(--ph); background: var(--ph-tint); }
+    .cb-item .cb-num { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #FFFFFF; background: var(--ph); font-weight: 800; font-size: 14px; }
+    .cb-item .cb-name { font-size: 14.5px; font-weight: 700; color: var(--pw-ink); }
+    .cb-item .cb-name b { color: var(--ph); font-weight: 800; }
+    .cb-item .cb-desc { font-size: 13.5px; line-height: 1.45; color: var(--pw-ink-2); margin-top: 2px; }
+    .cb-here { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: var(--ph); vertical-align: 2px; }
+    /* Goals to reach the next phase */
+    .goal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .goal-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.45; color: var(--pw-ink); }
+    .goal-list li .goal-dot { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--goal, var(--pw-blue)); position: relative; }
+    .goal-list li .goal-dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--goal, var(--pw-blue)); opacity: 0.35; }
+    .goal-list li.is-heading { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pw-muted); margin-top: 6px; }
+    .next-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--ph); background: var(--ph-tint); }
+    .next-chip .pw-phase-num { width: 20px; height: 20px; font-size: 11px; }
+    /* Check-off fun */
+    .done-toggle.pop { animation: pw-pop 360ms cubic-bezier(.3,1.6,.5,1); }
+    @keyframes pw-pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+    .pw-burst { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; border-radius: 50%; will-change: transform, opacity; }
+    .pw-burst.is-bubble { background: transparent; border: 2px solid currentColor; }
+    .pw-burst.is-confetti { border-radius: 2px; }
+    #celebrateCard { border-color: #99D5CC; background: linear-gradient(180deg, #F0FBF8 0%, #FFFFFF 100%); }
+    #celebrateCard.is-new { animation: pw-rise 520ms cubic-bezier(.2,1.2,.4,1); }
+    @keyframes pw-rise { 0% { transform: translateY(10px) scale(.97); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .celebrate-badge { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #0F766E; color: #FFFFFF; flex: 0 0 52px; }
+    .week-row { display: flex; gap: 8px; }
+    .week-day { display: grid; justify-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--pw-muted); }
+    .week-day .wd-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #CFE7E2; display: grid; place-items: center; color: #FFFFFF; }
+    .week-day.is-done .wd-dot { background: #0F766E; border-color: #0F766E; }
+    .week-day.is-today { color: var(--pw-ink); }
+    @media (prefers-reduced-motion: reduce) { .done-toggle.pop, #celebrateCard.is-new { animation: none; } }
     .done-toggle {
       display: inline-flex;
       align-items: center;
@@ -254,9 +301,9 @@
       <p class="text-sm text-pw-muted mt-2 max-w-[300px] mx-auto leading-relaxed" data-i18n="enterHelp">Enter the access code printed at the top of your exercise handout.</p>
       <div class="flex max-w-sm mx-auto gap-2 mt-6">
         <label for="manualCodeInput" class="sr-only">Access code</label>
-        <input type="text" id="manualCodeInput" placeholder="PW-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
+        <input type="text" id="manualCodeInput" placeholder="PW-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
                class="flex-1 min-w-0 px-4 py-3 text-center text-base font-mono font-bold tracking-[0.12em] uppercase bg-white border border-[#CFD5E3] rounded-xl text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
-        <button onclick="submitManualCode()" class="btn-signal px-6 py-3 text-sm rounded-xl transition" data-i18n="view">View</button>
+        <button id="manualCodeBtn" onclick="submitManualCode()" class="btn-signal px-6 py-3 text-sm rounded-xl transition" data-i18n="view">View</button>
       </div>
       <p class="text-xs text-pw-muted mt-6" data-i18n="enterFooter">Questions about an exercise? Ask your physical therapist at your next visit.</p>
     </div>
@@ -295,6 +342,28 @@
 
     <p id="aiNotice" class="hidden rounded-xl border border-[#E4E8F1] bg-white px-4 py-3 text-[12.5px] leading-relaxed text-pw-muted" data-i18n="aiNotice"></p>
 
+    <!-- Phase and next step (optional, set by the therapist) -->
+    <div id="progressCard" class="hidden surface-card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="pw-eyebrow" style="color: var(--pw-blue)" data-i18n="comebackTitle">Your COMEBACK phase</span>
+        <span id="progressStageOf" class="text-[12px] font-semibold text-pw-muted"></span>
+      </div>
+      <ol id="comebackTrack" class="cb-track" aria-label="COMEBACK phases"></ol>
+      <div id="progressPhaseBadge"></div>
+      <div id="progressGoals" class="hidden space-y-3 pt-1">
+        <p id="progressNextTitle" class="text-[15px] font-semibold text-pw-ink flex flex-wrap items-center gap-2"></p>
+        <ul id="progressGoalList" class="goal-list"></ul>
+        <p class="text-[12px] text-pw-muted" data-i18n="goalsNote">Your therapist checks these with you at your visits.</p>
+      </div>
+      <details id="comebackLearn" class="cb-learn">
+        <summary data-i18n="learnStages">Learn what COMEBACK means</summary>
+        <div class="cb-learn-body">
+          <p class="text-[13.5px] text-pw-ink-2 leading-relaxed" data-i18n="comebackIntro">COMEBACK is the plan your therapist uses to guide your recovery. Its 7 phases each build on the one before, and you move on when you meet a phase\'s goals, not just when time passes. The last letter, K, is for Keep it up: what you do after therapy ends.</p>
+          <ol id="comebackList" class="cb-list"></ol>
+        </div>
+      </details>
+    </div>
+
     <!-- Clinical Directives Banner -->
     <div id="clinicalDirectivesBanner" class="precaution-box hidden p-4 sm:p-5 space-y-3">
       <h2 class="pw-eyebrow" style="color:#991B1B" data-i18n="precautions">Precautions &amp; Care Instructions</h2>
@@ -304,6 +373,20 @@
     <!-- Exercise Cards Container -->
     <div id="exerciseCardsList" class="space-y-4">
       <!-- Populated dynamically via JS -->
+    </div>
+
+    <div id="celebrateCard" class="hidden surface-card p-4 sm:p-5 space-y-4" role="status" aria-live="polite">
+      <div class="flex items-center gap-3">
+        <span class="celebrate-badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1L3.2 9.3l6.1-.9z"/></svg></span>
+        <div class="min-w-0">
+          <p class="font-display text-[19px] font-bold tracking-[-0.01em] text-pw-ink" data-i18n="allDoneTitle">All done for today!</p>
+          <p id="celebrateText" class="text-sm text-pw-ink-2"></p>
+        </div>
+      </div>
+      <div>
+        <p class="pw-eyebrow mb-2" data-i18n="thisWeek">This week</p>
+        <div id="weekRow" class="week-row"></div>
+      </div>
     </div>
 
   </main>
@@ -323,6 +406,9 @@
   <script src="./assets/drawing-fit.js"></script>
   <script src="./scripts/figure-fit.js"></script>
   <script src="./scripts/i18n.js"></script>
+  <script src="./scripts/phases.js"></script>
+  <script src="./scripts/progression.js"></script>
+  <script src="./scripts/cloud-sync.js"></script>
   <script>
     function codeFromLocation() {
       const queryCode = new URLSearchParams(window.location.search).get("code");
@@ -367,7 +453,8 @@
           reps: item.reps,
           hold: item.hold,
           freq: item.freq || dosing.frequency || "",
-          cues: template.cues || [],
+          cues: Array.isArray(item.cues) && item.cues.length ? item.cues : (template.cues || []),
+          cuesEdited: Array.isArray(item.cues) && item.cues.length > 0,
           photos: template.photos || [],
           category: template.category || "",
           image_status: template.image_status || ""
@@ -379,6 +466,8 @@
         title: payload.title || "",
         notes: payload.notes || "",
         directives: Array.isArray(payload.directives) ? payload.directives : [],
+        phase: Number(payload.phase) || 0,
+        nextStep: payload.nextStep || "",
         exercises,
         savedAt: new Date().toISOString()
       };
@@ -407,6 +496,7 @@
         try {
           const program = await programFromPayload(payloadFromCompact(compact));
           if (!program.code) program.code = codeFromLocation();
+          program.compact = compact;
           if (program.code) localStorage.setItem("PW_HEP_" + program.code, JSON.stringify(program));
           renderProgram(program);
           return;
@@ -586,14 +676,16 @@
       return {
         shoulder: "Shoulder", spine: "Spine", knee: "Knee", hip: "Hip", ankle: "Ankle",
         cervical: "Neck", general: "General", lumbar: "Lumbar", thoracic: "Thoracic",
-        core: "Core", balance: "Balance", elbow_wrist: "Elbow / Wrist", hand: "Hand"
+        core: "Core", balance: "Balance", elbow_wrist: "Elbow / Wrist", hand: "Hand",
+        vestibular: "Vestibular",
+        "whole body": "Whole body"
       }[region] || "General";
     }
 
     function exerciseRegionKey(ex) {
       const source = ex || {};
       const aliases = { spine: "lumbar" };
-      const known = new Set(["knee", "hip", "shoulder", "lumbar", "cervical", "thoracic", "core", "ankle", "balance", "elbow_wrist", "hand", "general"]);
+      const known = new Set(["knee", "hip", "shoulder", "lumbar", "cervical", "thoracic", "core", "ankle", "balance", "elbow_wrist", "hand", "vestibular", "general"]);
       const category = aliases[String(source.category || "").toLowerCase().trim()] || String(source.category || "").toLowerCase().trim();
       if (known.has(category)) return category;
       const region = aliases[String(source.region || "").toLowerCase().trim()] || String(source.region || "").toLowerCase().trim();
@@ -704,28 +796,54 @@
       if (lastProgram) renderProgram(lastProgram, { keepChecks: true });
     }
 
-    async function loadProgram(code) {
-      const clean = String(code || "").trim().toUpperCase();
-      const normalizedCode = clean.startsWith("PW-") ? clean : "PW-" + clean.replace(/^PW/, "");
-      try {
-        const raw = localStorage.getItem("PW_HEP_" + normalizedCode);
-        if (raw) {
-          renderProgram(JSON.parse(raw));
-          return;
+    // A code not on this phone yet is looked up online in Cloudflare KV (/api/hep, scripts/cloud-sync.js).
+    // A code already on the phone opens right away, then quietly picks up a newer online copy.
+    async function programFromCloud(code, compact) {
+      const program = await programFromPayload(payloadFromCompact(compact));
+      program.code = program.code || code;
+      program.compact = compact;
+      localStorage.setItem("PW_HEP_" + program.code, JSON.stringify(program));
+      return program;
+    }
+
+    // found: { compact } from this version, or { program } saved by the earlier autosave.
+    async function programFromFound(code, found) {
+      if (found.compact) return programFromCloud(code, found.compact);
+      const program = found.program;
+      program.code = program.code || code;
+      try { localStorage.setItem("PW_HEP_" + code, JSON.stringify(program)); } catch (e) { /* private mode */ }
+      return program;
+    }
+
+    async function loadProgram(rawCode) {
+      const clean = String(rawCode || "").trim().toUpperCase();
+      const code = clean.startsWith("PW-") ? clean : "PW-" + clean.replace(/^PW/, "");
+      let raw = null;
+      try { raw = localStorage.getItem("PW_HEP_" + code); } catch (e) { /* private mode */ }
+      const cloud = window.PWCloud && PWCloud.codesEnabled() && PWCloud.CODE_RE.test(code);
+      if (raw) {
+        const local = JSON.parse(raw);
+        renderProgram(local);
+        if (cloud) {
+          PWCloud.load(code).then(async found => {
+            if (!found || !found.compact || found.compact === local.compact) return;
+            renderProgram(await programFromCloud(code, found.compact));
+          }).catch(() => { /* offline: keep the saved copy */ });
         }
-      } catch (e) { /* private mode or invalid cache */ }
+        return;
+      }
+      if (!cloud) { alert(L.ui("notFound", { code })); return; }
+      const btn = document.getElementById("manualCodeBtn");
+      if (btn) btn.disabled = true;
       try {
-        const res = await fetch("/api/hep/" + encodeURIComponent(normalizedCode));
-        if (res.ok) {
-          const data = await res.json();
-          if (data && typeof data === "object") {
-            try { localStorage.setItem("PW_HEP_" + normalizedCode, JSON.stringify(data)); } catch (e) { /* private mode */ }
-            renderProgram(data);
-            return;
-          }
-        }
-      } catch (e) { /* offline fallback */ }
-      alert(L.ui("notFound", { code: normalizedCode }));
+        const found = await PWCloud.load(code);
+        if (btn) btn.disabled = false;
+        if (!found) { alert(L.ui("notFoundOnline", { code })); return; }
+        renderProgram(await programFromFound(code, found));
+      } catch (e) {
+        if (btn) btn.disabled = false;
+        alert(L.ui("cloudOffline", { code }));
+      }
     }
 
     function renderClinicFooter(clinicKey) {
@@ -850,6 +968,27 @@
         directiveBanner.classList.add("hidden");
       }
 
+      const progressCard = document.getElementById("progressCard");
+      const ph = window.PWPhases && program.phase ? PWPhases.get(program.phase) : null;
+      if (progressCard) {
+        progressCard.classList.toggle("hidden", !ph);
+        if (ph) {
+          document.getElementById("progressPhaseBadge").innerHTML =
+            `<span class="pw-phase" style="--ph:${ph.color};--ph-tint:${ph.tint}"><span class="pw-phase-num" aria-hidden="true">${ph.n}</span><span class="pw-phase-name">${escapeHtml(L.ui("phaseName" + ph.n))}</span></span>`;
+          renderComeback(ph.n);
+          const next = PWPhases.get(ph.n + 1);
+          const goals = program.nextStep && window.PWProgression ? PWProgression.goalLines(program.nextStep, t => L.text(t)) : [];
+          document.getElementById("progressGoals").classList.toggle("hidden", !goals.length);
+          const goalColor = (next || ph).color;
+          document.getElementById("progressNextTitle").innerHTML = next
+            ? `<span>${escapeHtml(L.ui("goalsTitle", { n: next.n }))}</span><span class="next-chip" style="--ph:${next.color};--ph-tint:${next.tint}"><span class="pw-phase-num" style="--ph:${next.color}">${next.n}</span>${escapeHtml(L.ui("phaseName" + next.n))}</span>`
+            : `<span>${escapeHtml(L.ui("finalGoalsTitle"))}</span>`;
+          document.getElementById("progressGoalList").innerHTML = goals.map(g => g.heading
+            ? `<li class="is-heading">${escapeHtml(g.text)}</li>`
+            : `<li style="--goal:${goalColor}"><span class="goal-dot" aria-hidden="true"></span><span>${escapeHtml(g.text)}</span></li>`).join("");
+        }
+      }
+
       const container = document.getElementById("exerciseCardsList");
       container.innerHTML = "";
 
@@ -915,13 +1054,181 @@
         if (checkbox) {
           checkbox.addEventListener("change", () => {
             card.classList.toggle("is-complete", checkbox.checked);
+            const wasAllDone = allDoneNow(container);
             updateSessionProgress();
-            writeHepDoneChecks(program.code, Array.from(container.querySelectorAll(".done-check")).map(c => c.checked));
+            const checks = Array.from(container.querySelectorAll(".done-check")).map(c => c.checked);
+            writeHepDoneChecks(program.code, checks);
+            if (checkbox.checked) celebrateCheck(checkbox.closest(".done-toggle"));
+            const nowAllDone = checks.length > 0 && checks.every(Boolean);
+            if (nowAllDone !== wasAllDone) recordDay(program.code, nowAllDone);
+            renderCelebration(program.code, nowAllDone, nowAllDone && !wasAllDone);
           });
         }
         container.appendChild(card);
       });
       updateSessionProgress();
+      const allChecked = exerciseCount > 0 && Array.from(container.querySelectorAll(".done-check")).every(c => c.checked);
+      if (allChecked) recordDay(program.code, true);
+      renderCelebration(program.code, allChecked, false);
+    }
+
+    // --- COMEBACK: where the patient is on the 7 phases, and what each phase means ---
+    function renderComeback(current) {
+      document.getElementById("progressStageOf").textContent = L.ui("stageOf", { n: current });
+      // C-O-M-E-B-A-C are the 7 therapy phases; K (Keep it up) is life after discharge.
+      const steps = PWPhases.PHASES.concat(PWPhases.KEEP ? [PWPhases.KEEP] : []);
+      const stepName = p => p.n === 8 ? L.ui("keepName") : L.ui("phaseName" + p.n);
+      const stepLabel = p => p.n === 8 ? L.ui("keepName") : L.ui("phaseN", { n: p.n }) + ": " + L.ui("phaseName" + p.n);
+      document.getElementById("comebackTrack").innerHTML = steps.map(p => {
+        const state = p.n < current ? "is-past" : p.n === current ? "is-now" : "";
+        const label = stepLabel(p);
+        return `<li class="cb-step ${state}" style="--ph:${p.color};--ph-tint:${p.tint}" title="${escapeHtml(label)}"${p.n === current ? ' aria-current="step"' : ""}>`
+          + `<span class="cb-bar" aria-hidden="true"></span><span class="cb-letter" aria-hidden="true">${escapeHtml(p.letter)}</span><span class="sr-only">${escapeHtml(label)}</span></li>`;
+      }).join("");
+      document.getElementById("comebackList").innerHTML = steps.map(p => {
+        const name = stepName(p);
+        // In English the COMEBACK letter is the first letter of the name, so bold it.
+        const nameHtml = name.charAt(0).toUpperCase() === p.letter ? `<b>${escapeHtml(name.charAt(0))}</b>${escapeHtml(name.slice(1))}` : escapeHtml(name) + ` <b>(${escapeHtml(p.letter)})</b>`;
+        return `<li class="cb-item${p.n === current ? " is-now" : ""}" style="--ph:${p.color};--ph-tint:${p.tint}">`
+          + `<span class="cb-num" aria-hidden="true">${p.n === 8 ? escapeHtml(p.letter) : p.n}</span>`
+          + `<div class="min-w-0"><p class="cb-name">${nameHtml}${p.n === current ? `<span class="cb-here">${escapeHtml(L.ui("youAreHere"))}</span>` : ""}</p>`
+          + `<p class="cb-desc">${escapeHtml(p.n === 8 ? L.ui("keepDesc") : L.ui("phaseDesc" + p.n))}</p></div></li>`;
+      }).join("");
+    }
+
+    // --- Check-off fun: a small burst on each Done, a celebration when the day is complete ---
+    // Days completed are kept on this device only (dates, no health data).
+    const BURST_COLORS = ["#0527AA", "#0F766E", "#F59E0B", "#E11D48", "#38BDF8", "#84CC16", "#8B5CF6"];
+    const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function allDoneNow(container) {
+      // Called before updateSessionProgress(), so the bar still shows the previous state.
+      const fill = document.getElementById("sessionProgressFill");
+      return !!(fill && fill.classList.contains("is-complete"));
+    }
+
+    function spawnParticle(x, y, opts) {
+      const el = document.createElement("span");
+      const size = opts.size;
+      el.className = "pw-burst " + (opts.kind === "bubble" ? "is-bubble" : opts.kind === "confetti" ? "is-confetti" : "");
+      el.style.width = size + "px";
+      el.style.height = (opts.kind === "confetti" ? size * 0.45 : size) + "px";
+      el.style.color = opts.color;
+      if (opts.kind !== "bubble") el.style.background = opts.color;
+      document.body.appendChild(el);
+      const anim = el.animate([
+        { transform: `translate(${x}px, ${y}px) rotate(0deg) scale(1)`, opacity: 1 },
+        { transform: `translate(${x + opts.dx}px, ${y + opts.dy}px) rotate(${opts.spin}deg) scale(${opts.endScale})`, opacity: 0 }
+      ], { duration: opts.duration, easing: opts.easing, delay: opts.delay || 0, fill: "forwards" });
+      anim.onfinish = () => el.remove();
+      setTimeout(() => el.remove(), opts.duration + (opts.delay || 0) + 200);
+    }
+
+    function celebrateCheck(target) {
+      if (target) {
+        target.classList.remove("pop");
+        void target.offsetWidth;
+        target.classList.add("pop");
+      }
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) { /* not allowed */ } }
+      if (!target || reduceMotion() || !Element.prototype.animate) return;
+      const r = target.getBoundingClientRect();
+      const cx = r.left + 16, cy = r.top + r.height / 2;
+      for (let i = 0; i < 16; i++) {
+        const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
+        const dist = 34 + Math.random() * 38;
+        const bubble = i % 3 === 0;
+        spawnParticle(cx, cy, {
+          kind: bubble ? "bubble" : "dot",
+          size: bubble ? 9 + Math.random() * 8 : 5 + Math.random() * 4,
+          color: BURST_COLORS[i % BURST_COLORS.length],
+          dx: Math.cos(angle) * dist, dy: Math.sin(angle) * dist - (bubble ? 18 : 0),
+          spin: 0, endScale: bubble ? 1.5 : 0.4,
+          duration: 520 + Math.random() * 260, easing: "cubic-bezier(.15,.7,.3,1)"
+        });
+      }
+    }
+
+    function confettiShower() {
+      if (navigator.vibrate) { try { navigator.vibrate([18, 40, 18]); } catch (e) { /* not allowed */ } }
+      if (reduceMotion() || !Element.prototype.animate) return;
+      const w = window.innerWidth, h = window.innerHeight;
+      for (let i = 0; i < 90; i++) {
+        spawnParticle(Math.random() * w, -20 - Math.random() * 60, {
+          kind: i % 5 === 0 ? "bubble" : "confetti",
+          size: 8 + Math.random() * 8,
+          color: BURST_COLORS[i % BURST_COLORS.length],
+          dx: (Math.random() - 0.5) * 160, dy: h * (0.7 + Math.random() * 0.4),
+          spin: (Math.random() - 0.5) * 900, endScale: 0.9,
+          duration: 1400 + Math.random() * 900, delay: Math.random() * 350,
+          easing: "cubic-bezier(.25,.6,.45,1)"
+        });
+      }
+    }
+
+    function daysKey(code) {
+      const c = String(code || "").trim().toUpperCase();
+      return c ? "hep_days_" + c : "";
+    }
+
+    function readDays(code) {
+      const key = daysKey(code);
+      if (!key) return [];
+      try {
+        const v = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(v) ? v.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)) : [];
+      } catch (e) { return []; }
+    }
+
+    function recordDay(code, done) {
+      const key = daysKey(code);
+      if (!key) return;
+      const today = hepLocalDateStamp();
+      let days = readDays(code).filter(d => d !== today);
+      if (done) days.push(today);
+      days = days.sort().slice(-60);
+      try { localStorage.setItem(key, JSON.stringify(days)); } catch (e) { /* private mode */ }
+    }
+
+    function dateStamp(d) {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function streakCount(days) {
+      const set = new Set(days);
+      let n = 0;
+      const d = new Date();
+      while (set.has(dateStamp(d))) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+
+    function renderCelebration(code, allDone, isNew) {
+      const card = document.getElementById("celebrateCard");
+      if (!card) return;
+      card.classList.toggle("hidden", !allDone);
+      if (!allDone) return;
+      const days = readDays(code);
+      const streak = streakCount(days);
+      document.getElementById("celebrateText").textContent = streak > 1 ? L.ui("streakDays", { n: streak }) : L.ui("streakFirst");
+      const set = new Set(days);
+      let fmt;
+      try { fmt = new Intl.DateTimeFormat(patientLang || "en", { weekday: "narrow" }); } catch (e) { fmt = null; }
+      const row = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const done = set.has(dateStamp(d));
+        const label = fmt ? fmt.format(d) : "";
+        row.push(`<span class="week-day${done ? " is-done" : ""}${i === 0 ? " is-today" : ""}"><span class="wd-dot">${done ? '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>' : ""}</span>${escapeHtml(label)}</span>`);
+      }
+      document.getElementById("weekRow").innerHTML = row.join("");
+      if (isNew) {
+        card.classList.remove("is-new");
+        void card.offsetWidth;
+        card.classList.add("is-new");
+        confettiShower();
+        setTimeout(() => card.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest" }), 250);
+      }
     }
   </script>
 </body>

@@ -133,7 +133,7 @@
         </span>
         <div class="min-w-0">
           <h2 class="pw-title flex items-center gap-2">Clinical Reasoning <span class="pw-tag pw-tag-info" style="margin:0">Draft</span></h2>
-          <p class="text-xs text-pw-muted mt-0.5">Paste eval notes, scrub PHI, then generate a draft program for your review.</p>
+          <p class="text-xs text-pw-muted mt-0.5">Precautions and MD protocols. Expand to paste eval notes, scrub PHI, and draft a program for your review.</p>
         </div>
       </div>
       <button type="button" class="pw-icon-btn shrink-0" title="Expand" aria-label="Expand clinical reasoning" aria-expanded="false">
@@ -199,6 +199,15 @@
     footerNotice.textContent = "Automated redaction can miss identifiers. Review the preview before approving; only the scrubbed text is sent.";
 
     card.appendChild(header);
+    // Precautions and the MD protocol button live here (index.html #clinicalToolsRow).
+    // They stay visible when the panel is collapsed.
+    var tools = document.getElementById("clinicalToolsRow");
+    if (tools) {
+      var toolsWrap = document.createElement("div");
+      toolsWrap.className = "px-4 sm:px-5 py-3 border-b border-[#E4E8F1] bg-[#FAFBFD]";
+      toolsWrap.appendChild(tools);
+      card.appendChild(toolsWrap);
+    }
     card.appendChild(bodyPanel);
     card.appendChild(footerNotice);
 

@@ -13,8 +13,16 @@ const ROOT = path.join(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "exercises.json"), "utf8"));
 const registry = JSON.parse(fs.readFileSync(path.join(ROOT, "protocols.json"), "utf8"));
 const byName = name => {
-  const ex = catalog.find(e => e.name.toLowerCase() === name.toLowerCase());
+  // A renamed exercise keeps its old name in aliases.
+  const want = name.toLowerCase();
+  const ex = catalog.find(e => e.name.toLowerCase() === want)
+    || catalog.find(e => (e.aliases || []).some(a => String(a).toLowerCase() === want));
   if (!ex) throw new Error("catalog missing " + name);
+  return ex;
+};
+const byId = id => {
+  const ex = catalog.find(e => e.id === id);
+  if (!ex) throw new Error("catalog missing " + id);
   return ex;
 };
 const evaluateText = (text, ex, side) => {
@@ -23,9 +31,16 @@ const evaluateText = (text, ex, side) => {
 };
 
 const results = [];
+const pending = [];
 function test(name, fn) {
-  try { fn(); results.push({ name, ok: true }); }
-  catch (err) { results.push({ name, ok: false, err }); }
+  try {
+    const out = fn();
+    if (out && typeof out.then === "function") {
+      pending.push(out.then(() => results.push({ name, ok: true }), err => results.push({ name, ok: false, err })));
+      return;
+    }
+    results.push({ name, ok: true });
+  } catch (err) { results.push({ name, ok: false, err }); }
 }
 
 // --- Audit regression cases -------------------------------------------------
@@ -71,7 +86,7 @@ test("'RCR PROM only' blocks active shoulder flexion, allows PROM/pendulum", () 
   assert.strictEqual(evaluateText(text, byName("Wand Shoulder Flexion")).status, "block");
   assert.strictEqual(evaluateText(text, byName("Standing Scaption (Full Can)")).status, "block");
   assert.strictEqual(evaluateText(text, byName("Standing Pendulum")).status, "ok");
-  assert.strictEqual(evaluateText(text, byName("Supine Passive External Rotation")).status, "ok");
+  assert.strictEqual(evaluateText(text, byId("supine-passive-external-rotation")).status, "ok");
   assert.strictEqual(evaluateText(text, byName("Ankle Pumps")).status, "ok");
 });
 
@@ -129,7 +144,7 @@ test("Qualified restrictions warn instead of over-blocking (registry false posit
   const rcr = "Rotator cuff repair. No resisted elbow flex, shoulder flex, or supination horizontal adduction.";
   assert.notStrictEqual(evaluateText(rcr, byName("Band External Rotation at 0° with Towel Roll")).status, "block");
   // Duration-qualified avoidance is a caution.
-  assert.strictEqual(evaluateText("Avoid standing and walking for a prolonged period.", byName("Standing Heel Raise (Double to Single Leg)")).status, "warn");
+  assert.strictEqual(evaluateText("Avoid standing and walking for a prolonged period.", byId("ankle-104")).status, "warn");
   // Mid-sentence "without" describes a progression; leading "without" still prohibits.
   assert.notStrictEqual(evaluateText("Begin in CAM boot > shoe with wedge > shoe without wedges.", byName("Squat")).status, "block");
   assert.strictEqual(evaluateText("Without squats for 6 weeks.", byName("Squat")).status, "block");
@@ -148,7 +163,8 @@ test("Qualified restrictions warn instead of over-blocking (registry false posit
 test("Every exercise has a structured movementType and joint list", () => {
   catalog.forEach(e => {
     assert.ok(H.MOVEMENT_TYPES.includes(e.movementType), e.id + " movementType");
-    assert.ok(Array.isArray(e.joints) && e.joints.length, e.id + " joints");
+    // Eye-only drills (pursuit, saccades, convergence) move no joint, per the December 2026 clinical audit.
+    assert.ok(Array.isArray(e.joints) && (e.joints.length || e.exerciseType === "Vestibular"), e.id + " joints");
     assert.strictEqual(e.type, ["Stretch", "PROM"].includes(e.movementType) ? "stretch" : "strength", e.id + " type");
   });
   assert.strictEqual(byName("Standing Pendulum").movementType, "PROM");
@@ -235,9 +251,46 @@ test("Round Out: RCR 'PROM only' never suggests blocked active shoulder work", (
   assert.ok(r.blockedCount > 0, "expected the protocol to block some shoulder exercises");
 });
 
+// Phase 1 band work only where a Dr. Carson protocol uses it in phase 1 (phases follow those protocols).
+const carsonPhase1 = new Set(registry.filter(p => p.source === "Dr. Carson" && /\(Phase 1\b/.test(p.protocol_title))
+  .flatMap(p => p.exercise_ids || []));
 test("Round Out: banded and weighted work is never treated as early phase", () => {
-  catalog.filter(ex => /\b(band|dumbbell|weighted|cable)\b/i.test(ex.name) && !ex.isometric)
+  catalog.filter(ex => /\b(band|dumbbell|weighted|cable)\b/i.test(ex.name) && !ex.isometric && !carsonPhase1.has(ex.id))
     .forEach(ex => assert.ok(PWSuggest.exerciseLevel(ex) >= 2, ex.name));
+});
+
+// --- COMEBACK phases (scripts/phases.js, exercises.json "phase") -------------
+const PWPhases = require("../scripts/phases.js");
+
+test("Every catalog exercise has one COMEBACK phase from 1 to 7", () => {
+  const bad = catalog.filter(ex => !Number.isInteger(ex.phase) || ex.phase < 1 || ex.phase > 7).map(ex => ex.id);
+  assert.deepStrictEqual(bad, []);
+  assert.strictEqual(PWPhases.PHASES.length, 7);
+  for (let n = 1; n <= 7; n++) assert.ok(catalog.some(ex => ex.phase === n), "no exercise in phase " + n);
+  assert.ok(PWPhases.badge(3).includes(">3<") && PWPhases.badge(3).includes("Move well"));
+});
+
+test("Round Out reads phases 1 to 7 and never suggests a later phase", () => {
+  assert.strictEqual(PWSuggest.detectLevel("ACL reconstruction (Phase 6: Deceleration)"), 6);
+  assert.strictEqual(PWSuggest.detectLevel("Phase IV, progressive overload"), 4);
+  assert.strictEqual(PWSuggest.detectLevel("Return to sport testing"), 7);
+  assert.strictEqual(PWSuggest.detectLevel("Calm and protect, post-op week 1"), 1);
+  [2, 5].forEach(level => {
+    const r = PWSuggest.suggest({ catalog, program: [], text: "knee", focus: "knee", level });
+    assert.strictEqual(r.level, level);
+    assert.ok(r.suggestions.length >= 6, "phase " + level + " gave " + r.suggestions.length);
+    r.suggestions.forEach(s => assert.ok(s.level <= level, s.name + " is phase " + s.level));
+  });
+});
+
+test("Every joint has range of motion and resistance options", () => {
+  const has = (cat, pred) => catalog.some(ex => ex.category === cat && pred(ex));
+  const rom = ex => ["AROM", "AAROM", "PROM"].includes(ex.movementType);
+  const res = ex => ex.movementType === "Resisted";
+  ["shoulder", "elbow_wrist", "hand", "hip", "knee", "ankle", "cervical", "lumbar"].forEach(cat => {
+    assert.ok(has(cat, rom), cat + " has no range of motion exercise");
+    assert.ok(has(cat, res), cat + " has no resisted exercise");
+  });
 });
 
 test("Plan builder: 'TKA exercises for the right knee' builds a full protocol program", () => {
@@ -271,6 +324,195 @@ test("Plan builder: region requests get 6+ balanced exercises, mostly Starter 50
   assert.strictEqual(PWSuggest.buildPlan({ catalog, registry, text: "Left quad sets and heel slides", analyze: H.analyzeProtocolText }), null);
 });
 
+// --- Round 2: tags, body areas, phase ranges, share format, progression ---------
+test("Every exercise has tags, body areas, and a phase range", () => {
+  const bad = catalog.filter(ex => !Array.isArray(ex.tags) || !ex.tags.length || !Array.isArray(ex.regions) || !ex.regions.includes(ex.category)
+    || !(ex.phase_max >= ex.phase && ex.phase_max <= 7)).map(ex => ex.id);
+  assert.deepStrictEqual(bad, []);
+  assert.ok(catalog.filter(ex => ex.category === "vestibular").length >= 30, "vestibular exercises missing");
+  for (let n = 4; n <= 7; n++) assert.ok(catalog.filter(ex => ex.phase <= n && n <= ex.phase_max).length >= 100, "too few exercises fit phase " + n);
+});
+
+test("Share link carries edited instructions, phase, and next step, and old links still decode", () => {
+  const program = { code: "PW-AB12", clinic: "Kent", directiveIds: [], customDirectives: [], title: "", notes: "", phase: 3, nextStep: "Walk 20 minutes",
+    exercises: [{ id: "knee-101", sets: 2, reps: 10, hold: "5s", side: "Left", freq: "", cues: ["Towel under the knee", "Push down: 5 s"] }, { id: "knee-102", sets: 3, reps: 10, hold: "", side: "Right", freq: "Daily (7x/wk)" }] };
+  const out = H.decodeCompactProgram(H.encodeCompactProgram(program));
+  assert.deepStrictEqual(out.exercises[0].cues, ["Towel under the knee", "Push down: 5 s"]);
+  assert.strictEqual(out.exercises[1].cues, null);
+  assert.strictEqual(out.phase, 3);
+  assert.strictEqual(out.nextStep, "Walk 20 minutes");
+  const legacy = H.decodeCompactProgram("2~PW-AB12~Kent~ice~knee-101:2:10:5s:L:D");
+  assert.strictEqual(legacy.exercises[0].cues, null);
+  assert.strictEqual(legacy.phase, 0);
+});
+
+test("Progression defaults exist for every phase and are translated", () => {
+  const PR = require("../scripts/progression.js");
+  for (let n = 1; n <= 7; n++) {
+    assert.ok(PR.defaultCriteria(n, "knee").length > 40);
+    assert.ok(PR.defaultCriteria(n, "shoulder").length > 40);
+    assert.notStrictEqual(PR.defaultCriteria(n, "knee"), PR.defaultCriteria(n, "shoulder"));
+  }
+  const vm = require("vm");
+  const sandbox = { window: {}, document: { querySelector: () => null, head: { appendChild() {} } }, Promise };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "scripts", "i18n.js"), "utf8"), sandbox);
+  ["es", "ru", "uk"].forEach(code => {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "i18n", code + ".js"), "utf8"), sandbox);
+    PR.allDefaults().forEach(text => assert.ok(sandbox.PWI18N.hasText(code, text), code + " missing: " + text.slice(0, 40)));
+  });
+});
+
+test("Named protocol phases map to COMEBACK by name, not by the protocol's own number", () => {
+  assert.strictEqual(PWSuggest.detectLevel("Meniscectomy (Phase 1: Functional Restoration)"), 3);
+  assert.strictEqual(PWSuggest.detectLevel("Meniscectomy (Phase 2: Progressive Overload)"), 4);
+  assert.strictEqual(PWSuggest.detectLevel("Rotator Cuff Repair (Phase 5: Deceleration)"), 6);
+  assert.strictEqual(PWSuggest.detectLevel("TKA (Phase 4: High Level Adult)"), 5);
+  assert.strictEqual(PWSuggest.detectLevel("Rotator Cuff Repair (Phase 2: Supraspinatus Precautions:)"), 2);
+  assert.strictEqual(PWSuggest.detectLevel("Rotator Cuff Progressive Strengthening (Phase 3)"), 3);
+});
+
+test("Every protocol phase with criteria has plain-language patient goals, translated", () => {
+  const protocols = require("../protocols.json");
+  const PR = require("../scripts/progression.js");
+  const vm = require("vm");
+  const sandbox = { window: {}, document: { querySelector: () => null, head: { appendChild() {} } }, Promise };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "scripts", "i18n.js"), "utf8"), sandbox);
+  ["es", "ru", "uk"].forEach(code => vm.runInContext(fs.readFileSync(path.join(ROOT, "i18n", code + ".js"), "utf8"), sandbox));
+  let count = 0;
+  protocols.forEach(e => {
+    const crit = String(e.criteria || "").trim();
+    if (!crit || /^N\/A/.test(crit)) return;
+    assert.ok(e.criteria_patient, e.id + " has no patient goals");
+    count++;
+    const goals = PR.goalLines(e.criteria_patient);
+    assert.ok(goals.filter(g => !g.heading).length >= 2, e.id + " has fewer than 2 goals");
+    goals.forEach(g => {
+      assert.ok(!/\u2014/.test(g.text), e.id + " has an em dash");
+      assert.ok(!/\b(SLR|SLS|LOB|AROM|PROM|LSI|RFD|UE|AD|ADLs?)\b/.test(g.text), e.id + " has clinician shorthand: " + g.text);
+      ["es", "ru", "uk"].forEach(code => assert.ok(sandbox.PWI18N.hasText(code, g.text), code + " missing goal: " + g.text));
+    });
+  });
+  assert.ok(count >= 70, "only " + count + " protocol phases have goals");
+});
+
+test("Every exercise has one exercise type, and every strengthening exercise has a contraction", () => {
+  const TYPES = ["Passive ROM", "Assisted ROM", "Active ROM", "Stretch", "Resistance", "Balance", "Plyometric and agility", "Gait and cardio", "Vestibular", "Functional"];
+  catalog.forEach(e => {
+    assert.ok(TYPES.includes(e.exerciseType), e.id + " has type " + e.exerciseType);
+    if (e.exerciseType === "Resistance") assert.ok(["isometric", "concentric", "eccentric"].includes(e.contraction), e.id + " has no contraction");
+    if (e.contraction) assert.ok(["Resistance", "Plyometric and agility"].includes(e.exerciseType), e.id + " has a contraction but is " + e.exerciseType);
+    if (e.contraction === "isometric") assert.ok(e.isometric, e.id + " isometric mismatch");
+    if (e.exerciseType === "Passive ROM") assert.strictEqual(e.movementType, "PROM", e.id);
+  });
+});
+
+test("Access codes go to Cloudflare KV; only the review list uses Supabase", () => {
+  const C = require("../scripts/cloud-sync.js");
+  assert.strictEqual(C.CONFIG.codesApi, "/api/hep");
+  assert.ok(C.CODE_RE.test("PW-AB12") && C.CODE_RE.test("PW-AB12CD"));
+  assert.ok(!C.CODE_RE.test("PW-AB") && !C.CODE_RE.test("ab12cd") && !C.CODE_RE.test("PW-AB12CDE"));
+  assert.ok(/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(C.CONFIG.url));
+  assert.ok(/^sb_publishable_/.test(C.CONFIG.key), "only the public key belongs in the repo");
+  const src = fs.readFileSync(path.join(ROOT, "scripts", "cloud-sync.js"), "utf8");
+  assert.ok(!/save_program|get_program/.test(src), "no Supabase calls for access codes");
+  ["index.html", "patient.html"].forEach(f => {
+    const html = fs.readFileSync(path.join(ROOT, f), "utf8");
+    assert.ok(!/fetch\("\/api\/hep/.test(html), f + " should reach /api/hep only through scripts/cloud-sync.js");
+  });
+});
+
+test("Cloudflare save: the first saver's edit token protects the code", async () => {
+  const vm = require("vm");
+  const load = file => {
+    const code = fs.readFileSync(path.join(ROOT, "functions", "api", file), "utf8").replace(/export async function/g, "async function");
+    const ctx = { Response, crypto: require("crypto").webcrypto, TextEncoder, JSON, String, Uint8Array };
+    vm.createContext(ctx);
+    vm.runInContext(code + "\nthis.__f = { onRequestPost: typeof onRequestPost === 'function' ? onRequestPost : null, onRequestGet: typeof onRequestGet === 'function' ? onRequestGet : null };", ctx);
+    return ctx.__f;
+  };
+  const post = load("hep.js").onRequestPost;
+  const get = load("hep/[code].js").onRequestGet;
+  const store = new Map();
+  const env = { HEP_KV: { get: async (k, type) => (store.has(k) ? (type === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null), put: async (k, v) => { store.set(k, v); } } };
+  const save = (body) => post({ request: new Request("https://x/api/hep", { method: "POST", body: JSON.stringify(body) }), env }).then(r => r.status);
+  const A = "a".repeat(36), B = "b".repeat(36);
+  // A code saved by the older autosave (no token) is claimed by the first save that has one.
+  store.set("PW-ABC123", JSON.stringify({ exercises: [] }));
+  assert.strictEqual(await save({ code: "PW-ABC123", token: A, payload: { compact: "v1" } }), 200);
+  assert.strictEqual(await save({ code: "PW-ABC123", token: A, payload: { compact: "v2" } }), 200);
+  assert.strictEqual(await save({ code: "PW-ABC123", token: B, payload: { compact: "hijack" } }), 409);
+  assert.strictEqual(await save({ code: "PW-ABC123", payload: { compact: "no token" } }), 409);
+  assert.strictEqual(await save({ code: "PW-ABC123", token: "short", payload: {} }), 400);
+  const res = await get({ params: { code: "PW-ABC123" }, env });
+  assert.deepStrictEqual(await res.json(), { compact: "v2" });
+  assert.ok(!store.get("token:PW-ABC123").includes(A), "only the hash is stored");
+  const tokenRead = await get({ params: { code: "token:PW-ABC123" }, env });
+  assert.strictEqual(tokenRead.status, 400, "token keys cannot be read");
+});
+
+test("Abduction and adduction restrictions still cover horizontal abduction and adduction", () => {
+  // Pull-aparts and push-ups are tagged with horizontal motions after the December 2026 audit.
+  const pullApart = byId("shld-401");
+  const pushUp = byId("push-ups");
+  assert.ok(pullApart.motions.includes("shoulder_horizontal_abduction"));
+  assert.ok(pushUp.motions.includes("shoulder_horizontal_adduction"));
+  assert.strictEqual(evaluateText("No resisted shoulder abduction.", pullApart).status, "block");
+  assert.strictEqual(evaluateText("No resisted horizontal adduction of the shoulder.", pushUp).status, "block");
+  assert.strictEqual(evaluateText("No resisted shoulder abduction.", byId("elbow-bicep-curl-dumbbell")).status, "ok");
+});
+
+test("Free-leg standing work and partial isometrics get a caution, not a block", () => {
+  const nwb = "NWB w/ crutches for 6 weeks.";
+  assert.strictEqual(evaluateText(nwb, byId("standing-hamstring-curl")).status, "warn");
+  assert.strictEqual(evaluateText(nwb, byId("knee-squat-01")).status, "block");
+  const rcr = "No resisted elbow flex, shoulder flex, or supination horizontal adduction";
+  const doorway = byId("shoulder-doorway-isometrics-25-50");
+  assert.ok(doorway.isometric && doorway.motions.length > 1);
+  const v = evaluateText(rcr, doorway);
+  assert.strictEqual(v.status, "warn");
+  assert.ok(v.reasons.some(r => /skip shoulder flexion/.test(r.why || r.text || "")), "names the direction to skip");
+});
+
+test("Retired duplicates stay in the file, hidden, and point to an active exercise", () => {
+  const retired = catalog.filter(e => e.retired);
+  assert.strictEqual(retired.length, 31);
+  const ids = new Set(catalog.map(e => e.id));
+  retired.forEach(e => {
+    const keep = catalog.find(x => x.id === e.replaced_by);
+    assert.ok(keep && !keep.retired, e.id + " replaced_by " + e.replaced_by);
+  });
+  registry.forEach(p => (p.exercise_ids || []).forEach(id => assert.ok(!catalog.find(e => e.id === id).retired, p.id + " uses retired " + id)));
+});
+
+test("Review flags: the cloud module exposes add, list, and status calls, and the SQL file defines them", () => {
+  const C = require("../scripts/cloud-sync.js");
+  ["addFlag", "listFlags", "setFlagStatus"].forEach(fn => assert.strictEqual(typeof C[fn], "function", fn));
+  const sql = fs.readFileSync(path.join(ROOT, "docs", "supabase_review_flags.sql"), "utf8");
+  ["add_review_flag", "list_review_flags", "set_review_flag_status", "enable row level security"].forEach(w => assert.ok(sql.includes(w), w));
+  assert.ok(!catalog.some(e => "reviewNote" in e), "review notes live in the database, not exercises.json");
+});
+
+test("Goal lists split by line, or by sentence for a paragraph", () => {
+  const PR = require("../scripts/progression.js");
+  const lines = PR.goalLines("Before you start jogging:\nYou can hop.\n\nYou can squat.");
+  assert.deepStrictEqual(lines.map(g => g.heading), [true, false, false]);
+  const para = PR.goalLines(PR.defaultCriteria(3, "knee"));
+  assert.ok(para.length >= 3 && para.every(g => !g.heading && /\.$/.test(g.text)));
+  assert.deepStrictEqual(PR.goalLines("  "), []);
+});
+
+test("Round Out never suggests BPPV maneuvers unless the notes name BPPV", () => {
+  const plain = PWSuggest.suggest({ catalog, program: [], text: "dizziness", focus: "vestibular", level: 1 });
+  assert.ok(plain.suggestions.length >= 5);
+  assert.ok(plain.suggestions.every(s => !/maneuver/i.test(s.name)));
+  const bppv = PWSuggest.suggest({ catalog, program: [], text: "Right posterior canal BPPV", focus: "vestibular", level: 1 });
+  assert.ok(bppv.suggestions.some(s => /maneuver/i.test(s.name)));
+});
+
 // --- Patient translations (i18n/*.js) -------------------------------------------
 test("Every catalog exercise name and cue has a Spanish, Russian, and Ukrainian translation", () => {
   const vm = require("vm");
@@ -294,6 +536,7 @@ test("Every catalog exercise name and cue has a Spanish, Russian, and Ukrainian 
   });
 });
 
+Promise.all(pending).then(() => {
 let failed = 0;
 results.forEach(r => {
   console.log((r.ok ? "PASS " : "FAIL ") + r.name);
@@ -307,3 +550,4 @@ if (process.argv.includes("--browser")) {
   catch (err) { failed++; }
 }
 process.exit(failed ? 1 : 0);
+});

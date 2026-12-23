@@ -1,7 +1,1957 @@
 {
-  "generated_at": "2026-11-02",
-  "total_exercises": 290,
-  "missing_count": 0,
-  "illustrated_count": 290,
-  "by_region": {}
+  "generated_at": "2026-12-23",
+  "total_exercises": 647,
+  "missing_count": 387,
+  "illustrated_count": 260,
+  "by_region": {
+    "shoulder": 77,
+    "hand": 39,
+    "hip": 37,
+    "core": 21,
+    "elbow_wrist": 31,
+    "knee": 50,
+    "ankle": 28,
+    "cervical": 17,
+    "lumbar": 18,
+    "thoracic": 4,
+    "balance": 21,
+    "vestibular": 44
+  },
+  "missing": [
+    {
+      "id": "shld-403",
+      "name": "Sleeper Stretch",
+      "category": "shoulder"
+    },
+    {
+      "id": "hand-101",
+      "name": "Tendon Glides",
+      "category": "hand"
+    },
+    {
+      "id": "seated-internal-rotation-external-rotation",
+      "name": "Seated Hip Internal and External Rotation",
+      "category": "hip"
+    },
+    {
+      "id": "band-resisted-seated-internal-rotation-external-rotation",
+      "name": "Seated Hip Rotation with Band",
+      "category": "hip"
+    },
+    {
+      "id": "rolling-patterns",
+      "name": "Rolling Patterns",
+      "category": "core"
+    },
+    {
+      "id": "shoulder-table-slide-flexion",
+      "name": "Table Slide Shoulder Flexion",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-flexion-arom",
+      "name": "Standing Shoulder Flexion AROM",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-flexion-band",
+      "name": "Band Shoulder Flexion",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-flexion-dumbbell",
+      "name": "Standing Shoulder Flexion with Dumbbell",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-abduction-arom",
+      "name": "Standing Shoulder Abduction AROM",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-abduction-band",
+      "name": "Band Shoulder Abduction",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-extension-arom",
+      "name": "Standing Shoulder Extension AROM",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-sidelying-er-arom",
+      "name": "Sidelying Shoulder External Rotation AROM",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-sidelying-er-dumbbell",
+      "name": "Sidelying Shoulder External Rotation with Dumbbell",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-ir-arom-hand-behind-back",
+      "name": "Hand Behind Back Reach (Internal Rotation AROM)",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-sidelying-ir-dumbbell",
+      "name": "Sidelying Shoulder Internal Rotation with Dumbbell",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-cross-body-stretch",
+      "name": "Cross-Body Shoulder Stretch",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-band-chest-fly",
+      "name": "Band Chest Fly (Horizontal Adduction)",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-shrugs-dumbbell",
+      "name": "Shoulder Shrugs with Dumbbells",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-serratus-punch-dumbbell",
+      "name": "Supine Serratus Punch with Dumbbell",
+      "category": "shoulder"
+    },
+    {
+      "id": "elbow-forearm-rotation-arom",
+      "name": "Forearm Pronation and Supination AROM",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-bicep-curl-dumbbell",
+      "name": "Bicep Curl with Dumbbell",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-bicep-curl-band",
+      "name": "Band Bicep Curl",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-tricep-extension-dumbbell",
+      "name": "Overhead Tricep Extension with Dumbbell",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-tricep-pushdown-band",
+      "name": "Band Tricep Pushdown",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-flexor-stretch",
+      "name": "Wrist Flexor Stretch",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-deviation-arom",
+      "name": "Wrist Radial and Ulnar Deviation AROM",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-flexion-dumbbell",
+      "name": "Wrist Curl (Flexion) with Dumbbell",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-extension-dumbbell",
+      "name": "Wrist Extension with Dumbbell",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-flexion-band",
+      "name": "Band Wrist Flexion",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-extension-band",
+      "name": "Band Wrist Extension",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-deviation-hammer",
+      "name": "Radial and Ulnar Deviation with Hammer",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "hand-finger-extension-band",
+      "name": "Finger Extension with Rubber Band",
+      "category": "hand"
+    },
+    {
+      "id": "hand-thumb-opposition-arom",
+      "name": "Thumb Opposition AROM",
+      "category": "hand"
+    },
+    {
+      "id": "hand-putty-pinch",
+      "name": "Putty Pinch (Pad to Pad)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-fist-arom",
+      "name": "Make a Fist and Open (Finger AROM)",
+      "category": "hand"
+    },
+    {
+      "id": "hip-flexion-band-standing",
+      "name": "Standing Hip Flexion with Band",
+      "category": "hip"
+    },
+    {
+      "id": "hip-abduction-standing-arom",
+      "name": "Standing Hip Abduction",
+      "category": "hip"
+    },
+    {
+      "id": "hip-adduction-band-standing",
+      "name": "Standing Hip Adduction with Band",
+      "category": "hip"
+    },
+    {
+      "id": "hip-abduction-sidelying-ankle-weight",
+      "name": "Sidelying Hip Abduction with Ankle Weight",
+      "category": "hip"
+    },
+    {
+      "id": "hip-extension-prone-ankle-weight",
+      "name": "Prone Hip Extension with Ankle Weight",
+      "category": "hip"
+    },
+    {
+      "id": "knee-heel-prop",
+      "name": "Supine Heel Prop (Knee Extension Stretch)",
+      "category": "knee"
+    },
+    {
+      "id": "knee-laq-ankle-weight",
+      "name": "Long Arc Quad with Ankle Weight",
+      "category": "knee"
+    },
+    {
+      "id": "knee-extension-band-seated",
+      "name": "Seated Knee Extension with Band",
+      "category": "knee"
+    },
+    {
+      "id": "knee-hamstring-curl-band-seated",
+      "name": "Seated Hamstring Curl with Band",
+      "category": "knee"
+    },
+    {
+      "id": "knee-hamstring-curl-ankle-weight",
+      "name": "Standing Hamstring Curl with Ankle Weight",
+      "category": "knee"
+    },
+    {
+      "id": "ankle-dorsiflexion-band",
+      "name": "Band Ankle Dorsiflexion",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-plantarflexion-band",
+      "name": "Band Ankle Plantarflexion",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-inversion-band",
+      "name": "Band Ankle Inversion",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-eversion-band",
+      "name": "Band Ankle Eversion",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-inversion-eversion-arom",
+      "name": "Ankle Inversion and Eversion AROM",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-alphabet",
+      "name": "Ankle Alphabet",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-seated-calf-raise-weight",
+      "name": "Seated Calf Raise with Weight",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-towel-calf-stretch",
+      "name": "Long-Sitting Calf Stretch with Towel",
+      "category": "ankle"
+    },
+    {
+      "id": "cerv-isometric-flexion",
+      "name": "Cervical Isometric Flexion",
+      "category": "cervical"
+    },
+    {
+      "id": "cerv-isometric-extension",
+      "name": "Cervical Isometric Extension",
+      "category": "cervical"
+    },
+    {
+      "id": "cerv-isometric-sidebend",
+      "name": "Cervical Isometric Side Bend",
+      "category": "cervical"
+    },
+    {
+      "id": "cerv-isometric-rotation",
+      "name": "Cervical Isometric Rotation",
+      "category": "cervical"
+    },
+    {
+      "id": "cerv-chin-tuck-head-lift",
+      "name": "Supine Chin Tuck with Head Lift",
+      "category": "cervical"
+    },
+    {
+      "id": "lumbar-dumbbell-side-bend",
+      "name": "Standing Side Bend with Dumbbell",
+      "category": "lumbar"
+    },
+    {
+      "id": "lumbar-seated-trunk-rotation-arom",
+      "name": "Seated Trunk Rotation AROM",
+      "category": "lumbar"
+    },
+    {
+      "id": "lumbar-band-trunk-rotation",
+      "name": "Standing Band Trunk Rotation",
+      "category": "lumbar"
+    },
+    {
+      "id": "thor-seated-extension-chair",
+      "name": "Seated Thoracic Extension over Chair",
+      "category": "thoracic"
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "category": "knee"
+    },
+    {
+      "id": "forward-lunge",
+      "name": "Forward Lunge",
+      "category": "knee"
+    },
+    {
+      "id": "arnold-press",
+      "name": "Arnold Press",
+      "category": "shoulder"
+    },
+    {
+      "id": "single-leg-squat-to-box",
+      "name": "Single-Leg Squat to Box",
+      "category": "knee"
+    },
+    {
+      "id": "single-leg-hops-in-place",
+      "name": "Single-Leg Hops in Place",
+      "category": "ankle"
+    },
+    {
+      "id": "deceleration-snap-downs",
+      "name": "Deceleration Snap-Downs",
+      "category": "knee"
+    },
+    {
+      "id": "jog-walk-progression",
+      "name": "Jog-Walk Progression",
+      "category": "knee"
+    },
+    {
+      "id": "countermovement-jump",
+      "name": "Squat Jump (Countermovement Jump)",
+      "category": "knee"
+    },
+    {
+      "id": "single-leg-hop-for-distance",
+      "name": "Single-Leg Hop for Distance",
+      "category": "knee"
+    },
+    {
+      "id": "triple-hop-for-distance",
+      "name": "Triple Hop for Distance",
+      "category": "knee"
+    },
+    {
+      "id": "supine-hamstring-stretch-strap",
+      "name": "Supine Hamstring Stretch with Strap",
+      "category": "knee"
+    },
+    {
+      "id": "supine-hamstring-stretch",
+      "name": "Supine Hamstring Stretch",
+      "category": "knee"
+    },
+    {
+      "id": "standing-hamstring-stretch-step",
+      "name": "Standing Hamstring Stretch on Step",
+      "category": "knee"
+    },
+    {
+      "id": "doorway-pec-stretch-90",
+      "name": "Doorway Pec Stretch at 90 Degrees",
+      "category": "shoulder"
+    },
+    {
+      "id": "doorway-pec-stretch-60",
+      "name": "Doorway Pec Stretch at 60 Degrees",
+      "category": "shoulder"
+    },
+    {
+      "id": "doorway-pec-stretch-120",
+      "name": "Doorway Pec Stretch at 120 Degrees",
+      "category": "shoulder"
+    },
+    {
+      "id": "corner-pec-stretch",
+      "name": "Corner Pec Major Stretch",
+      "category": "shoulder"
+    },
+    {
+      "id": "corner-pec-minor-stretch",
+      "name": "Corner Pec Minor Stretch",
+      "category": "shoulder"
+    },
+    {
+      "id": "supine-chest-stretch",
+      "name": "Supine Chest Stretch with Elbows Bent",
+      "category": "shoulder"
+    },
+    {
+      "id": "prone-chest-stretch-chair",
+      "name": "Kneeling Chest and Lat Stretch on Chair",
+      "category": "shoulder"
+    },
+    {
+      "id": "standing-l-stretch-counter",
+      "name": "Standing L Stretch at Counter",
+      "category": "thoracic"
+    },
+    {
+      "id": "standing-biceps-stretch-wall",
+      "name": "Standing Biceps Stretch at Wall",
+      "category": "shoulder"
+    },
+    {
+      "id": "wrist-prayer-stretch",
+      "name": "Wrist Prayer Stretch",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "scm-stretch",
+      "name": "Sternocleidomastoid Stretch",
+      "category": "cervical"
+    },
+    {
+      "id": "lower-cervical-upper-thoracic-stretch",
+      "name": "Standing Lower Neck and Upper Back Stretch",
+      "category": "cervical"
+    },
+    {
+      "id": "suboccipital-release-ball",
+      "name": "Supine Suboccipital Release with Tennis Ball",
+      "category": "cervical"
+    },
+    {
+      "id": "supine-chin-tuck",
+      "name": "Supine Chin Tuck",
+      "category": "cervical"
+    },
+    {
+      "id": "seated-cervical-rotation-towel",
+      "name": "Seated Assisted Cervical Rotation with Towel",
+      "category": "cervical"
+    },
+    {
+      "id": "supine-itb-stretch-strap",
+      "name": "Supine IT Band Stretch with Strap",
+      "category": "hip"
+    },
+    {
+      "id": "standing-itb-stretch",
+      "name": "Standing IT Band Stretch",
+      "category": "hip"
+    },
+    {
+      "id": "seated-piriformis-stretch",
+      "name": "Seated Piriformis Stretch",
+      "category": "hip"
+    },
+    {
+      "id": "supine-piriformis-stretch-heel-to-hip",
+      "name": "Supine Piriformis Stretch, Knee to Opposite Shoulder",
+      "category": "hip"
+    },
+    {
+      "id": "supine-piriformis-stretch-leg-straight",
+      "name": "Supine Piriformis Stretch with Leg Straight",
+      "category": "hip"
+    },
+    {
+      "id": "standing-hip-flexor-stretch",
+      "name": "Standing Hip Flexor Stretch",
+      "category": "hip"
+    },
+    {
+      "id": "half-kneeling-hip-flexor-stretch-sidebend",
+      "name": "Half-Kneeling Hip Flexor Stretch with Side Bend",
+      "category": "hip"
+    },
+    {
+      "id": "supine-butterfly-stretch",
+      "name": "Supine Butterfly Groin Stretch",
+      "category": "hip"
+    },
+    {
+      "id": "side-lunge-adductor-stretch",
+      "name": "Side Lunge Adductor Stretch",
+      "category": "hip"
+    },
+    {
+      "id": "supine-pelvic-floor-stretch",
+      "name": "Supine Pelvic Floor Stretch (Happy Baby)",
+      "category": "hip"
+    },
+    {
+      "id": "standing-quad-stretch",
+      "name": "Standing Quadriceps Stretch",
+      "category": "knee"
+    },
+    {
+      "id": "standing-quad-stretch-chair",
+      "name": "Standing Quadriceps Stretch with Chair",
+      "category": "knee"
+    },
+    {
+      "id": "seated-knee-extension-stretch-chair",
+      "name": "Seated Knee Extension Stretch with Chair",
+      "category": "knee"
+    },
+    {
+      "id": "heel-prop-with-weight",
+      "name": "Supine Knee Extension Stretch with Weight",
+      "category": "knee"
+    },
+    {
+      "id": "seated-heel-slide-towel",
+      "name": "Long-Sitting Heel Slide with Towel",
+      "category": "knee"
+    },
+    {
+      "id": "standing-calf-stretch-step",
+      "name": "Standing Calf Stretch on Step",
+      "category": "ankle"
+    },
+    {
+      "id": "plantar-fascia-ball-roll",
+      "name": "Plantar Fascia Roll with Small Ball",
+      "category": "ankle"
+    },
+    {
+      "id": "seated-plantar-fascia-stretch",
+      "name": "Seated Plantar Fascia Stretch",
+      "category": "ankle"
+    },
+    {
+      "id": "toe-yoga",
+      "name": "Toe Yoga",
+      "category": "ankle"
+    },
+    {
+      "id": "seated-heel-raise",
+      "name": "Seated Heel Raise",
+      "category": "ankle"
+    },
+    {
+      "id": "ql-stretch-chair",
+      "name": "Standing Quadratus Lumborum Stretch with Chair",
+      "category": "lumbar"
+    },
+    {
+      "id": "childs-pose-sidebend",
+      "name": "Child's Pose with Side Bend",
+      "category": "lumbar"
+    },
+    {
+      "id": "cat-cow-childs-pose",
+      "name": "Cat-Cow to Child's Pose",
+      "category": "lumbar"
+    },
+    {
+      "id": "standing-lumbar-flexion-counter",
+      "name": "Standing Lumbar Flexion Stretch at Counter",
+      "category": "lumbar"
+    },
+    {
+      "id": "seated-flexion-stretch-ball",
+      "name": "Seated Flexion Stretch with Ball",
+      "category": "lumbar"
+    },
+    {
+      "id": "seated-thoracic-extension-overhead-reach",
+      "name": "Seated Thoracic Extension with Overhead Reach",
+      "category": "thoracic"
+    },
+    {
+      "id": "seated-sciatic-nerve-tensioner",
+      "name": "Seated Sciatic Nerve Tensioner",
+      "category": "lumbar"
+    },
+    {
+      "id": "seated-slump-nerve-glide",
+      "name": "Seated Slump Nerve Glide (Slider)",
+      "category": "lumbar"
+    },
+    {
+      "id": "supine-sciatic-nerve-glide",
+      "name": "Supine Sciatic Nerve Glide",
+      "category": "lumbar"
+    },
+    {
+      "id": "standing-median-nerve-glide",
+      "name": "Standing Median Nerve Glide",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "table-lean-shoulder-flexion",
+      "name": "Standing Shoulder and Trunk Flexion at Table",
+      "category": "shoulder"
+    },
+    {
+      "id": "standing-shoulder-er-dowel",
+      "name": "Standing Shoulder External Rotation with Dowel",
+      "category": "shoulder"
+    },
+    {
+      "id": "wall-slide-shoulder-flexion-towel",
+      "name": "Shoulder Flexion Wall Slide with Towel",
+      "category": "shoulder"
+    },
+    {
+      "id": "wall-walk-shoulder-flexion",
+      "name": "Standing Shoulder Flexion Wall Walk",
+      "category": "shoulder"
+    },
+    {
+      "id": "seated-shoulder-abduction-towel-slide",
+      "name": "Seated Shoulder Abduction Towel Slide",
+      "category": "shoulder"
+    },
+    {
+      "id": "pulley-shoulder-flexion",
+      "name": "Seated Shoulder Flexion with Pulley",
+      "category": "shoulder"
+    },
+    {
+      "id": "supine-flexion-hands-clasped",
+      "name": "Supine Shoulder Flexion with Hands Clasped",
+      "category": "shoulder"
+    },
+    {
+      "id": "standing-shoulder-extension-dowel",
+      "name": "Standing Shoulder Extension with Dowel",
+      "category": "shoulder"
+    },
+    {
+      "id": "sidelying-shoulder-abduction",
+      "name": "Sidelying Shoulder Abduction, Palm Forward",
+      "category": "shoulder"
+    },
+    {
+      "id": "iso-shoulder-flexion-wall",
+      "name": "Isometric Shoulder Flexion at Wall",
+      "category": "shoulder"
+    },
+    {
+      "id": "iso-shoulder-extension-wall",
+      "name": "Isometric Shoulder Extension at Wall",
+      "category": "shoulder"
+    },
+    {
+      "id": "iso-shoulder-abduction-wall",
+      "name": "Isometric Shoulder Abduction at Wall",
+      "category": "shoulder"
+    },
+    {
+      "id": "iso-shoulder-er",
+      "name": "Isometric Shoulder External Rotation",
+      "category": "shoulder"
+    },
+    {
+      "id": "iso-shoulder-ir",
+      "name": "Isometric Shoulder Internal Rotation",
+      "category": "shoulder"
+    },
+    {
+      "id": "band-er-scapular-retraction",
+      "name": "Band External Rotation with Scapular Retraction",
+      "category": "shoulder"
+    },
+    {
+      "id": "band-scapular-retraction",
+      "name": "Band Scapular Retraction",
+      "category": "shoulder"
+    },
+    {
+      "id": "standing-band-row",
+      "name": "Standing Band Row",
+      "category": "shoulder"
+    },
+    {
+      "id": "band-diagonal-horizontal-abduction",
+      "name": "Band Diagonal Horizontal Abduction",
+      "category": "shoulder"
+    },
+    {
+      "id": "supine-band-horizontal-abduction",
+      "name": "Supine Band Horizontal Abduction",
+      "category": "shoulder"
+    },
+    {
+      "id": "prone-y",
+      "name": "Prone Y Raise",
+      "category": "shoulder"
+    },
+    {
+      "id": "prone-t",
+      "name": "Prone T Raise (Horizontal Abduction)",
+      "category": "shoulder"
+    },
+    {
+      "id": "prone-w",
+      "name": "Prone W Raise",
+      "category": "shoulder"
+    },
+    {
+      "id": "low-trap-setting-wall",
+      "name": "Low Trap Setting at Wall",
+      "category": "shoulder"
+    },
+    {
+      "id": "wall-ball-circles",
+      "name": "Standing Wall Ball Circles",
+      "category": "shoulder"
+    },
+    {
+      "id": "wall-clock-band",
+      "name": "Wall Clock with Band",
+      "category": "shoulder"
+    },
+    {
+      "id": "band-er-reactive",
+      "name": "Reactive Band External Rotation Hold",
+      "category": "shoulder"
+    },
+    {
+      "id": "band-ir-reactive",
+      "name": "Reactive Band Internal Rotation Hold",
+      "category": "shoulder"
+    },
+    {
+      "id": "band-er-90-90",
+      "name": "Standing Band External Rotation at 90 Degrees",
+      "category": "shoulder"
+    },
+    {
+      "id": "sit-to-stand",
+      "name": "Sit to Stand",
+      "category": "knee"
+    },
+    {
+      "id": "squat-to-chair",
+      "name": "Squat with Chair Touch",
+      "category": "knee"
+    },
+    {
+      "id": "supine-short-arc-quad",
+      "name": "Supine Short Arc Quad",
+      "category": "knee"
+    },
+    {
+      "id": "hooklying-clamshell-band",
+      "name": "Hooklying Clamshell with Band",
+      "category": "hip"
+    },
+    {
+      "id": "hooklying-iso-hip-flexion",
+      "name": "Hooklying Isometric Hip Flexion",
+      "category": "hip"
+    },
+    {
+      "id": "supine-hip-rotation-arom",
+      "name": "Supine Hip Internal and External Rotation",
+      "category": "hip"
+    },
+    {
+      "id": "sidelying-reverse-clamshell",
+      "name": "Sidelying Reverse Clamshell",
+      "category": "hip"
+    },
+    {
+      "id": "bridge-ball-between-knees",
+      "name": "Bridge with Ball Between Knees",
+      "category": "hip"
+    },
+    {
+      "id": "single-leg-bridge",
+      "name": "Single-Leg Bridge",
+      "category": "hip"
+    },
+    {
+      "id": "marching-bridge",
+      "name": "Marching Bridge",
+      "category": "hip"
+    },
+    {
+      "id": "side-stepping-counter",
+      "name": "Side Stepping with Counter Support",
+      "category": "hip"
+    },
+    {
+      "id": "forward-monster-walks",
+      "name": "Forward Monster Walks",
+      "category": "hip"
+    },
+    {
+      "id": "backward-monster-walks",
+      "name": "Backward Monster Walks",
+      "category": "hip"
+    },
+    {
+      "id": "forward-t-balance",
+      "name": "Forward T Balance",
+      "category": "balance"
+    },
+    {
+      "id": "runners-step-up",
+      "name": "Runner's Step-Up",
+      "category": "knee"
+    },
+    {
+      "id": "lateral-lunge",
+      "name": "Lateral Lunge",
+      "category": "knee"
+    },
+    {
+      "id": "standing-eccentric-heel-raise",
+      "name": "Standing Eccentric Heel Raise",
+      "category": "ankle"
+    },
+    {
+      "id": "tandem-stance",
+      "name": "Tandem Stance",
+      "category": "balance"
+    },
+    {
+      "id": "tandem-stance-foam",
+      "name": "Tandem Stance on Foam",
+      "category": "balance"
+    },
+    {
+      "id": "tandem-stance-foam-eyes-closed",
+      "name": "Tandem Stance on Foam, Eyes Closed",
+      "category": "balance"
+    },
+    {
+      "id": "tandem-stance-eyes-closed",
+      "name": "Tandem Stance, Eyes Closed",
+      "category": "balance"
+    },
+    {
+      "id": "single-leg-balance-eyes-closed",
+      "name": "Single-Leg Balance, Eyes Closed",
+      "category": "balance"
+    },
+    {
+      "id": "backward-tandem-walking",
+      "name": "Backward Tandem Walking",
+      "category": "balance"
+    },
+    {
+      "id": "supine-9090-toe-touch",
+      "name": "Supine 90/90 Alternating Toe Touch",
+      "category": "core"
+    },
+    {
+      "id": "supine-9090-bracing",
+      "name": "Supine 90/90 Abdominal Bracing",
+      "category": "core"
+    },
+    {
+      "id": "quadruped-arm-lift",
+      "name": "Quadruped Alternating Arm Lift",
+      "category": "core"
+    },
+    {
+      "id": "hooklying-march-and-lower",
+      "name": "Hooklying Sequential Leg March and Lower",
+      "category": "core"
+    },
+    {
+      "id": "abdominal-press-ball",
+      "name": "Abdominal Press into Ball",
+      "category": "core"
+    },
+    {
+      "id": "prone-alternating-arm-leg-lift",
+      "name": "Prone Alternating Arm and Leg Lifts",
+      "category": "lumbar"
+    },
+    {
+      "id": "vor-x1-seated",
+      "name": "Gaze Stabilization (VOR x1), Seated",
+      "category": "vestibular"
+    },
+    {
+      "id": "vor-x1-standing",
+      "name": "Gaze Stabilization (VOR x1), Standing",
+      "category": "vestibular"
+    },
+    {
+      "id": "vor-x2-standing",
+      "name": "Gaze Stabilization (VOR x2), Standing",
+      "category": "vestibular"
+    },
+    {
+      "id": "vor-walking",
+      "name": "Walking Gaze Stabilization",
+      "category": "vestibular"
+    },
+    {
+      "id": "vor-walking-backward",
+      "name": "Backward Walking Gaze Stabilization",
+      "category": "vestibular"
+    },
+    {
+      "id": "smooth-pursuit-horizontal",
+      "name": "Smooth Pursuit, Horizontal",
+      "category": "vestibular"
+    },
+    {
+      "id": "smooth-pursuit-vertical",
+      "name": "Smooth Pursuit, Vertical",
+      "category": "vestibular"
+    },
+    {
+      "id": "smooth-pursuit-diagonal",
+      "name": "Smooth Pursuit, Diagonal",
+      "category": "vestibular"
+    },
+    {
+      "id": "saccades-horizontal",
+      "name": "Saccades, Horizontal",
+      "category": "vestibular"
+    },
+    {
+      "id": "saccades-vertical",
+      "name": "Saccades, Vertical",
+      "category": "vestibular"
+    },
+    {
+      "id": "saccades-diagonal",
+      "name": "Saccades, Diagonal",
+      "category": "vestibular"
+    },
+    {
+      "id": "vor-cancellation-seated",
+      "name": "VOR Cancellation, Seated",
+      "category": "vestibular"
+    },
+    {
+      "id": "vor-cancellation-standing",
+      "name": "VOR Cancellation, Standing",
+      "category": "vestibular"
+    },
+    {
+      "id": "imaginary-target-head-rotation",
+      "name": "Remembered Target with Head Turns",
+      "category": "vestibular"
+    },
+    {
+      "id": "imaginary-target-head-nod",
+      "name": "Remembered Target with Head Nods",
+      "category": "vestibular"
+    },
+    {
+      "id": "brock-string",
+      "name": "Brock String",
+      "category": "vestibular"
+    },
+    {
+      "id": "pencil-pushups",
+      "name": "Pencil Push-Ups",
+      "category": "vestibular"
+    },
+    {
+      "id": "habituation-seated-fold-over",
+      "name": "Seated Fold-Over Habituation",
+      "category": "vestibular"
+    },
+    {
+      "id": "habituation-nose-to-knee",
+      "name": "Seated Nose to Knee Habituation",
+      "category": "vestibular"
+    },
+    {
+      "id": "habituation-head-nods",
+      "name": "Seated Head Nods Habituation",
+      "category": "vestibular"
+    },
+    {
+      "id": "habituation-head-turns",
+      "name": "Seated Head Turns Habituation",
+      "category": "vestibular"
+    },
+    {
+      "id": "habituation-supine-to-sidelying",
+      "name": "Supine to Sidelying Habituation",
+      "category": "vestibular"
+    },
+    {
+      "id": "habituation-side-to-side",
+      "name": "Sidelying to Sidelying Habituation",
+      "category": "vestibular"
+    },
+    {
+      "id": "habituation-supine-to-sit",
+      "name": "Supine to Long Sitting Habituation",
+      "category": "vestibular"
+    },
+    {
+      "id": "self-epley",
+      "name": "Self-Epley Maneuver",
+      "category": "vestibular"
+    },
+    {
+      "id": "liberatory-maneuver",
+      "name": "Liberatory (Semont) Maneuver, Posterior Canal",
+      "category": "vestibular"
+    },
+    {
+      "id": "standing-head-rotation",
+      "name": "Standing Balance with Head Turns",
+      "category": "vestibular"
+    },
+    {
+      "id": "standing-head-nods",
+      "name": "Standing Balance with Head Nods",
+      "category": "vestibular"
+    },
+    {
+      "id": "narrow-stance-eyes-closed-head-nods",
+      "name": "Narrow Stance, Eyes Closed, with Head Nods",
+      "category": "vestibular"
+    },
+    {
+      "id": "tandem-stance-head-nods",
+      "name": "Tandem Stance with Head Nods",
+      "category": "vestibular"
+    },
+    {
+      "id": "romberg-to-tandem",
+      "name": "Romberg to Tandem Stance Progression",
+      "category": "balance"
+    },
+    {
+      "id": "corner-balance-feet-together-eo",
+      "name": "Corner Balance, Feet Together, Eyes Open",
+      "category": "balance"
+    },
+    {
+      "id": "corner-balance-feet-together-ec",
+      "name": "Corner Balance, Feet Together, Eyes Closed",
+      "category": "balance"
+    },
+    {
+      "id": "corner-balance-feet-apart-ec-head-turns",
+      "name": "Corner Balance, Feet Apart, Eyes Closed with Head Turns",
+      "category": "vestibular"
+    },
+    {
+      "id": "semi-tandem-corner-eo",
+      "name": "Semi-Tandem Corner Balance, Eyes Open",
+      "category": "balance"
+    },
+    {
+      "id": "semi-tandem-corner-ec",
+      "name": "Semi-Tandem Corner Balance, Eyes Closed",
+      "category": "balance"
+    },
+    {
+      "id": "semi-tandem-corner-head-nods",
+      "name": "Semi-Tandem Corner Balance with Head Nods",
+      "category": "vestibular"
+    },
+    {
+      "id": "walking-head-turns",
+      "name": "Walking with Head Turns",
+      "category": "vestibular"
+    },
+    {
+      "id": "walking-head-nods",
+      "name": "Walking with Head Nods",
+      "category": "vestibular"
+    },
+    {
+      "id": "walking-diagonal-head-turns",
+      "name": "Walking with Diagonal Head Turns",
+      "category": "vestibular"
+    },
+    {
+      "id": "walk-turns",
+      "name": "Walking Turns",
+      "category": "vestibular"
+    },
+    {
+      "id": "ball-circles-eyes-follow",
+      "name": "Standing Ball Circles with Eyes Following",
+      "category": "vestibular"
+    },
+    {
+      "id": "ball-diagonal-eyes-follow",
+      "name": "Standing Diagonal Ball Lift with Eyes Following",
+      "category": "vestibular"
+    },
+    {
+      "id": "ball-toss-eye-tracking",
+      "name": "Ball Toss with Eye Tracking",
+      "category": "vestibular"
+    },
+    {
+      "id": "ball-toss-walking",
+      "name": "Ball Toss with Eye Tracking While Walking",
+      "category": "vestibular"
+    },
+    {
+      "id": "chest-pass-wall",
+      "name": "Medicine Ball Chest Pass to Wall",
+      "category": "shoulder"
+    },
+    {
+      "id": "overhead-ball-throw",
+      "name": "Overhead Medicine Ball Throw",
+      "category": "shoulder"
+    },
+    {
+      "id": "wall-dribble-90-90",
+      "name": "Ball Dribbles at 90/90",
+      "category": "shoulder"
+    },
+    {
+      "id": "wall-dribble-overhead",
+      "name": "Overhead Ball Dribbles",
+      "category": "shoulder"
+    },
+    {
+      "id": "prone-ball-drops-90-90",
+      "name": "Prone Ball Drops at 90/90",
+      "category": "shoulder"
+    },
+    {
+      "id": "plyo-pushup-wall",
+      "name": "Plyometric Wall Push-Up",
+      "category": "shoulder"
+    },
+    {
+      "id": "plyo-pushup",
+      "name": "Plyometric Push-Up",
+      "category": "shoulder"
+    },
+    {
+      "id": "rotational-ball-throw",
+      "name": "Rotational Medicine Ball Throw",
+      "category": "core"
+    },
+    {
+      "id": "ball-slams",
+      "name": "Medicine Ball Slams",
+      "category": "core"
+    },
+    {
+      "id": "landmine-press",
+      "name": "Half-Kneeling Landmine Press",
+      "category": "shoulder"
+    },
+    {
+      "id": "bottoms-up-kb-press",
+      "name": "Bottoms-Up Kettlebell Press",
+      "category": "shoulder"
+    },
+    {
+      "id": "overhead-carry",
+      "name": "Overhead Carry",
+      "category": "shoulder"
+    },
+    {
+      "id": "turkish-get-up",
+      "name": "Turkish Get-Up",
+      "category": "core"
+    },
+    {
+      "id": "bear-crawl",
+      "name": "Bear Crawl",
+      "category": "core"
+    },
+    {
+      "id": "interval-throwing",
+      "name": "Interval Throwing Program",
+      "category": "shoulder"
+    },
+    {
+      "id": "wrist-roller",
+      "name": "Wrist Roller",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "plate-pinch",
+      "name": "Plate Pinch Hold",
+      "category": "hand"
+    },
+    {
+      "id": "flexbar-twist",
+      "name": "FlexBar Twist (Tyler Twist)",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "rice-bucket",
+      "name": "Rice Bucket Hand Exercises",
+      "category": "hand"
+    },
+    {
+      "id": "farmer-carry-grip",
+      "name": "Grip Carry with Thick Handles",
+      "category": "hand"
+    },
+    {
+      "id": "quadruped-cervical-stabilization",
+      "name": "Quadruped Neck Stabilization",
+      "category": "cervical"
+    },
+    {
+      "id": "prone-cervical-extension-hold",
+      "name": "Prone Neck Extension Hold",
+      "category": "cervical"
+    },
+    {
+      "id": "band-cervical-isometrics",
+      "name": "Band Neck Isometric Walkouts",
+      "category": "cervical"
+    },
+    {
+      "id": "hip-hinge-dowel",
+      "name": "Hip Hinge with Dowel",
+      "category": "lumbar"
+    },
+    {
+      "id": "kb-deadlift",
+      "name": "Kettlebell Deadlift",
+      "category": "hip"
+    },
+    {
+      "id": "plank-with-reach",
+      "name": "Plank with Arm Reach",
+      "category": "core"
+    },
+    {
+      "id": "side-plank-rotation",
+      "name": "Side Plank with Rotation",
+      "category": "core"
+    },
+    {
+      "id": "pallof-press-rotation",
+      "name": "Pallof Press with Rotation",
+      "category": "core"
+    },
+    {
+      "id": "ab-wheel-rollout",
+      "name": "Ab Wheel Rollout from Knees",
+      "category": "core"
+    },
+    {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Side Plank",
+      "category": "hip"
+    },
+    {
+      "id": "nordic-hamstring-curl",
+      "name": "Nordic Hamstring Curl",
+      "category": "knee"
+    },
+    {
+      "id": "single-leg-db-rdl",
+      "name": "Single-Leg Dumbbell Romanian Deadlift",
+      "category": "hip"
+    },
+    {
+      "id": "weighted-step-up",
+      "name": "Weighted Step-Up",
+      "category": "knee"
+    },
+    {
+      "id": "hip-airplane",
+      "name": "Hip Airplane",
+      "category": "hip"
+    },
+    {
+      "id": "single-leg-calf-raise",
+      "name": "Single-Leg Calf Raise",
+      "category": "ankle"
+    },
+    {
+      "id": "weighted-calf-raise",
+      "name": "Weighted Calf Raise",
+      "category": "ankle"
+    },
+    {
+      "id": "pogo-hops",
+      "name": "Pogo Hops",
+      "category": "ankle"
+    },
+    {
+      "id": "single-leg-pogo-hops",
+      "name": "Single-Leg Pogo Hops",
+      "category": "ankle"
+    },
+    {
+      "id": "jump-rope",
+      "name": "Jump Rope",
+      "category": "ankle"
+    },
+    {
+      "id": "lateral-line-hops",
+      "name": "Lateral Line Hops",
+      "category": "ankle"
+    },
+    {
+      "id": "hop-and-stick",
+      "name": "Hop and Stick",
+      "category": "knee"
+    },
+    {
+      "id": "box-jump",
+      "name": "Box Jump",
+      "category": "knee"
+    },
+    {
+      "id": "depth-drop",
+      "name": "Depth Drop to Stick",
+      "category": "knee"
+    },
+    {
+      "id": "broad-jump",
+      "name": "Broad Jump",
+      "category": "knee"
+    },
+    {
+      "id": "lateral-bounds",
+      "name": "Lateral Bounds",
+      "category": "knee"
+    },
+    {
+      "id": "skater-hops",
+      "name": "Skater Hops",
+      "category": "knee"
+    },
+    {
+      "id": "tuck-jumps",
+      "name": "Tuck Jumps",
+      "category": "knee"
+    },
+    {
+      "id": "bounding",
+      "name": "Bounding",
+      "category": "knee"
+    },
+    {
+      "id": "crossover-hop",
+      "name": "Crossover Hop for Distance",
+      "category": "knee"
+    },
+    {
+      "id": "timed-6m-hop",
+      "name": "Timed 6-Meter Single-Leg Hop",
+      "category": "knee"
+    },
+    {
+      "id": "single-leg-lateral-hop",
+      "name": "Single-Leg Lateral Hop",
+      "category": "knee"
+    },
+    {
+      "id": "t-test-agility",
+      "name": "T-Test Agility Drill",
+      "category": "knee"
+    },
+    {
+      "id": "shuttle-run",
+      "name": "Shuttle Run",
+      "category": "knee"
+    },
+    {
+      "id": "sprint-decel",
+      "name": "Sprint to Deceleration Stop",
+      "category": "knee"
+    },
+    {
+      "id": "contrast-squat-jump",
+      "name": "Contrast Pair: Heavy Squat then Jump",
+      "category": "knee"
+    },
+    {
+      "id": "sport-specific-drills",
+      "name": "Sport-Specific Drills",
+      "category": "knee"
+    },
+    {
+      "id": "single-leg-ball-catch",
+      "name": "Single-Leg Balance with Ball Catch",
+      "category": "balance"
+    },
+    {
+      "id": "perturbation-foam",
+      "name": "Single-Leg Balance with Perturbations",
+      "category": "balance"
+    },
+    {
+      "id": "pull-ups",
+      "name": "Pull-Ups",
+      "category": "shoulder"
+    },
+    {
+      "id": "plyo-throw-90-90",
+      "name": "Single-Arm Plyometric Ball Throws at 90/90",
+      "category": "shoulder"
+    },
+    {
+      "id": "reverse-catch-decel",
+      "name": "Reverse Catch Deceleration Throws",
+      "category": "shoulder"
+    },
+    {
+      "id": "overhead-sport-swing",
+      "name": "Overhead Sport Swing Progression",
+      "category": "shoulder"
+    },
+    {
+      "id": "one-arm-med-ball-throw",
+      "name": "Single-Arm Overhead Medicine Ball Throw",
+      "category": "shoulder"
+    },
+    {
+      "id": "wrist-flick-throws",
+      "name": "Wrist Flick Ball Throws",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "leverage-hammer-rotations",
+      "name": "Leverage Bar Rotations",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "one-hand-reactive-catch",
+      "name": "One-Hand Reactive Ball Catches",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "grip-power-catch-squeeze",
+      "name": "Grip Power Catch and Squeeze",
+      "category": "hand"
+    },
+    {
+      "id": "supported-hang-grip",
+      "name": "Supported Bar Hang",
+      "category": "hand"
+    },
+    {
+      "id": "neck-partner-perturbation",
+      "name": "Neck Stability with Partner Pushes",
+      "category": "cervical"
+    },
+    {
+      "id": "heavy-band-neck-4-way",
+      "name": "Heavy Band Neck Strengthening, 4-Way",
+      "category": "cervical"
+    },
+    {
+      "id": "neck-reaction-drill",
+      "name": "Neck Bracing on Cue",
+      "category": "cervical"
+    },
+    {
+      "id": "trap-bar-deadlift",
+      "name": "Trap Bar Deadlift",
+      "category": "lumbar"
+    },
+    {
+      "id": "max-rotational-throw",
+      "name": "Max-Effort Rotational Medicine Ball Throw",
+      "category": "core"
+    },
+    {
+      "id": "landmine-rotation",
+      "name": "Landmine Rotation",
+      "category": "core"
+    },
+    {
+      "id": "loaded-carry-medley",
+      "name": "Loaded Carry Medley",
+      "category": "core"
+    },
+    {
+      "id": "hanging-knee-raise",
+      "name": "Hanging Knee Raise",
+      "category": "core"
+    },
+    {
+      "id": "single-leg-box-jump",
+      "name": "Single-Leg Box Jump",
+      "category": "hip"
+    },
+    {
+      "id": "lateral-bound-to-sprint",
+      "name": "Lateral Bound to Sprint",
+      "category": "hip"
+    },
+    {
+      "id": "heavy-hip-thrust",
+      "name": "Barbell Hip Thrust",
+      "category": "hip"
+    },
+    {
+      "id": "depth-jump-vertical",
+      "name": "Depth Jump to Vertical Jump",
+      "category": "ankle"
+    },
+    {
+      "id": "sl-multidirectional-hops",
+      "name": "Single-Leg Multidirectional Hop Circuit",
+      "category": "ankle"
+    },
+    {
+      "id": "repeated-lateral-hops-sl",
+      "name": "Repeated Single-Leg Lateral Hops",
+      "category": "ankle"
+    },
+    {
+      "id": "acceleration-starts",
+      "name": "Sprint Acceleration Starts",
+      "category": "ankle"
+    },
+    {
+      "id": "reactive-sl-sport-task",
+      "name": "Single-Leg Balance with Sport Task",
+      "category": "balance"
+    },
+    {
+      "id": "sl-landing-perturbation",
+      "name": "Single-Leg Landing with Partner Push",
+      "category": "balance"
+    },
+    {
+      "id": "catch-while-turning",
+      "name": "Turn and Catch",
+      "category": "vestibular"
+    },
+    {
+      "id": "head-turns-running",
+      "name": "Head Turns While Jogging",
+      "category": "vestibular"
+    },
+    {
+      "id": "swing-implement-progression",
+      "name": "Swing Progression with Bat, Racket, or Club",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "forearm-snap-passes",
+      "name": "Medicine Ball Forearm Snap Passes",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "finger-band-snaps",
+      "name": "Rubber Band Finger Snaps for Speed",
+      "category": "hand"
+    },
+    {
+      "id": "towel-wring-max",
+      "name": "Max-Effort Towel Wring",
+      "category": "hand"
+    },
+    {
+      "id": "quadruped-neck-reach",
+      "name": "Four-Point Neck Stability with Arm Reach",
+      "category": "cervical"
+    },
+    {
+      "id": "backpedal-head-turns",
+      "name": "Backpedal with Head Turns",
+      "category": "vestibular"
+    },
+    {
+      "id": "dribble-and-scan",
+      "name": "Scanning While Dribbling or Carrying a Ball",
+      "category": "vestibular"
+    },
+    {
+      "id": "hand-dip-blocking",
+      "name": "Fingertip Bend with Joint Blocked (FDP)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-pip-blocking",
+      "name": "Middle Joint Bend with Knuckle Blocked",
+      "category": "hand"
+    },
+    {
+      "id": "hand-fds-isolation",
+      "name": "Single Finger Bend, Other Fingers Held Straight (FDS)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-thumb-ip-blocking",
+      "name": "Thumb Tip Bend with Joint Blocked",
+      "category": "hand"
+    },
+    {
+      "id": "hand-thumb-abduction-arom",
+      "name": "Thumb Out and Up (Abduction AROM)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-tabletop-lumbrical",
+      "name": "Tabletop Hand (Bend Big Knuckles, Fingers Straight)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-finger-lifts-table",
+      "name": "Finger Lifts off Table",
+      "category": "hand"
+    },
+    {
+      "id": "hand-passive-composite-flexion",
+      "name": "Assisted Full Fist Stretch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-passive-pip-extension",
+      "name": "Assisted Finger Straightening Stretch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-web-space-stretch",
+      "name": "Thumb Web Space Stretch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-place-and-hold-fist",
+      "name": "Place and Hold Fist",
+      "category": "hand"
+    },
+    {
+      "id": "hand-key-pinch-putty",
+      "name": "Putty Key Pinch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-tripod-pinch-putty",
+      "name": "Putty Three-Finger Pinch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-finger-adduction-putty",
+      "name": "Putty Finger Squeeze (Side to Side)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-thumb-c-stability",
+      "name": "Thumb \"C\" Hold with Index Push",
+      "category": "hand"
+    },
+    {
+      "id": "hand-clothespin-pinch",
+      "name": "Clothespin Pinch and Place",
+      "category": "hand"
+    },
+    {
+      "id": "hand-pick-up-small-objects",
+      "name": "Pick Up Small Objects",
+      "category": "hand"
+    },
+    {
+      "id": "hand-coin-translation",
+      "name": "Coin Palm to Fingertip",
+      "category": "hand"
+    },
+    {
+      "id": "hand-card-turning",
+      "name": "Card Turning",
+      "category": "hand"
+    },
+    {
+      "id": "hand-fasteners-practice",
+      "name": "Buttons, Zippers and Ties Practice",
+      "category": "hand"
+    },
+    {
+      "id": "hand-nuts-bolts",
+      "name": "Nuts and Bolts Assembly",
+      "category": "hand"
+    },
+    {
+      "id": "hand-texture-desensitization",
+      "name": "Texture Rub for Sensitive Skin",
+      "category": "hand"
+    },
+    {
+      "id": "hand-sensory-reeducation",
+      "name": "Name the Object with Eyes Closed",
+      "category": "hand"
+    },
+    {
+      "id": "hand-overhead-fist-pump",
+      "name": "Overhead Fist Pumps",
+      "category": "hand"
+    },
+    {
+      "id": "hand-scar-massage",
+      "name": "Scar Massage",
+      "category": "hand"
+    },
+    {
+      "id": "hand-mirror-therapy",
+      "name": "Mirror Hand Movements",
+      "category": "hand"
+    },
+    {
+      "id": "wrist-flexion-extension-arom",
+      "name": "Wrist Bends Up and Down",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-dart-throwers-motion",
+      "name": "Dart Thrower's Wrist Motion",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-isometric-extension",
+      "name": "Wrist Extension Hold",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-isometric-flexion",
+      "name": "Wrist Flexion Hold",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "forearm-assisted-rotation-hammer",
+      "name": "Assisted Forearm Rotation Stretch with Hammer",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-weight-shift-table",
+      "name": "Hand Weight Shifts on Table",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-extension-stretch-towel",
+      "name": "Elbow Straightening Stretch on Towel",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-flexion-stretch-assisted",
+      "name": "Assisted Elbow Bend Stretch",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "median-nerve-glide-hand",
+      "name": "Median Nerve Glide at the Wrist",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "radial-nerve-glide",
+      "name": "Radial Nerve Glide",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "shoulder-supine-flexion-arom",
+      "name": "Supine Arm Raise (Active)",
+      "category": "shoulder"
+    },
+    {
+      "id": "wall-push-up",
+      "name": "Wall Push-Up",
+      "category": "shoulder"
+    },
+    {
+      "id": "counter-push-up",
+      "name": "Counter Push-Up",
+      "category": "shoulder"
+    },
+    {
+      "id": "quadruped-serratus-push",
+      "name": "Hands and Knees Shoulder Blade Push",
+      "category": "shoulder"
+    },
+    {
+      "id": "chair-press-up",
+      "name": "Seated Chair Press-Up",
+      "category": "shoulder"
+    },
+    {
+      "id": "ue-line-touches",
+      "name": "Plank Line Touches for Time",
+      "category": "shoulder"
+    },
+    {
+      "id": "diaphragmatic-breathing",
+      "name": "Belly Breathing",
+      "category": "core"
+    },
+    {
+      "id": "lumbar-standing-side-glide",
+      "name": "Standing Side Glide at Wall",
+      "category": "lumbar"
+    },
+    {
+      "id": "prone-femoral-nerve-glide",
+      "name": "Prone Femoral Nerve Glide",
+      "category": "lumbar"
+    },
+    {
+      "id": "thor-prone-extension-lift",
+      "name": "Prone Upper Back Lift",
+      "category": "thoracic"
+    },
+    {
+      "id": "log-roll-bed-mobility",
+      "name": "Log Roll to Sit",
+      "category": "lumbar"
+    },
+    {
+      "id": "couch-stretch",
+      "name": "Couch Stretch",
+      "category": "hip"
+    },
+    {
+      "id": "spanish-squat-hold",
+      "name": "Spanish Squat Hold",
+      "category": "knee"
+    },
+    {
+      "id": "knee-to-wall-ankle-mobility",
+      "name": "Knee to Wall Ankle Stretch",
+      "category": "ankle"
+    },
+    {
+      "id": "bent-knee-calf-raise",
+      "name": "Bent-Knee Calf Raise",
+      "category": "ankle"
+    },
+    {
+      "id": "plantar-fascia-heel-raise",
+      "name": "Heel Raise with Toes on Towel",
+      "category": "ankle"
+    },
+    {
+      "id": "shuttle-double-leg-jump",
+      "name": "Shuttle Double-Leg Jump",
+      "category": "knee"
+    },
+    {
+      "id": "staggered-stance-weight-shift",
+      "name": "Staggered Stance Weight Shift",
+      "category": "balance"
+    },
+    {
+      "id": "four-square-stepping",
+      "name": "Four-Square Stepping",
+      "category": "balance"
+    },
+    {
+      "id": "stair-training",
+      "name": "Stair Climbing Practice",
+      "category": "knee"
+    },
+    {
+      "id": "floor-to-stand-transfer",
+      "name": "Getting Up from the Floor",
+      "category": "balance"
+    },
+    {
+      "id": "walking-program",
+      "name": "Walking Program",
+      "category": "hip"
+    },
+    {
+      "id": "walking-dual-task",
+      "name": "Walking While Counting",
+      "category": "balance"
+    },
+    {
+      "id": "work-floor-to-waist-lift",
+      "name": "Floor to Waist Box Lift",
+      "category": "lumbar"
+    },
+    {
+      "id": "work-waist-to-shoulder-lift",
+      "name": "Waist to Shoulder Shelf Lift",
+      "category": "shoulder"
+    },
+    {
+      "id": "work-pivot-lift",
+      "name": "Lift and Turn with Feet",
+      "category": "core"
+    },
+    {
+      "id": "work-box-carry",
+      "name": "Front Box Carry",
+      "category": "core"
+    },
+    {
+      "id": "work-overhead-tolerance",
+      "name": "Overhead Reach Tolerance",
+      "category": "shoulder"
+    },
+    {
+      "id": "work-low-level-tolerance",
+      "name": "Kneeling and Crouching Tolerance",
+      "category": "knee"
+    },
+    {
+      "id": "work-ladder-climb",
+      "name": "Step Ladder Climbing",
+      "category": "knee"
+    },
+    {
+      "id": "work-tool-simulation",
+      "name": "Tool Turning Practice",
+      "category": "hand"
+    },
+    {
+      "id": "carioca",
+      "name": "Carioca (Grapevine)",
+      "category": "hip"
+    },
+    {
+      "id": "running-build-ups",
+      "name": "Running Build-Ups (Strides)",
+      "category": "knee"
+    },
+    {
+      "id": "reactive-multidirectional-step",
+      "name": "Reactive Multidirectional Step",
+      "category": "balance"
+    }
+  ]
 }
