@@ -2,17 +2,11 @@
 
 **Start with `docs/drawing-brief.md`**: it lists every drawing in priority order, the style rules, file names, and how to add finished drawings to the site.
 
-260 of 647 active exercises in `exercises.json` have drawings. 387 do not. Prompts are in `docs/asset_batches/` batch 19, 20, 21, and 22 (batch 22 holds the 70 exercises added in the December 2026 clinical audit). Retired duplicates are not listed. The app shows a labeled placeholder card until a drawing is added.
+267 of 647 active exercises in `exercises.json` have drawings. 380 do not. Prompts are in `docs/asset_batches/` batch 19, 20, 21, and 22 (batch 22 holds the 70 exercises added in the December 2026 clinical audit). Retired duplicates are not listed. The app shows a labeled placeholder card until a drawing is added.
 
-- `shld-403` Sleeper Stretch (redraw)
-- `hand-101` Tendon Glides (redraw)
-- `seated-internal-rotation-external-rotation` Seated Hip Internal and External Rotation (redraw)
-- `band-resisted-seated-internal-rotation-external-rotation` Seated Hip Rotation with Band (redraw)
-- `rolling-patterns` Rolling Patterns (redraw)
 - `shoulder-table-slide-flexion` Table Slide Shoulder Flexion
 - `shoulder-flexion-arom` Standing Shoulder Flexion AROM
 - `shoulder-flexion-band` Band Shoulder Flexion
-- `shoulder-flexion-dumbbell` Standing Shoulder Flexion with Dumbbell
 - `shoulder-abduction-arom` Standing Shoulder Abduction AROM
 - `shoulder-abduction-band` Band Shoulder Abduction
 - `shoulder-extension-arom` Standing Shoulder Extension AROM
@@ -74,7 +68,6 @@
 - `single-leg-hops-in-place` Single-Leg Hops in Place
 - `deceleration-snap-downs` Deceleration Snap-Downs
 - `jog-walk-progression` Jog-Walk Progression
-- `countermovement-jump` Squat Jump (Countermovement Jump)
 - `single-leg-hop-for-distance` Single-Leg Hop for Distance
 - `triple-hop-for-distance` Triple Hop for Distance
 - `supine-hamstring-stretch-strap` Supine Hamstring Stretch with Strap

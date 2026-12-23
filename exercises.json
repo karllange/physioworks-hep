@@ -1628,10 +1628,13 @@
       "Using your top arm, gently push the palm of the bottom hand toward the floor until you feel a tolerable stretch",
       "Feel the stretch in the back of the shoulder. Do not force into a pinch in the front"
     ],
-    "photos": [],
+    "photos": [
+      "assets/shld-403.webp",
+      "assets/shld-403.webp"
+    ],
     "video_url": "",
-    "image_status": "needs_illustration",
-    "image_url": "",
+    "image_status": "active",
+    "image_url": "assets/shld-403.webp",
     "tags": [
       "stretch",
       "flexibility",
@@ -1974,10 +1977,13 @@
       "Make a full fist, then a tabletop: big knuckles bent and fingers straight",
       "Finish with a straight fist: fingertips touching the base of your palm. Hold each position for 3 to 5 seconds"
     ],
-    "photos": [],
+    "photos": [
+      "assets/hand-101.webp",
+      "assets/hand-101.webp"
+    ],
     "video_url": "",
-    "image_status": "needs_illustration",
-    "image_url": "",
+    "image_status": "active",
+    "image_url": "assets/hand-101.webp",
     "aliases": [
       "Tendon Gliding (Hook, Straight Fist, Full Fist)"
     ],
@@ -12718,10 +12724,13 @@
       "Keep your knee still and swing your foot out to the side, then in across",
       "Move slowly through a comfortable range"
     ],
-    "photos": [],
+    "photos": [
+      "assets/seated-internal-rotation-external-rotation.webp",
+      "assets/seated-internal-rotation-external-rotation.webp"
+    ],
     "video_url": "",
-    "image_status": "needs_illustration",
-    "image_url": "",
+    "image_status": "active",
+    "image_url": "assets/seated-internal-rotation-external-rotation.webp",
     "aliases": [
       "Seated Internal Rotation/External Rotation"
     ],
@@ -13078,10 +13087,13 @@
       "Keep your knee still and swing your foot out against the band",
       "Return slowly, then turn your chair to work the other direction"
     ],
-    "photos": [],
+    "photos": [
+      "assets/band-resisted-seated-internal-rotation-external-rotation.webp",
+      "assets/band-resisted-seated-internal-rotation-external-rotation.webp"
+    ],
     "video_url": "",
-    "image_status": "needs_illustration",
-    "image_url": "",
+    "image_status": "active",
+    "image_url": "assets/band-resisted-seated-internal-rotation-external-rotation.webp",
     "aliases": [
       "Band Resisted Seated Internal Rotation/External Rotation"
     ],
@@ -13136,10 +13148,13 @@
       "Lead with your head and arm, then let your body follow to roll onto your side and stomach",
       "Roll back and go both directions, moving slowly"
     ],
-    "photos": [],
+    "photos": [
+      "assets/rolling-patterns.webp",
+      "assets/rolling-patterns.webp"
+    ],
     "video_url": "",
-    "image_status": "needs_illustration",
-    "image_url": "",
+    "image_status": "active",
+    "image_url": "assets/rolling-patterns.webp",
     "tags": [
       "range of motion",
       "mobility",
@@ -18299,10 +18314,13 @@
       "Raise your arm straight forward up to shoulder height",
       "Lower slowly and do not lean back or shrug"
     ],
-    "photos": [],
+    "photos": [
+      "assets/shoulder-flexion-dumbbell.webp",
+      "assets/shoulder-flexion-dumbbell.webp"
+    ],
     "video_url": "",
-    "image_status": "needs_illustration",
-    "image_url": "",
+    "image_status": "active",
+    "image_url": "assets/shoulder-flexion-dumbbell.webp",
     "tags": [
       "strength",
       "concentric",
@@ -21601,10 +21619,13 @@
       "Quickly dip into a quarter squat and swing your arms back, then jump straight up as high as you can",
       "Land softly on both feet with your knees bent and over your toes"
     ],
-    "photos": [],
+    "photos": [
+      "assets/countermovement-jump.webp",
+      "assets/countermovement-jump.webp"
+    ],
     "video_url": "",
-    "image_status": "needs_illustration",
-    "image_url": "",
+    "image_status": "active",
+    "image_url": "assets/countermovement-jump.webp",
     "tags": [
       "strength",
       "plyometric",

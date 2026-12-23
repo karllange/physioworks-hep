@@ -1,6 +1,6 @@
 # Exercise drawings still needed
 
-Last updated 2026-12-23. **388 drawings**: 6 redraws of wrong pictures, then 382 new ones. Until a drawing exists, the site shows a labeled placeholder card, so nothing is broken in the meantime.
+Last updated 2026-12-23. **388 drawings**: 6 redraws of wrong pictures, then 382 new ones. **8 done** (the 6 redraws and the 2 Dr. Carson / Starter 50 exercises); **380 remaining**. Until a drawing exists, the site shows a labeled placeholder card, so nothing is broken in the meantime.
 
 Use an image tool the project allows. Per `AGENTS.md`, Grok and xAI tools are locked out of all PhysioWorks work, so do not use them for these drawings.
 
@@ -44,19 +44,19 @@ These have a drawing on the site that shows the wrong movement. The reason is in
 
 | # | Done | ID | Exercise | Phase | Area | Type | Prompt |
 |---|---|---|---|---|---|---|---|
-| 1 | [ ] | `shld-403` | Sleeper Stretch | 2 | Shoulder | Stretch | batch_19_dec_2026_review.md #1 |
-| 2 | [ ] | `hand-101` | Tendon Glides | 1 | Hand | Active ROM | batch_19_dec_2026_review.md #2 |
-| 3 | [ ] | `seated-internal-rotation-external-rotation` | Seated Hip Internal and External Rotation | 2 | Hip | Active ROM | batch_19_dec_2026_review.md #3 |
-| 4 | [ ] | `band-resisted-seated-internal-rotation-external-rotation` | Seated Hip Rotation with Band | 3 | Hip | Resistance | batch_19_dec_2026_review.md #4 |
-| 5 | [ ] | `rolling-patterns` | Rolling Patterns | 3 | Core | Active ROM | batch_19_dec_2026_review.md #5 |
-| 6 | [ ] | `hand-102` | Finger Spread | 1 | Hand | Active ROM | batch_19_dec_2026_review.md |
+| 1 | [x] | `shld-403` | Sleeper Stretch | 2 | Shoulder | Stretch | batch_19_dec_2026_review.md #1 |
+| 2 | [x] | `hand-101` | Tendon Glides | 1 | Hand | Active ROM | batch_19_dec_2026_review.md #2 |
+| 3 | [x] | `seated-internal-rotation-external-rotation` | Seated Hip Internal and External Rotation | 2 | Hip | Active ROM | batch_19_dec_2026_review.md #3 |
+| 4 | [x] | `band-resisted-seated-internal-rotation-external-rotation` | Seated Hip Rotation with Band | 3 | Hip | Resistance | batch_19_dec_2026_review.md #4 |
+| 5 | [x] | `rolling-patterns` | Rolling Patterns | 3 | Core | Active ROM | batch_19_dec_2026_review.md #5 |
+| 6 | [x] | `hand-102` | Finger Spread | 1 | Hand | Active ROM | batch_19_dec_2026_review.md |
 
 ## 2. Used in Dr. Carson protocols or the Starter 50 (2)
 
 | # | Done | ID | Exercise | Phase | Area | Type | Prompt |
 |---|---|---|---|---|---|---|---|
-| 7 | [ ] | `shoulder-flexion-dumbbell` | Standing Shoulder Flexion with Dumbbell | 3 | Shoulder | Resistance | batch_19_dec_2026_review.md #9 |
-| 8 | [ ] | `countermovement-jump` | Squat Jump (Countermovement Jump) | 5 | Knee | Plyometric and agility | batch_19_dec_2026_review.md #53 |
+| 7 | [x] | `shoulder-flexion-dumbbell` | Standing Shoulder Flexion with Dumbbell | 3 | Shoulder | Resistance | batch_19_dec_2026_review.md #9 |
+| 8 | [x] | `countermovement-jump` | Squat Jump (Countermovement Jump) | 5 | Knee | Plyometric and agility | batch_19_dec_2026_review.md #53 |
 
 ## 3. Phases 1 to 3 (259)
 
