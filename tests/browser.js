@@ -26,6 +26,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
 function serve() {
   return new Promise(resolve => {
     const server = http.createServer((req, res) => {
+      if (req.url.startsWith("/api/hep")) { res.writeHead(200, { "Content-Type": "application/json" }); res.end("{}"); return; }
       const rel = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
       const file = path.join(ROOT, rel);
       if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
