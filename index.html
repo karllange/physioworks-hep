@@ -28,7 +28,7 @@
     
     .safety-block { border-color: #b91c1c !important; background: #fef2f2 !important; }
     .safety-warn { border-color: #b45309 !important; background: #fffbeb !important; }
-    #printQrCode img, #printQrCode canvas { width: 112px !important; height: 112px !important; image-rendering: pixelated; }
+    #printQrCode img, #printQrCode canvas { width: 160px !important; height: 160px !important; image-rendering: pixelated; }
 
     /* Print Engine: Clean, High-Contrast B&W Laser Handout */
     @media print {
@@ -67,7 +67,7 @@
       .print-handout-header { padding: 0.04in 0.12in 0.02in !important; }
       .print-header-row { gap: 0.14in !important; padding-bottom: 0.04in !important; }
       .print-doc-title { margin-top: 0.03in !important; }
-      .print-qr-block { width: 116px !important; height: 116px !important; padding: 1px !important; }
+      .print-qr-block { width: 164px !important; height: 164px !important; padding: 1px !important; }
       #printTherapistNotesContainer { margin-top: 0.05in !important; padding: 0.03in 0.08in !important; }
       #printExerciseSheet { padding: 0.04in 0.12in 0.06in !important; }
       #printExerciseSheet > * + * { margin-top: 0.07in !important; }
@@ -363,7 +363,7 @@
           <div class="text-[8.5pt] text-slate-600 mt-1 max-w-[2.2in]" id="printScanText">Scan the code or enter it at the patient page to see your program on your phone.</div>
           <div id="printQrFallback" class="hidden text-[8pt] text-slate-700 mt-1 max-w-[2.4in] break-all"></div>
         </div>
-        <div id="printQrCode" class="print-qr-block border border-slate-300 rounded p-0.5 flex items-center justify-center" style="width:116px;height:116px"></div>
+        <div id="printQrCode" class="print-qr-block border border-slate-300 rounded p-0.5 flex items-center justify-center" style="width:164px;height:164px"></div>
       </div>
     </div>
     <div class="page-break-avoid mt-1.5 px-2.5 py-1 border-l-[3px] border-slate-900 bg-slate-50 text-[10.5pt]" id="printTherapistNotesContainer">
@@ -2612,8 +2612,8 @@
         try {
           new QRCode(qrContainer, {
             text: link.url,
-            width: 112,
-            height: 112,
+            width: 160,
+            height: 160,
             colorDark: "#000000",
             colorLight: "#ffffff",
             correctLevel: link.url.length > 900 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M
