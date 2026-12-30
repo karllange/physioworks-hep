@@ -1,23 +1,36 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-12-23 PST
-- **Canonical Paths:** Dell Windows `C:\Development\physioworks-hep` (PowerShell) | Mac Mini `~/Development/physioworks-hep` (zsh) — Strict OneDrive Ban; `PHI_Vault` isolated outside repos.
-- **Production Base (`main`):** `6358215` (live on GitHub Pages at `https://hep.physioworks.clinic/` via `CNAME`)
-- **Active Branch:** `antigravity/protocol-geo-standardization` (branched from `origin/main` `6358215`; PR open for Karl's 1-tap approval because `index.html`, `patient.html`, `llms.txt`, `robots.txt`, and `scripts/classify_catalog.js` are gated. Not merged or pushed to `main`.)
-- **Working Tree:** Clean on `antigravity/protocol-geo-standardization` after protocol standardization, secrets audit, and GEO-First additions.
-- **Fork branch (2026-12-14):** `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` (three clinical review rounds: 319 new exercises, Dr. Carson-based phases with ranges, tags, vestibular, progression box, editable instructions, builder layout changes). Not on `karllange/physioworks-hep`.
+- **Last Updated:** 2026-12-30 PST
+- **Canonical Paths:** Dell Windows `C:\Development\physioworks-hep` (PowerShell) | Mac Mini `~/Development/physioworks-hep` (zsh; current local checkout also verified at `~/Projects/physioworks-hep`) — Strict OneDrive Ban; `PHI_Vault` isolated outside repos.
+- **Production Base (`main`):** `75b1d69a` (`75b1d69a1a8e2b862220ec6f7c91354dac5d4736`, PR #15 merged 2026-12-27; live on **Cloudflare Pages** at `https://hep.physioworks.clinic/`, migrated from GitHub Pages on 2026-12-22 per `docs/database_plan.md`)
+- **Active Branch:** `docs/sync-ai-handoff-2026-12-30` (docs-only `AI_HANDOFF.md` sync PR off `main` `75b1d69a`; no open feature/code PRs on `karllange/physioworks-hep`.)
+- **Working Tree:** Local Mac Mini checkout (`~/Projects/physioworks-hep`) synced on `docs/sync-ai-handoff-2026-12-30`; return to `main` with `git pull --ff-only` after merge.
+- **Fork branch (2026-12-14):** `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` — **merged into `karllange/physioworks-hep` `main` via PR #13 (`4b487175`, 2026-12-23).**
 
 Shared state for every agent in `AGENTS.md`. Newest entry first in each section. Never paste PHI, secrets, or personal information; if any shows up, record only its location.
 
 ## Recent Git Commits (Last 3 on `main`)
-1. `6358215` | 2026-12-08 | Karl Lange — `Merge remote-tracking branch 'origin/grok/precautions-row'`
-2. `564d9f7` | 2026-12-08 | karllange — `Merge pull request #10 from karllange/grok/passcode-card`
-3. `a2b32f7` | 2026-12-08 | Karl Lange — `docs: record PR 10 in the handoff`
+1. `75b1d69a` | 2026-12-27 | karllange — `Merge pull request #15 from karllange/cursor/all-388-exercise-drawings` (647/647 illustrations complete + 168px QR fix)
+2. `27b8c924` | 2026-12-27 | Karl Lange — `fix(print): restore 168px QR code with 4px quiet zone`
+3. `efa1945a` | 2026-12-23 | Karl Lange — `Add all 388 missing and redrawn exercise illustrations (647/647 complete)`
+
+*(Earlier key merges: PR #13 `4b487175` on 2026-12-23 [December 2026 clinical review, KV-only codes, review list, Grok drawings-only exception]; PR #12 head `fed32652` on 2026-12-18 [Cloudflare KV endpoints]; PR #11 head `ba2b7228` on 2026-12-17 [Antigravity workflow, Grok lockout, GEO metadata]; Draft PR #14 closed/superseded by PR #15.)*
 
 ## Current Project Status
-- **Production Branch (`main`, `6358215`):** Live on GitHub Pages at `https://hep.physioworks.clinic/`. Includes **289 illustrated exercises** (`exercises.json`, **0 missing illustrations**), **89 protocol phases** (`protocols.json`, **0 blocked, 43 caution**), clinical safety & contraindication engine (`hep-safety.js`, **22/22** tests passing in `tests/run.js`), PhysioWorks brand pass (`styles/tailwind.css` via `npm run build:css`, `styles/brand.css`), clinician passcode gate (`PW2026`), patient daily Done persistence, and Spanish/Russian/Ukrainian packs (`i18n/`). PRs #6–#10 and `98077d7` (214 pruned unreferenced assets) are merged on `main`.
-- **Feature Branch (`antigravity/protocol-geo-standardization`):** Standardizes `AGENTS.md` and `AI_HANDOFF.md` for Google Antigravity + ecosystem-wide Grok/xAI lockout, documents clean env/secrets audit, adds Agentic Web / GEO-First metadata (`JSON-LD`, canonical/meta tags, `llms.txt`, `robots.txt`), and normalizes CRLF during `scripts/classify_catalog.js --check` for Dell Windows / Mac Mini parity. Waits for Karl's 1-tap approval/merge to `main`.
+- **Production Branch (`main`, `75b1d69a`):** Live on **Cloudflare Pages** at `https://hep.physioworks.clinic/` (migrated from GitHub Pages on 2026-12-22). Includes **647 active illustrated exercises** (`exercises.json`, **0 missing illustrations**, **31 retired duplicates** kept for ID lookup/remapping), **89 protocol phases** (`protocols.json`, **0 blocked, 50 caution**), clinical safety & contraindication engine (`hep-safety.js`, **39/39** unit/engine tests passing in `tests/run.js`), **168px printed QR code with 4px quiet zone** (`27b8c924`), Cloudflare KV cross-device access codes (`functions/api/hep.js`, `functions/api/hep/[code].js`, `HEP_KV`, 180-day TTL, SHA-256 edit-token lock), Supabase `review_flags` table + weekly Apps Script email (`docs/weekly-review-email.gs`), PhysioWorks brand pass (`styles/tailwind.css` via `npm run build:css`, `styles/brand.css`), clinician passcode gate (`PW2026`), patient daily Done persistence, Spanish/Russian/Ukrainian packs (`i18n/`), and Agentic Web / GEO-First metadata (`JSON-LD`, canonical/meta tags, `llms.txt`, `robots.txt`).
+- **PR State:** All PRs #6–#13 and #15 are merged (`0` open PRs prior to this docs sync PR; Draft PR #14 closed/superseded by #15). A follow-up **77-drawing polish pass** noted in PR #15 remains pending locally.
+- **Grok Policy:** Ecosystem-wide Grok/xAI lockout remains enforced for repo access, code, branches, and PRs; **zero-PHI exercise line drawings only** permitted per `AGENTS.md` / `docs/drawing-brief.md` (PR #13, `c403639c`).
 
 ## Completed Today
+
+### 2026-12-30 (AI_HANDOFF.md sync against `main` `75b1d69a`)
+- **Refreshed stale clipboard:** Earlier header, commits, status, and Pending Tasks were frozen at `2026-12-23` / `main` `6358215` (289 exercises, open `antigravity/protocol-geo-standardization` and PR #7–#10/#13 items, GitHub Pages hosting). Updated to match verified GitHub & Mac Mini state (`main` `75b1d69a`, PR #15 merged 2026-12-27, 647/647 active illustrations, 0 missing, Cloudflare Pages hosting per `docs/database_plan.md`, `0` open PRs).
+- **Antigravity Remote Control check:** Read-only verification from iPhone 15 Pro (`dannys-mac-mini-local-glowing-pulsar`) confirmed local Mac Mini `~/Projects/physioworks-hep` is at `main` `75b1d69a` and flagged this stale handoff file.
+- **Cleanup:** Removed duplicate stale `Next Immediate Micro-Step` section (`47062ec`) and marked merged/resolved PR and asset items closed. No code, catalog, UI, or clinical files were modified.
+
+### 2026-12-27 (PR #15 merged: 647/647 illustrations + 168px QR fix, [PR #15](https://github.com/karllange/physioworks-hep/pull/15))
+- **All 388 missing/redrawn drawings wired (`efa1945a`):** Converted 388 PNGs (6 redraws + 382 new) to 800×800 `.webp` in `assets/` via `scripts/optimize_assets.py` (383 new files, 5 redraw files replaced: `shld-403`, `hand-101`, `hand-102`, `seated-internal-rotation-external-rotation`, `rolling-patterns`; 0 orphaned, 0 errors). Updated `exercises.json` (`photos`, `image_url`, `image_status: "active"` for all 647 active exercises), regenerated `assets/drawing-fit.js` (662 drawings measured), and updated `docs/drawing-brief.md` (388 done, 0 remaining), `docs/asset_gaps.md` (647/647 illustrated, 0 missing), and `missing-illustrations-queue.json` (`missing_count: 0`).
+- **Print QR fix (`27b8c924`):** Restored `168px` QR code with `4px` quiet zone in `index.html` (`+5/-5`).
+- **Verification & PR hygiene:** `node tests/run.js` **39/39 passed**; `node scripts/check_protocol_conflicts.js` **0 blocked, 50 caution across 89 protocol phases**. Draft PR #14 closed/superseded by PR #15. PR #15 merged to `main` at `75b1d69a`. Note: 77 drawings flagged during generation are slated for an optional follow-up polish PR.
 
 ### 2026-12-23 (access codes on Cloudflare KV only, Karl's PR #13 checklist, [PR #13](https://github.com/karllange/physioworks-hep/pull/13))
 
@@ -245,38 +258,34 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Pending Tasks
 
-- **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
-- **UptimeRobot keep-alive:** clinician to create the monitor (address in `docs/database_plan.md`). Shared codes verified live; Karl's 1-tap before this reaches `main`.
-- **Audit decisions:** answered 2026-12-23, including keeping the bikes closed chain.
-- **Clinician review of exercise types:** check the Type column in `docs/exercise_phases.md`; only 19 exercises are tagged eccentric, by design (eccentric focus only).
-- **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
-- **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.
-- **Phase 7 depth is uneven:** elbow/wrist, hand, neck, and vestibular have 4 to 5 phase 7 starters each versus 23 to 25 for hip, knee, and ankle. Clinician to add sport-specific ones as needed.
-- **Translations for round 3** (148 strings in es, ru, uk) are machine-quality and need fluent review like the rest.
-- **Cross-device access codes:** a code only opens in the browser that saved it. Options: a small zero-PHI key-value store for exercise ids and doses, or keep QR/link only. Karl's decision.
-- **Fork to upstream:** the December review lives only on the fork branch. It touches gated files (`index.html`, `scripts/`), so a PR to `karllange/physioworks-hep` waits for Karl's 1-tap.
-- **Karl's 1-tap review & merge (`antigravity/protocol-geo-standardization` -> `main`):** Required per `AGENTS.md` because `index.html`, `patient.html`, `llms.txt`, `robots.txt`, and `scripts/classify_catalog.js` are gated (`main` publishes GitHub Pages at `https://hep.physioworks.clinic/`).
-- **Translation review:** have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js` before giving translated handouts to patients.
-- **Protocol notes are clinician jargon:** loading a protocol fills "Instructions for the patient" with its precautions as written (for example "WBAT w/ AD"). Consider patient-friendly wording in `protocols.json`.
-- **Clinic contact details:** phones are in `clinics.js`; addresses and hours are still empty.
-- **Catalog expansion:** 289 active illustrated exercises; goal is 400+ (thin regions: thoracic, hand, balance, elbow/wrist, cervical).
-- The printed paper handout shows the therapist notes as typed; only the share link and QR are scrubbed.
-- The access code still works only on the device that created it (localStorage).
+### Open
+- **77-drawing polish pass (follow-up to PR #15):** Review and replace the 77 drawings flagged during generation in a follow-up PR.
+- **Clinician review of phases & exercise types:** Check `docs/exercise_phases.md` (`phase`, `phase_max`, and Type column).
+- **Clinician review of patient goals:** Confirm `criteria_patient` wording in `protocols.json` matches Dr. Carson's tests.
+- **Protocol precautions wording:** Loading a protocol still puts clinician jargon (e.g., DVT, scar tissue mobilization, "Dosing:" lines) into "From your therapist" / "Instructions for the patient". Consider patient-friendly copy in `protocols.json`.
+- **Translation review:** Have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, and `i18n/uk.js` (including round 3 strings) before patient distribution.
+- **Phase 7 depth is uneven:** elbow/wrist, hand, neck, and vestibular have 4 to 5 phase 7 starters each versus 23 to 25 for hip, knee, and ankle. Add sport-specific entries as needed.
+- **Clinic contact details:** Phones are in `clinics.js`; Silverdale and Kent addresses and hours are still empty.
+- **UptimeRobot keep-alive:** Confirm daily ping monitor is active for Supabase `review_flags` keep-alive (address in `docs/database_plan.md`; retain `get_program` RPC).
+- **214 unreferenced files (6.55 MB) in `assets/`:** Decide whether to archive or delete legacy duplicates/removed-ID files (check against current post-PR #15 `assets/`).
+- **Printed handout free-text notes:** Handout displays therapist notes as typed; only share link, QR, and KV payloads are scrubbed.
+- **Live post-deploy verification:** Confirm `https://hep.physioworks.clinic/llms.txt`, `https://hep.physioworks.clinic/robots.txt`, JSON-LD, and mobile scan of the restored `168px` QR code (`27b8c924`).
+- **Mobile builder UX:** Builder on phones is usable but cramped (noted in 2026-12-23 pre-testing review).
+
+### Resolved (Closed — Do Not Re-Flag)
+- ~~**324 drawings needed / 289 active catalog:**~~ **Done 2026-12-27 (PR #15, `75b1d69a`) — 647/647 active exercises illustrated, 0 missing.**
+- ~~**Cross-device access codes (`localStorage` only):**~~ **Done (PR #12 & PR #13) — Cloudflare KV via `/api/hep` with 180-day TTL and edit-token lock.**
+- ~~**Fork to upstream (`clinicdirector-code/physioworks-hep-mk`):**~~ **Done 2026-12-23 (PR #13 merged into `main`).**
+- ~~**PR #6–#11 reviews & `antigravity/protocol-geo-standardization`:**~~ **All merged into `main`.** Draft PR #14 closed/superseded by PR #15.
+- ~~**Audit decisions:**~~ **Answered 2026-12-23** (bikes remain closed chain; recorded in `docs/audit-decisions-2026-12.md`).
 
 ## Next Immediate Micro-Step
 
-- `[Mac/PC Deep Build]` Karl: review the edit token in `functions/api/hep.js` and the checklist answers in `docs/for-karl-dec-2026.md`, then 1-tap PR #13.
-- `[Phone-Friendly]` Open the commit-pinned preview of `claude/wizardly-ptolemy-dyx4fx`, try the card detail view and instruction editing, and skim the phase 7 section of `docs/exercise_phases.md`.
-- `[Phone-Friendly]` Review [PR #10](https://github.com/karllange/physioworks-hep/pull/10) (`grok/passcode-card`) after [PR #9](https://github.com/karllange/physioworks-hep/pull/9). 1-tap required (`index.html`). Not pushed to `main`.
-- `[Phone-Friendly]` Review [PR #9](https://github.com/karllange/physioworks-hep/pull/9) (`grok/precautions-row`) after [PR #8](https://github.com/karllange/physioworks-hep/pull/8). 1-tap required (`index.html`).
-- `[Phone-Friendly]` Review [PR #8](https://github.com/karllange/physioworks-hep/pull/8) (`grok/clinician-passcode`) after [PR #7](https://github.com/karllange/physioworks-hep/pull/7). 1-tap required (`index.html`).
-- `[Phone-Friendly]` Review [PR #7](https://github.com/karllange/physioworks-hep/pull/7) (`grok/patient-done-and-precautions`): Done checks, medication wording, clinician-only phase notes, MD Precautions, and the tighter print header. 1-tap required (`index.html`, `patient.html`, `hep-safety.js`).
-- `[Phone-Friendly]` Open `index.html` and `patient.html` from `claude/upbeat-planck-k7ogpo` on GitHub Pages or locally and decide whether the brand pass goes forward as a PR.
-- `[Mac/PC Deep Build]` Commit the remaining `cursor/rcr-conflicts-and-catalog-review` changes (stale-ID cleanup, EMR UI polish, `AI_HANDOFF.md`), visually inspect `index.html` and `patient.html` in the browser, and open/approve PR into `main` (GitHub Pages).
-- `[Phone-Friendly]` Decide whether to archive or delete the 214 unreferenced files (6.55 MB) in `assets/` (mostly legacy numbered `.jpg`/`.webp` duplicates and 8 removed-ID `.webp` files).
-- `[Phone-Friendly]` Review and approve the `antigravity/protocol-geo-standardization` PR into `main` (1-tap required because `index.html`, `patient.html`, `llms.txt`, `robots.txt`, and `scripts/classify_catalog.js` are gated). After GitHub Pages publishes, verify `https://hep.physioworks.clinic/llms.txt`, `https://hep.physioworks.clinic/robots.txt`, and JSON-LD on `index.html` and `patient.html`.
-- `[Phone-Friendly]` Have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, and `i18n/uk.js` before patient distribution.
-- `[Phone-Friendly]` Fill in Silverdale and Kent clinic addresses and hours in `clinics.js` when ready.
+- `[Mac/PC Deep Build]` After this docs PR merges, run `git checkout main && git pull --ff-only` in `~/Projects/physioworks-hep` (and Dell `C:\Development\physioworks-hep`).
+- `[Phone-Friendly]` Test a live printed handout QR scan from `https://hep.physioworks.clinic/` (`168px` QR, `4px` quiet zone) and verify `https://hep.physioworks.clinic/llms.txt` + `robots.txt`.
+- `[Phone-Friendly]` Have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, and `i18n/uk.js`, and fill in Silverdale/Kent addresses and hours in `clinics.js`.
+- `[Mac/PC Deep Build]` Review the local 77-drawing polish pass and open a follow-up PR when ready.
+- `[Phone-Friendly]` Confirm UptimeRobot Supabase keep-alive monitor is running (`docs/database_plan.md`).
 
 ### Audit roadmap — 2026-11-01 (read-only audit, no code changed)
 
@@ -313,13 +322,15 @@ Evidence from a fresh clone and headless-browser runs. Line numbers refer to `ma
 
 **Gemini second opinion (gemini-3.5-flash), adopted:** ship the negation fix and phase I–VII before any catalog growth. Get explicit consent before cloud dictation, or turn it off. Add a payload size limit with a link fallback for the QR. Correction to Gemini: the negation bug is in the browser parser (`index.html` `parseSurgeonProtocolText`), not in `ingest_protocol.py`.
 
-## Next Immediate Micro-Step
-
-- [Phone-Friendly] Karl checks the live Dictate Plan matcher at karllange.github.io/physioworks-hep/ after GitHub Pages finishes building `47062ec`.
-
 ## Gemini Review Log
 
 Newest entry first. Each entry: date, PR, verdict, applied fixes, skipped suggestions and why.
+
+### 2026-12-30 — Docs-only sync (`docs/sync-ai-handoff-2026-12-30`)
+
+- Scope: `AI_HANDOFF.md` only (synced to `main` `75b1d69a` / PR #15 / Cloudflare Pages). PHI: none. Secrets: none. Code/UI/clinical logic: untouched.
+- `/home/box/tools/gemini_review.py` is not available in this session; verified commit SHAs, PR merge states, `missing-illustrations-queue.json`, `docs/asset_gaps.md`, `docs/drawing-brief.md`, and `docs/database_plan.md` directly against GitHub and Mac Mini `~/Projects/physioworks-hep`.
+- Eligible for Hybrid Auto-Merge (`AI_HANDOFF.md`-only PR per `AGENTS.md`).
 
 ### 2026-11-01 — Gemini Clinical Safety Check Approved (gemini-3.5-flash)
 
